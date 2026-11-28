@@ -62,10 +62,16 @@ OBSZAR = config.OBSZAR_APLIKACJI
 SZEROKOSC_OBSZARU_M = (OBSZAR["lon_max"] - OBSZAR["lon_min"]) * 111_320 * math.cos(math.radians(config.SRODEK_LAT))
 TEKST = pdk.types.String
 
-# Mapę swobodnie przybliżamy i oddalamy: kółkiem myszy, dwoma palcami, podwójnym kliknięciem i klawiszami +/-.
+# Telefon czy komputer? Rozpoznajemy po nagłówku przeglądarki (User-Agent).
+_agent = st.context.headers.get("User-Agent", "")
+TELEFON = any(s in _agent for s in ("Mobi", "Android", "iPhone", "iPad"))
+
+# Komputer: mapę przesuwamy myszą, przybliżamy kółkiem, podwójnym kliknięciem i klawiszami +/-.
+# Telefon: JEDEN palec przewija stronę (mapa go nie łapie), DWA palce przybliżają, oddalają i przesuwają mapę
+# (gest „szczypania” w deck.gl przesuwa mapę razem z palcami).
 WIDOK_MAPY = pdk.View(type="MapView", controller={"scrollZoom": {"smooth": True, "speed": 0.02},
                                                   "doubleClickZoom": True, "touchZoom": True,
-                                                  "keyboard": True, "dragPan": True,
+                                                  "keyboard": True, "dragPan": not TELEFON,
                                                   "dragRotate": False, "touchRotate": False})
 
 st.markdown("""
@@ -81,6 +87,13 @@ st.markdown("""
   .przypis {color: #898781; font-size: 0.78rem;}
   .krok-nr {color: #e8772e; font-weight: 600; letter-spacing: 0.08em; font-size: 0.8rem;}
 </style>""", unsafe_allow_html=True)
+
+if TELEFON:
+    # deck.gl domyślnie blokuje przewijanie strony nad mapą (touch-action: none).
+    # pan-y = jeden palec w górę/dół przewija stronę; gest dwoma palcami trafia do mapy.
+    st.markdown("""<style>
+      [data-testid="stDeckGlJsonChart"], [data-testid="stDeckGlJsonChart"] * {touch-action: pan-y !important;}
+    </style>""", unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------
@@ -202,8 +215,14 @@ st.markdown("## ClearTrace · centrum danych")
 st.caption(f"Pola rolne w okolicach Izium (obwód charkowski) · wycinek ok. 7 × 4 km, {len(pola)} pól · "
            f"dane: Copernicus Sentinel-2 · pozycje robotów uwierzytelnione przez Galileo OSNMA")
 
-tryb = st.segmented_control("Widok", ["Demo dla jury", "Pełny widok operatora"], default="Demo dla jury",
-                            key="tryb", label_visibility="collapsed") or "Demo dla jury"
+# Przełącznik „Demo dla jury / Pełny widok operatora” jest schowany - na stronie zawsze jest demo.
+# Logika pełnego widoku została w kodzie; żeby go przywrócić, zamień POKAZ_PRZELACZNIK_TRYBU na True.
+POKAZ_PRZELACZNIK_TRYBU = False
+if POKAZ_PRZELACZNIK_TRYBU:
+    tryb = st.segmented_control("Widok", ["Demo dla jury", "Pełny widok operatora"], default="Demo dla jury",
+                                key="tryb", label_visibility="collapsed") or "Demo dla jury"
+else:
+    tryb = "Demo dla jury"
 demo = tryb == "Demo dla jury"
 
 KROKI = [
@@ -291,14 +310,14 @@ with kol_bok:
     else:
         warstwa = st.segmented_control("Mapa", WARSTWY, default="Wyniki przejazdów", key="warstwa") \
             or "Wyniki przejazdów"
-    rok_podkladu = st.segmented_control("Zdjęcie Sentinel-2", ["2021", "2024"], default="2024",
-                                        key="podklad") or "2024"
+    # Bez wyboru daty: zawsze najnowsze zdjęcie Sentinel-2, jakie mamy (dziś 2024).
+    rok_podkladu = max(wczytaj_podklad())
     if warstwa == "Pola na zdjęciu Sentinel-2":
         st.markdown(f"""<div class="legenda">
           <div><span class="kw" style="background:none; border:1px solid #f0efec"></span>granice pól (OpenStreetMap,
                {len(pola)} pól)</div>
-          <div class="przypis">Zdjęcie Sentinel-2 ma 10 m na piksel i nie pokazuje min. Różnica między 2021 a 2024
-               to głównie żniwa (zboże na polu albo skoszone), więc nie służy do wyboru pól.</div>
+          <div class="przypis">Zdjęcie Sentinel-2 ma 10 m na piksel i nie pokazuje min. Zmiana na polach między
+               2021 a 2024 to głównie żniwa (zboże albo skoszone pole), więc nie służy do wyboru pól.</div>
         </div>""", unsafe_allow_html=True)
     else:
         st.markdown("""<div class="legenda">
@@ -311,6 +330,9 @@ with kol_bok:
         </div>""", unsafe_allow_html=True)
     st.markdown(f'<div class="przypis">Zdjęcie: Sentinel-2, {wczytaj_podklad()[rok_podkladu]["data"]}</div>',
                 unsafe_allow_html=True)
+    if TELEFON:
+        st.markdown('<div class="przypis">Mapę przesuwasz i przybliżasz dwoma palcami. '
+                    'Jeden palec przewija stronę.</div>', unsafe_allow_html=True)
 
     if not demo:
         def _wybor_z_listy():

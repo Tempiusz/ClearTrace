@@ -59,7 +59,7 @@ Test połączenia (ma wypisać `OK`):
 | `paczka_zip.py` | pakuje materiały dla zespołu (teren, trasy, przejazdy, certyfikaty, scenariusz demo) | `ClearTrace_informatyk_paczka_*.zip` |
 | `podklad_mapy.py` | podkład mapy dla dashboardu z naszych zdjęć Sentinel-2 (2021 i 2024), przeliczony do Web Mercator | `static/s2_*.png`, `static/podklad.json` |
 | `podklad_obszar.py` | przycina podkład do wycinka ok. 7 × 4 km, który pokazuje aplikacja (`config.OBSZAR_APLIKACJI`) | `static/s2_*_obszar.png`, `static/podklad_obszar.json` |
-| `dashboard.py` | centrum danych (Streamlit): tryb „Demo dla jury” krok po kroku i pełny widok operatora; mapa wyników, lista dla saperów, certyfikat działki | strona `http://localhost:8501` |
+| `dashboard.py` | centrum danych (Streamlit): tryb „Demo dla jury” krok po kroku (pełny widok operatora schowany); mapa wyników, lista dla saperów, certyfikat działki | strona `http://localhost:8501` |
 | `krok1_falszywe_pola.py` | zapasowo: 225 zmyślonych pól (bez internetu) | `wyniki/pola.json` |
 
 ```powershell
@@ -107,7 +107,7 @@ i w przeglądarce (Chrome/Edge): `http://localhost:8501`.
 
 - **Demo dla jury** (domyślnie): 4 kroki z przyciskami Wstecz / Dalej: dane z kosmosu → przejazdy wpływają do centrum (przycisk „Odbierz wszystkie”: 20 przejazdów, mapa się aktualizuje) → certyfikat działki → lista dla saperów.
 - Aplikacja pokazuje wycinek ok. 7 × 4 km (335 pól) z obszaru 10 × 10 km; granice w `config.OBSZAR_APLIKACJI`.
-- **Pełny widok operatora**: wszystkie przejazdy naraz, przełącznik mapy „Wyniki przejazdów / Zmiany z Sentinel-2”, wybór pola z listy, wczytywanie nowych plików.
+- **Pełny widok operatora** (schowany, `POKAZ_PRZELACZNIK_TRYBU = True` w `dashboard.py`): wszystkie przejazdy naraz, przełącznik mapy „Wyniki przejazdów / Pola na zdjęciu Sentinel-2”, wybór pola z listy, wczytywanie nowych plików.
 - Kliknięcie pola z białym obrysem pokazuje **certyfikat działki**: ślad przejazdu (zielony = pozycja uwierzytelniona przez Galileo OSNMA, żółty = bez uwierzytelnienia), oznaczone miny ze stroną chorągiewki, skrót SHA-256 pliku przejazdu, PDF.
 - **Lista dla saperów**: tabela oznaczonych min do pobrania jako CSV albo GeoJSON.
 - Nic nie jest pobierane z internetu: mapy rysuje deck.gl wbudowany w Streamlit, a podkładem jest nasze zdjęcie z `cleartrace/static/`. Baza tworzy się sama przy pierwszym uruchomieniu.

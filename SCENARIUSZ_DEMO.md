@@ -9,12 +9,13 @@ Adres online: **https://cleartrace.streamlit.app** (kod QR jest na slajdach). Lo
 1. Otwórz aplikację **kilka minut przed** występem. Darmowa aplikacja w Streamlit Cloud usypia się po kilku dniach
    bez ruchu, a wybudzenie trwa ok. minuty.
 2. Przeglądarka na pełny ekran (**F11**), powiększenie 100% (**Ctrl + 0**).
-3. Na górze musi być zaznaczone **Demo dla jury**. Jeśli ktoś już klikał, naciśnij **Od nowa**.
+3. Strona zawsze otwiera się w demo. Jeśli ktoś już klikał, naciśnij **Od nowa**.
 4. Kółko myszy nad mapą przybliża i oddala mapę; stronę przewijaj obok mapy.
 
 ## Krok 1: Dane z kosmosu (ok. 20 s)
 - Mapa pokazuje 335 pól na wycinku ok. 7 × 4 km w okolicach Izium, na zdjęciu Copernicus Sentinel-2.
-- Przełącz **Zdjęcie Sentinel-2** na **2021** i z powrotem na **2024**: widać, jak pola zmieniły się od wojny.
+- Podkład to najnowsze zdjęcie Sentinel-2, jakie mamy (czerwiec 2024).
+- Na telefonie mapę przesuwa się i przybliża dwoma palcami; jeden palec przewija stronę.
 - Białe obrysy to granice pól z OpenStreetMap na zdjęciu Sentinel-2.
 - Do powiedzenia: „Copernicus gives us a free, fresh map of every field. The satellite does not see mines: we start
   from areas already suspected to be mined, and the demining operator picks the field and the robot.”
@@ -59,5 +60,6 @@ Adres online: **https://cleartrace.streamlit.app** (kod QR jest na slajdach). Lo
 - O zwolnieniu terenu decyduje operator rozminowania według standardów IMAS. Certyfikat jest materiałem dowodowym.
 
 ## Pełny widok operatora
-Przełącznik na górze **Pełny widok operatora** pokazuje wszystkie przejazdy naraz, mapę „Zmiany z Sentinel-2”,
-wybór pola z listy i wczytywanie nowych plików przejazdów z folderu `cleartrace/przejazdy/`.
+Jest schowany (w `dashboard.py` `POKAZ_PRZELACZNIK_TRYBU = False`). Po ustawieniu `True` na górze pojawia się
+przełącznik: wszystkie przejazdy naraz, mapa „Pola na zdjęciu Sentinel-2”, wybór pola z listy i wczytywanie
+nowych plików przejazdów z folderu `cleartrace/przejazdy/`.
