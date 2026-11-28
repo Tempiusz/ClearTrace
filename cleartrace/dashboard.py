@@ -49,10 +49,6 @@ WIDOK_MAPY = pdk.View(type="MapView", controller={"scrollZoom": {"smooth": True,
 st.markdown("""
 <style>
   .block-container {padding-top: 1.6rem; padding-bottom: 1rem;}
-  .kafel {background: #1a1a19; border-radius: 10px; padding: 14px 18px; height: 100%;}
-  .kafel .opis {color: #c3c2b7; font-size: 0.85rem;}
-  .kafel .liczba {color: #f0efec; font-size: 1.9rem; font-weight: 600; line-height: 1.2;}
-  .kafel .pod {color: #898781; font-size: 0.8rem;}
   .status {border-radius: 10px; padding: 14px 18px; font-size: 1.05rem; margin-bottom: 0.8rem;}
   .status.ok {background: rgba(12,163,12,0.16); border: 1px solid #0ca30c;}
   .status.uwaga {background: rgba(250,178,25,0.14); border: 1px solid #fab219;}
@@ -146,11 +142,6 @@ def zoom_dla(zasieg_m, szerokosc_px, lat):
     return math.log2(78_271.5 * math.cos(math.radians(lat)) * szerokosc_px / zasieg_m)
 
 
-def kafel(opis, liczba, pod=""):
-    st.markdown(f'<div class="kafel"><div class="opis">{opis}</div><div class="liczba">{liczba}</div>'
-                f'<div class="pod">{pod}</div></div>', unsafe_allow_html=True)
-
-
 def ha(m2):
     """Metry kwadratowe -> czytelny tekst."""
     return f"{m2 / 10_000:.2f} ha".replace(".", ",") if m2 >= 1000 else f"{m2:.0f} m²"
@@ -159,15 +150,6 @@ def ha(m2):
 def pas_m2(r):
     """Powierzchnia sprawdzonego pasa: długość śladu × szerokość walca / cewki (przybliżenie)."""
     return r["dlugosc_m"] * config.ROBOTY[r["robot"]]["szerokosc_pasa_m"]
-
-
-def odmiana(n, jeden, kilka, wiele):
-    """Polska odmiana: 1 pole, 2 pola, 5 pól."""
-    if n == 1:
-        return f"{n} {jeden}"
-    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
-        return f"{n} {kilka}"
-    return f"{n} {wiele}"
 
 
 def nazwa_robota(robot):
@@ -213,7 +195,7 @@ KROKI = [
      "pole z wyraźną zmianą -> Go2 z wykrywaczem metali i georadarem, pole bez zmian -> tani walec."),
     ("Przejazdy wpływają do centrum", "Każdy robot po pracy oddaje plik przejazdu: ślad z pozycją uwierzytelnioną "
      "przez Galileo OSNMA i miejsca wykrytych min. Kliknij „Odbierz przejazd z robota” i patrz, jak zmienia się mapa "
-     "i liczby u góry."),
+     "i lista odebranych przejazdów."),
     ("Certyfikat działki", "Dla każdego przejazdu powstaje certyfikat: pas, który robot naprawdę sprawdził, "
      "oznaczone miny, status Galileo OSNMA i odcisk SHA-256 pliku. To materiał dla operatora rozminowania."),
     ("Lista dla saperów", "Robot tylko wykrywa i oznacza miny (spray + chorągiewka). Saperzy dostają gotową listę "
@@ -291,32 +273,7 @@ if demo:
             st.success(f"Odebrano **{ost}** · {nazwa_robota(r['robot'])} · pole {r['field_id']} · "
                        f"{r['liczba_punktow']} punktów śladu · {wynik} · {osnma} · SHA-256 {r['sha256'][:16]}…")
 
-# ---------------------------------------------------------------------------
-# Liczby (agregacja)
-# ---------------------------------------------------------------------------
 pola_sprawdzone = {r["field_id"] for r in przejazdy}
-pow_pasow = sum(pas_m2(r) for r in przejazdy)
-alarmy = sum(r["wykrycia"] for r in przejazdy if r["robot"] == "unitree")
-odpalenia = sum(r["odpalenia"] for r in przejazdy)
-punkty = sum(r["liczba_punktow"] for r in przejazdy)
-punkty_osnma = sum(r["punkty_osnma"] for r in przejazdy)
-go2_pol = sum(p["robot"] == "unitree" for p in pola)
-pow_obszaru = sum(p["powierzchnia_ha"] or 0 for p in pola)
-
-k1, k2, k3, k4 = st.columns(4)
-with k1:
-    kafel("Pola w obszarze", f"{len(pola)}",
-          f"{pow_obszaru:,.0f} ha".replace(",", " ") + f" · Go2: {odmiana(go2_pol, 'pole', 'pola', 'pól')}, "
-          f"walec: {len(pola) - go2_pol}")
-with k2:
-    kafel("Sprawdzone przez roboty", odmiana(len(pola_sprawdzone), "pole", "pola", "pól"),
-          f"{ha(pow_pasow)} pasów · {odmiana(len(przejazdy), 'przejazd', 'przejazdy', 'przejazdów')}")
-with k3:
-    kafel("Miny oznaczone, przekazane saperom", f"{alarmy}",
-          f"Go2: spray + chorągiewka · pod walcem odpaliło: {odpalenia}")
-with k4:
-    kafel("Ślad uwierzytelniony (Galileo OSNMA)", f"{punkty_osnma / punkty:.0%}" if punkty else "–",
-          f"{punkty_osnma} z {punkty} punktów śladu" if punkty else "brak przejazdów")
 st.write("")
 
 # ---------------------------------------------------------------------------

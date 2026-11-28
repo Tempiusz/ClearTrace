@@ -101,9 +101,8 @@ cd cleartrace
 
 i w przeglądarce (Chrome/Edge): `http://localhost:8501`.
 
-- **Demo dla jury** (domyślnie): 5 kroków z przyciskami Wstecz / Dalej: dane z kosmosu → przejazdy wpływają do centrum (przycisk „Odbierz przejazd z robota”, liczby i mapa się aktualizują) → certyfikat działki → lista dla saperów → czy dane są prawdziwe (SHA-256 oryginału i pliku ze zmienionym jednym znakiem).
+- **Demo dla jury** (domyślnie): 5 kroków z przyciskami Wstecz / Dalej: dane z kosmosu → przejazdy wpływają do centrum (przycisk „Odbierz przejazd z robota”, mapa i lista przejazdów się aktualizują) → certyfikat działki → lista dla saperów → czy dane są prawdziwe (SHA-256 oryginału i pliku ze zmienionym jednym znakiem).
 - **Pełny widok operatora**: wszystkie przejazdy naraz, przełącznik mapy „Wyniki przejazdów / Zmiany z Sentinel-2”, wybór pola z listy, wczytywanie nowych plików.
-- Liczby u góry to czysta agregacja: pola w obszarze, sprawdzone pola i hektary pasów, miny oznaczone i przekazane saperom, odsetek punktów śladu uwierzytelnionych przez Galileo OSNMA.
 - Kliknięcie pola z białym obrysem pokazuje **certyfikat działki**: ślad przejazdu (zielony = pozycja uwierzytelniona przez Galileo OSNMA, żółty = bez uwierzytelnienia), oznaczone miny ze stroną chorągiewki, skrót SHA-256 pliku przejazdu, PDF.
 - **Lista dla saperów**: tabela oznaczonych min do pobrania jako CSV albo GeoJSON.
 - Nic nie jest pobierane z internetu: mapy rysuje deck.gl wbudowany w Streamlit, a podkładem jest nasze zdjęcie z `cleartrace/static/`. Baza tworzy się sama przy pierwszym uruchomieniu.

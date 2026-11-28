@@ -30,7 +30,7 @@ Adres online: **https://cleartrace.streamlit.app** (kod QR jest na slajdach). Lo
   6. `run-gen-003` Go2, izium-624, bez alarmów,
   7. `run-gen-006` walec, izium-991, mina naciskowa odpaliła pod walcem.
 - Po każdym kliknięciu zielony pasek mówi, co przyszło (robot, pole, alarmy, OSNMA, początek skrótu SHA-256),
-  a kafelki u góry i kolory pól się aktualizują.
+  a kolory pól i lista odebranych przejazdów się aktualizują.
 - Do powiedzenia: „Każdy robot po pracy oddaje plik: ślad z pozycją uwierzytelnioną przez Galileo OSNMA
   i miejsca wykrytych min. Centrum danych tylko to zlicza i układa na mapie.”
 - Wystarczą 3–4 przejazdy (do pierwszego Go2 z minami). **Dalej →**
