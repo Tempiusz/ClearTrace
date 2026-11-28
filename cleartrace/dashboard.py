@@ -25,9 +25,16 @@ import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
+import importlib
+
 import baza
 import config
 import wspolne
+
+# Streamlit Cloud po aktualizacji kodu przeładowuje tylko dashboard.py, a nasze moduły zostają w pamięci
+# w starej wersji. Przeładowujemy je jawnie (kolejność: config, potem moduły, które z niego korzystają).
+for _modul in (config, wspolne, baza):
+    importlib.reload(_modul)
 
 st.set_page_config(page_title="ClearTrace · centrum danych", layout="wide")
 
