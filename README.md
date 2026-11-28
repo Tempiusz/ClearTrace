@@ -50,6 +50,10 @@ Test połączenia (ma wypisać `OK`):
 | `trasa_pokrycia.py` | trasa „kosiarki” dla robotyka (domyślnie fragment 30 × 30 m) | `wyniki/trasa_*.json` |
 | `generator_przejazdow.py` | 7 przykładowych (symulowanych) przejazdów w uzgodnionym formacie: detekcje i neutralizacje na polach z klucza odpowiedzi, jeden przejazd z zagłuszaniem GNSS | `przejazdy/przyklady/*.json` |
 | `baza.py` | baza SQLite (pola, przejazdy, zdarzenia); wczytuje pliki przejazdów z `przejazdy/`, sprawdza format, liczy SHA-256 pliku i status OSNMA | `baza/cleartrace.db` |
+| `krok4_nauka_z_przejazdow.py` | domknięcie pętli: model douczony na wynikach plików przejazdów z bazy (widok „Po przejazdach”; dashboard robi to też przyciskiem) | `wyniki/priorytety.json` |
+| `eksport_terenu.py` | teren dla robotyka (Isaac Sim): siatka OBJ z DEM + tekstura Sentinel-2 + mapa wysokości, dla pól z przejazdami i trasami | `wyniki/teren/<pole>/` |
+| `certyfikat_pdf.py` | certyfikat działki jako PDF (A4) dla każdego przejazdu; dashboard ma przycisk „Pobierz certyfikat (PDF)” | `wyniki/certyfikaty/*.pdf` |
+| `paczka_zip.py` | pakuje materiały dla zespołu (teren, trasy, przejazdy, certyfikaty, scenariusz nagrania) | `ClearTrace_informatyk_paczka_*.zip` |
 | `podklad_mapy.py` | podkład mapy dla dashboardu z naszych zdjęć Sentinel-2 (2021 i 2024), przeliczony do Web Mercator | `static/s2_*.png`, `static/podklad.json` |
 | `dashboard.py` | dashboard Streamlit: mapa priorytetów (przed/po nauce), wykres trafności, certyfikat działki | strona `http://localhost:8501` |
 | `krok1_falszywe_pola.py` | zapasowo: 225 zmyślonych pól (bez internetu) | `wyniki/pola.json` |
@@ -62,8 +66,14 @@ cd cleartrace
 ..\.venv\Scripts\python trasa_pokrycia.py
 ..\.venv\Scripts\python generator_przejazdow.py
 ..\.venv\Scripts\python baza.py --od-nowa
+..\.venv\Scripts\python krok4_nauka_z_przejazdow.py
 ..\.venv\Scripts\python podklad_mapy.py
+..\.venv\Scripts\python eksport_terenu.py
+..\.venv\Scripts\python certyfikat_pdf.py
+..\.venv\Scripts\python paczka_zip.py
 ```
+
+Scenariusz nagrania ujęć z dashboardu do filmu: `SCENARIUSZ_NAGRANIA.md`.
 
 ## Dashboard (działa offline)
 

@@ -12,6 +12,10 @@ __pycache__/
 # Duże pobrane dane (każdy pobiera sam: python krok1_prawdziwe_dane.py)
 dane/
 
+# Teren i certyfikaty PDF - odtwarzane skryptami, gotowe są w ClearTrace_informatyk_paczka_*.zip
+cleartrace/wyniki/teren/
+cleartrace/wyniki/certyfikaty/
+
 # Baza SQLite - odtwarzana z plików: python baza.py --od-nowa
 *.db
 

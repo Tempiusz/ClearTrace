@@ -181,9 +181,18 @@ st.write("")
 # ---------------------------------------------------------------------------
 kol_mapa, kol_bok = st.columns([2.3, 1], gap="large")
 
+# Trzeci widok mapy: model douczony na plikach przejazdów z bazy (krok4_nauka_z_przejazdow.py)
+po_przejazdach = {p["field_id"]: p for p in priorytety["pola"] if "priorytet_przejazdy" in p}
+WIDOKI = ["Przed nauką", "Po nauce"] + (["Po przejazdach"] if po_przejazdach else [])
+
 with kol_bok:
-    widok = st.segmented_control("Mapa priorytetów", ["Przed nauką", "Po nauce"], default="Przed nauką",
+    widok = st.segmented_control("Mapa priorytetów", WIDOKI, default="Przed nauką",
                                  key="widok") or "Przed nauką"
+    if widok == "Po przejazdach":
+        nz = priorytety.get("nauka_z_przejazdow", {})
+        st.markdown(f'<div class="przypis">Model douczony na {nz.get("pol_z_przejazdow", "?")} polach z plików '
+                    f'przejazdów (z minami: {nz.get("w_tym_z_minami", "?")}). Zmienione priorytety względem '
+                    f'„Po nauce”: {nz.get("zmienionych_priorytetow", "?")}.</div>', unsafe_allow_html=True)
     rok_podkladu = st.segmented_control("Zdjęcie Sentinel-2", ["2021", "2024"], default="2024",
                                         key="podklad") or "2024"
     st.markdown(f"""<div class="legenda">
@@ -214,12 +223,20 @@ with kol_bok:
                 unsafe_allow_html=True)
 
 with kol_mapa:
-    klucz = "priorytet_po" if widok == "Po nauce" else "priorytet_przed"
-    klucz_ryzyka = "ryzyko_po" if widok == "Po nauce" else "ryzyko_przed"
+    def priorytet_i_ryzyko(p):
+        """Priorytet i ryzyko pola w wybranym widoku mapy."""
+        if widok == "Po przejazdach" and p["field_id"] in po_przejazdach:
+            q = po_przejazdach[p["field_id"]]
+            return q["priorytet_przejazdy"], q["ryzyko_przejazdy"]
+        if widok == "Przed nauką":
+            return p["priorytet_przed"], p["ryzyko_przed"]
+        return p["priorytet_po"], p["ryzyko_po"]
+
     wybrane = st.session_state.get("pole")
     dane_mapy = []
     for p in pola:
-        kolor = CZERWONY if p[klucz] == "wysoki" else ZIELONY
+        priorytet, ryzyko_pola = priorytet_i_ryzyko(p)
+        kolor = CZERWONY if priorytet == "wysoki" else ZIELONY
         if p["field_id"] == wybrane:
             obrys, grubosc = POMARANCZOWY, 4
         elif p["przejazdow"]:
@@ -230,8 +247,8 @@ with kol_mapa:
             "field_id": p["field_id"],
             "polygon": [[lon, lat] for lat, lon in json.loads(p["wielokat_latlon"])],
             "kolor": kolor + [150], "obrys": obrys, "grubosc": grubosc,
-            "priorytet": p[klucz], "ryzyko": f"{p[klucz_ryzyka]:.0%}",
-            "robot": "Unitree z wykrywaczem" if p[klucz] == "wysoki" else "walec",
+            "priorytet": priorytet, "ryzyko": f"{ryzyko_pola:.0%}",
+            "robot": "Unitree z wykrywaczem" if priorytet == "wysoki" else "walec",
             "przejazdow": p["przejazdow"],
         })
     warstwa_pol = pdk.Layer(
@@ -273,11 +290,16 @@ with kol_bok:
 
     # Odświeżenie: wczytanie nowych plików przejazdów od robotyka bez restartu dashboardu
     with st.expander("Wczytaj nowe przejazdy z folderu przejazdy/"):
-        if st.button("Wczytaj nowe pliki"):
+        if st.button("Wczytaj nowe pliki i naucz model"):
             b = baza.polacz()
             for linia in baza.wczytaj_wszystkie(b):
                 st.text(linia)
             b.close()
+            # Domknięcie pętli: model uczy się ponownie na wynikach przejazdów -> widok "Po przejazdach"
+            from krok4_nauka_z_przejazdow import naucz_z_przejazdow
+            o = naucz_z_przejazdow()
+            st.success(f"Model douczony: {o['pol_z_przejazdow']} pól z przejazdów, "
+                       f"zmienione priorytety: {o['zmienionych_priorytetow']}. Wybierz widok „Po przejazdach”.")
             st.cache_data.clear()
 
 # ---------------------------------------------------------------------------
@@ -445,6 +467,9 @@ with kol_dane:
     if plik.exists():
         b2.download_button("Pobierz plik przejazdu", plik.read_bytes(), file_name=f"{run_id}.json",
                            mime="application/json", width="stretch")
+    from certyfikat_pdf import certyfikat_pdf
+    st.download_button("📄 Pobierz certyfikat (PDF)", certyfikat_pdf(run_id),
+                       file_name=f"certyfikat_{pole_id}_{run_id}.pdf", mime="application/pdf", width="stretch")
 
 st.write("")
 st.markdown('<div class="przypis">Przejazdy w demo są symulowane, a miny i etykiety syntetyczne - pokazujemy '
