@@ -43,12 +43,18 @@ To jest plan przejazdu. Punkty to **punkt roboczy** (środek walca lub cewki), n
               "strona_zrzutu": "right"}]}        // tylko Unitree: "left" / "right"
 ```
 
-## Plik przejazdu (od robotyka, format uzgodniony, bez zmian)
+## Plik przejazdu (od robotyka), wersja 2
+Ustalone przez zespół (dokument Gosi „ClearTrace_roboty_dla_informatyka”, wersja 2, rozdz. 2).
 ```json
-{"run_id": "run-001", "robot": "walec", "field_id": "izium-017",
- "trace": [{"t": "2026-11-29T10:00:00Z", "lat": 49.21, "lon": 37.25, "osnma": true}],
+{"run_id": "run-001", "robot": "unitree", "field_id": "izium-017",
+ "trace": [{"t": "2026-11-29T10:00:00Z", "lat": 49.21, "lon": 37.25, "osnma": true, "hdg": 12.5}],
  "events": [{"type": "detection", "t": "...", "lat": ..., "lon": ...},
-            {"type": "neutralization", "t": "...", "lat": ..., "lon": ...}]}
+            {"type": "neutralization", "t": "...", "lat": ..., "lon": ..., "side": "left"}]}
 ```
-`robot`: `"walec"` albo `"unitree"`; `type`: `"detection"` albo `"neutralization"`.
-Do ustalenia z robotykiem (propozycja Gosi): `trace` zawiera punkt roboczy, a nie antenę. Opcjonalnie w `neutralization` może być pole `"side": "left"/"right"`.
+- `robot`: `"walec"` albo `"unitree"`; `type`: `"detection"` albo `"neutralization"`.
+- `trace` to pozycja **anteny GNSS** (tę pozycję uwierzytelnia Galileo OSNMA i z tych surowych danych liczymy skrót SHA-256).
+- `hdg`: kurs robota w stopniach (0 = północ, zgodnie z ruchem wskazówek zegara). Pas, który robot naprawdę sprawdził, liczy centrum danych: walec 1,77 m przed anteną, cewka Go2 0,93 m przed anteną (`wspolne.slad_roboczy`). Jeśli `hdg` brak, kurs liczymy z kierunku ruchu.
+- `detection`: pozycja środka cewki (Unitree).
+- `neutralization`: pozycja miny. Unitree dopisuje `side` (`"left"`/`"right"`): ładunek leży 0,19 m w tę stronę. Walec nie kładzie ładunku (mina wybucha pod walcem), więc bez `side`.
+- Pola `hdg` i `side` są opcjonalne: plik bez nich też się wczyta.
+- Certyfikat z przejazdu walca: „sprawdzone na miny przeciwpiechotne naciskowe”, nigdy „pole czyste”.

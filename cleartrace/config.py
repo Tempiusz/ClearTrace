@@ -5,7 +5,7 @@ Zasada: liczby wpisujemy TYLKO tutaj. Pozostałe skrypty je stąd importują.
 Jeśli Gosia albo robotyk zmienią jakąś wartość, poprawiamy ją tylko w tym pliku.
 
 Oznaczenia w komentarzach:
-  [GOSIA]     - dane od konstruktorki (ClearTrace_roboty_dla_informatyka.docx, wersja 1, 28.11.2026)
+  [GOSIA]     - dane od Gosi, konstruktor (ClearTrace_roboty_dla_informatyka.docx, wersja 2, 28.11.2026)
   [ZAŁOŻENIE] - nasza robocza wartość, do potwierdzenia
   [SYNTETYCZNE] - dotyczy zmyślonego "klucza odpowiedzi" (etykiety min NIE są prawdziwe)
 """

@@ -83,7 +83,7 @@ i w przeglądarce (Chrome/Edge): `http://localhost:8501`.
 
 Pliki przejazdów od robotyka wrzucamy do `cleartrace/przejazdy/` i wczytujemy poleceniem `python baza.py`. Plik o tym samym `run_id`, ale innym skrócie SHA-256, zostanie odrzucony (ktoś zmienił dane).
 
-Wszystkie założenia (parametry robotów od konstruktorki, obszar, parametry pętli) są w `cleartrace/config.py`. Formaty plików JSON dla zespołu opisuje `cleartrace/FORMATY.md`.
+Wszystkie założenia (parametry robotów od Gosi, konstruktor, obszar, parametry pętli) są w `cleartrace/config.py`. Formaty plików JSON dla zespołu opisuje `cleartrace/FORMATY.md`.
 
 ## Źródła danych i licencje
 

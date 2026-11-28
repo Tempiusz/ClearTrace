@@ -28,6 +28,7 @@ import streamlit as st
 
 import baza
 import config
+import wspolne
 
 st.set_page_config(page_title="ClearTrace · centrum danych", page_icon="🛰️", layout="wide")
 
@@ -102,8 +103,12 @@ def wczytaj_przejazdy():
 def wczytaj_slad_i_zdarzenia(run_id):
     b = baza.polacz()
     slad = json.loads(b.execute("SELECT slad FROM przejazdy WHERE run_id = ?", (run_id,)).fetchone()[0])
-    zdarzenia = [dict(w) for w in b.execute(
-        "SELECT typ, t, lat, lon FROM zdarzenia WHERE run_id = ? ORDER BY t", (run_id,)).fetchall()]
+    zdarzenia = []
+    for w in b.execute("SELECT typ, t, lat, lon, dodatkowe FROM zdarzenia WHERE run_id = ? ORDER BY t",
+                       (run_id,)).fetchall():
+        z = dict(w)
+        z["side"] = json.loads(z.pop("dodatkowe") or "{}").get("side")   # strona ładunku (tylko Unitree)
+        zdarzenia.append(z)
     b.close()
     return slad, zdarzenia
 
@@ -306,6 +311,11 @@ else:
     run_id = przejazdy_pola[0]["run_id"]
 r = next(x for x in przejazdy_pola if x["run_id"] == run_id)
 slad, zdarzenia = wczytaj_slad_i_zdarzenia(run_id)
+# W pliku jest pozycja ANTENY. Pas, który robot naprawdę sprawdził (środek walca / cewki),
+# liczymy wzorami Gosi: antena + kurs "hdg" + odległość antena -> walec / cewka.
+slad_pasa = wspolne.slad_roboczy(slad, r["robot"])
+d_anteny = config.ROBOTY[r["robot"]]["antena_do_punktu_m"]
+walec = r["robot"] == "walec"
 
 # Status OSNMA: zielony tylko wtedy, gdy WSZYSTKIE punkty śladu są uwierzytelnione
 if r["osnma_ok"]:
@@ -317,12 +327,23 @@ else:
                 f'{r["liczba_punktow"]} punktów bez podpisu Galileo OSNMA (np. zagłuszanie GNSS, jazda na '
                 f'odometrii). Ten fragment wymaga weryfikacji.</div>', unsafe_allow_html=True)
 
+# Zakres sprawdzenia: co dany robot potrafi wykluczyć (reguła Gosi - walec nigdy nie daje "pole czyste")
+if walec:
+    st.markdown('<div class="przypis"><b>Zakres sprawdzenia:</b> walec - miny przeciwpiechotne naciskowe '
+                "(PMN-2, PFM-1). Walec nie odpala i nie wykrywa min przeciwpancernych (np. TM-62); "
+                "to ryzyko ocenia model priorytetów.</div>", unsafe_allow_html=True)
+else:
+    st.markdown('<div class="przypis"><b>Zakres sprawdzenia:</b> Unitree z wykrywaczem metalu (cewka Ø 0,30 m) - '
+                "miny z elementami metalowymi. Miny prawie całe plastikowe (np. PFM-1) wykrywacz widzi słabo."
+                "</div>", unsafe_allow_html=True)
+st.write("")
+
 kol_slad, kol_dane = st.columns([1.4, 1], gap="large")
 
 with kol_slad:
-    # Ślad dzielimy na kawałki: zielone (OSNMA) i pomarańczowe (bez uwierzytelnienia)
-    kawalki, obecny = [], [slad[0]]
-    for a, b in zip(slad, slad[1:]):
+    # Ślad PASA (walec / cewka) dzielimy na kawałki: zielone (OSNMA) i pomarańczowe (bez uwierzytelnienia)
+    kawalki, obecny = [], [slad_pasa[0]]
+    for a, b in zip(slad_pasa, slad_pasa[1:]):
         if b["osnma"] != a["osnma"]:
             kawalki.append({"path": [[p["lon"], p["lat"]] for p in obecny + [b]],
                             "kolor": ZIELONY if a["osnma"] else POMARANCZOWY})
@@ -334,14 +355,16 @@ with kol_slad:
 
     punkty_zdarzen = [{
         "pozycja": [z["lon"], z["lat"]], "t": z["t"].replace("T", " ").replace("Z", " UTC"),
-        "nazwa": "detekcja miny" if z["typ"] == "detection" else "neutralizacja (niszczenie na miejscu)",
+        "nazwa": ("detekcja miny" if z["typ"] == "detection" else
+                  "mina odpalona pod walcem (niszczenie na miejscu)" if walec else
+                  "neutralizacja (niszczenie na miejscu)"),
         "kolor": CZERWONY + [255] if z["typ"] == "detection" else [0, 0, 0, 0],
         "obrys": CZERWONY if z["typ"] == "detection" else BIALY,
         "promien": 0.45 if z["typ"] == "detection" else 0.9,
     } for z in zdarzenia]
 
-    lat0 = sum(p["lat"] for p in slad) / len(slad)
-    lon0 = sum(p["lon"] for p in slad) / len(slad)
+    lat0 = sum(p["lat"] for p in slad_pasa) / len(slad_pasa)
+    lon0 = sum(p["lon"] for p in slad_pasa) / len(slad_pasa)
     mapa_sladu = pdk.Deck(
         layers=[
             warstwa_podkladu(rok_podkladu, przezroczystosc=0.45),   # przyciemnione - ślad ma być widoczny
@@ -365,10 +388,13 @@ with kol_slad:
     )
     st.pydeck_chart(mapa_sladu, height=520, key=f"slad_{run_id}")
     st.markdown(
-        '<div class="legenda"><div><span class="kw" style="background:#0ca30c"></span>ślad z podpisem Galileo '
-        'OSNMA &nbsp; <span class="kw" style="background:#fab219"></span>ślad bez podpisu &nbsp; '
+        '<div class="legenda"><div><span class="kw" style="background:#0ca30c"></span>pas z podpisem Galileo '
+        'OSNMA &nbsp; <span class="kw" style="background:#fab219"></span>pas bez podpisu &nbsp; '
         '<span class="kw" style="background:#d03b3b; border-radius:50%"></span>detekcja &nbsp; '
-        '<span class="kw" style="border:2px solid #f0efec; border-radius:50%"></span>neutralizacja</div></div>',
+        '<span class="kw" style="border:2px solid #f0efec; border-radius:50%"></span>neutralizacja</div>'
+        f'<div class="przypis">Linia pokazuje środek {"walca" if walec else "cewki"}: pozycja anteny Galileo '
+        f"przesunięta o {f'{d_anteny:.2f}'.replace('.', ',')} m do przodu wzdłuż kursu robota "
+        "(pole „hdg”).</div></div>",
         unsafe_allow_html=True)
 
 with kol_dane:
@@ -386,13 +412,24 @@ with kol_dane:
                f"{r['koniec'][11:19]} UTC · ślad {r['dlugosc_m']:.0f} m · {r['liczba_punktow']} punktów")
 
     if zdarzenia:
-        tabela = pd.DataFrame([{
-            "Zdarzenie": "Detekcja miny" if z["typ"] == "detection" else "Neutralizacja (na miejscu)",
-            "Czas (UTC)": z["t"][11:19], "Szerokość": f"{z['lat']:.7f}", "Długość": f"{z['lon']:.7f}",
-        } for z in zdarzenia])
-        st.dataframe(tabela, hide_index=True, width="stretch")
+        strony = {"left": "w lewo", "right": "w prawo"}
+        wiersze = []
+        for z in zdarzenia:
+            wiersz = {
+                "Zdarzenie": ("Detekcja miny" if z["typ"] == "detection" else
+                              "Odpalona pod walcem" if walec else "Neutralizacja (na miejscu)"),
+                "Czas (UTC)": z["t"][11:19], "Szerokość": f"{z['lat']:.7f}", "Długość": f"{z['lon']:.7f}",
+            }
+            if not walec:   # Unitree: gdzie leżał ładunek (0,19 m w bok od miny)
+                wiersz["Ładunek"] = strony.get(z["side"], "") if z["side"] else ""
+            wiersze.append(wiersz)
+        st.dataframe(pd.DataFrame(wiersze), hide_index=True, width="stretch")
+    elif walec:
+        # Reguła Gosi: z przejazdu walca NIGDY "pole czyste"
+        st.success("Sprawdzone na miny przeciwpiechotne naciskowe: walec nie odpalił żadnej miny na tym fragmencie. "
+                   "To nie wyklucza min przeciwpancernych.")
     else:
-        st.success("Brak detekcji i neutralizacji - na sprawdzonym fragmencie nie znaleziono min.")
+        st.success("Wykrywacz metalu nie wskazał min na sprawdzonym fragmencie.")
 
     st.markdown("**Skrót SHA-256 pliku przejazdu** (odcisk palca danych)")
     st.code(r["sha256"], language=None)

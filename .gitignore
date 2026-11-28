@@ -19,6 +19,11 @@ dane/
 *.log
 dane_log.txt
 
+# Materiały zespołu (CAD, rendery, dokumenty) - nie do repo z kodem
+wszystko/
+ClearTrace_CAD_paczka*/
+cleartrace/ClearTrace_CAD_paczka*/
+
 # Wewnętrzne dokumenty zespołu (plan pitchu, dane od Gosi) - nie do publicznego repo.
 # Jeśli repo będzie prywatne i chcecie je mieć w gicie, usuńcie te linie.
 plan.txt

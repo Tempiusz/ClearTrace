@@ -149,6 +149,10 @@ def sprawdz_przejazd(dane):
             except (KeyError, TypeError, ValueError):
                 bledy.append(f"trace[{i}]: potrzebne t (czas ISO), lat, lon, osnma (true/false)")
                 break
+            # "hdg" (kurs w stopniach) jest opcjonalne, ale jeśli jest, musi być liczbą 0-360
+            if "hdg" in p and not (isinstance(p["hdg"], (int, float)) and 0 <= p["hdg"] <= 360):
+                bledy.append(f"trace[{i}]: hdg musi być liczbą od 0 do 360 (kurs od północy)")
+                break
     for i, z in enumerate(dane["events"]):
         try:
             if z["type"] not in TYPY_ZDARZEN:
@@ -157,6 +161,10 @@ def sprawdz_przejazd(dane):
             float(z["lat"]), float(z["lon"])
         except (KeyError, TypeError, ValueError):
             bledy.append(f"events[{i}]: potrzebne type, t (czas ISO), lat, lon")
+            continue
+        # "side" (strona, po której leży ładunek) jest opcjonalne; jeśli jest: "left" albo "right"
+        if "side" in z and z["side"] not in ("left", "right"):
+            bledy.append(f"events[{i}]: side = '{z['side']}', a powinno być 'left' albo 'right'")
     return bledy
 
 
@@ -237,7 +245,10 @@ def wczytaj_wszystkie(baza, nadpisz=False):
 def etykiety_z_przejazdow(baza):
     """
     Etykiety, które przejazdy zwracają do modelu: pole -> 1 (były miny: detekcja albo neutralizacja)
-    albo 0 (przejazd bez zdarzeń = czysto). To jest "wynik wraca do centrum danych".
+    albo 0 (przejazd bez zdarzeń). To jest "wynik wraca do centrum danych".
+
+    UWAGA: 0 NIE znaczy "pole czyste". Walec sprawdza tylko miny przeciwpiechotne naciskowe
+    (min przeciwpancernych nie odpala ani nie wykrywa), a wykrywacz słabo widzi miny plastikowe.
     """
     wiersze = baza.execute(
         """SELECT p.field_id, COUNT(z.id) AS zdarzen

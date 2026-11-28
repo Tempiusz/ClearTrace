@@ -2,6 +2,7 @@
 wspolne.py - małe funkcje używane przez kilka skryptów.
 
   * przeliczanie współrzędnych: metry (UTM 37N) <-> stopnie (lat/lon),
+  * przeliczanie śladu ANTENY GNSS na ślad walca / cewki (wzory Gosi),
   * syntetyczny "klucz odpowiedzi" (które pola są zaminowane - ZMYŚLONE),
   * zapis/odczyt pliku pola.json.
 
@@ -10,6 +11,7 @@ i do pól zmyślonych, i do prawdziwych pól z OpenStreetMap.
 """
 
 import json
+import math
 
 import numpy as np
 from pyproj import Transformer
@@ -39,6 +41,58 @@ def wielokat_m_na_latlon(wielokat_m):
     for x, y in wielokat_m:
         lat, lon = metry_na_latlon(x, y)
         wynik.append([round(lat, 6), round(lon, 6)])
+    return wynik
+
+
+# ---------------------------------------------------------------------------
+# Ślad anteny -> ślad walca / cewki
+# ---------------------------------------------------------------------------
+# Ustalenie zespołu (dokument Gosi, wersja 2): w pliku przejazdu "trace" to pozycja ANTENY GNSS,
+# bo tę pozycję uwierzytelnia Galileo OSNMA i z tych surowych danych liczymy skrót SHA-256.
+# Walec / cewka są przed anteną (walec 1,77 m, cewka 0,93 m), więc pas, który robot naprawdę
+# sprawdził, liczymy tutaj, w centrum danych. Surowy plik zostaje nietknięty.
+
+def przesun(lat, lon, kurs_stopnie, d_m, b_m=0.0):
+    """
+    Punkt d metrów do przodu i b metrów w lewo od anteny (wzory z dokumentu Gosi, rozdz. 2):
+      N = N_anteny + d·cos ψ + b·sin ψ
+      E = E_anteny + d·sin ψ − b·cos ψ
+    ψ = kurs od północy, zgodnie z ruchem wskazówek zegara. Metry -> stopnie: 1° szer. ≈ 111 320 m.
+    """
+    psi = math.radians(kurs_stopnie)
+    d_n = d_m * math.cos(psi) + b_m * math.sin(psi)
+    d_e = d_m * math.sin(psi) - b_m * math.cos(psi)
+    return lat + d_n / 111_320, lon + d_e / (111_320 * math.cos(math.radians(lat)))
+
+
+def kurs_miedzy(lat1, lon1, lat2, lon2):
+    """Kurs (stopnie od północy) z punktu 1 do punktu 2."""
+    d_n = (lat2 - lat1) * 111_320
+    d_e = (lon2 - lon1) * 111_320 * math.cos(math.radians(lat1))
+    return math.degrees(math.atan2(d_e, d_n)) % 360
+
+
+def slad_roboczy(slad, robot):
+    """
+    Ślad anteny -> ślad punktu roboczego (środek walca albo cewki).
+    Kurs bierzemy z pola "hdg" (jeśli robot go podał). Jeśli go nie ma, liczymy kurs
+    z kierunku ruchu między sąsiednimi punktami (gdy robot stoi - zostaje poprzedni kurs).
+    Zwraca nową listę punktów (t, lat, lon, osnma); oryginał się nie zmienia.
+    """
+    d = config.ROBOTY[robot]["antena_do_punktu_m"]
+    wynik, ostatni_kurs = [], None
+    for i, p in enumerate(slad):
+        kurs = p.get("hdg")
+        if kurs is None:
+            a, b = slad[max(i - 1, 0)], slad[min(i + 1, len(slad) - 1)]
+            ruch_m = math.hypot((b["lat"] - a["lat"]) * 111_320,
+                                (b["lon"] - a["lon"]) * 111_320 * math.cos(math.radians(a["lat"])))
+            kurs = kurs_miedzy(a["lat"], a["lon"], b["lat"], b["lon"]) if ruch_m > 0.05 else ostatni_kurs
+        if kurs is None:                       # robot stoi od samego początku - nie wiemy, w którą stronę patrzy
+            kurs = 0.0
+        ostatni_kurs = kurs
+        lat, lon = przesun(p["lat"], p["lon"], kurs, d)
+        wynik.append({"t": p["t"], "lat": lat, "lon": lon, "osnma": p["osnma"]})
     return wynik
 
 
