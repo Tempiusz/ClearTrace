@@ -457,7 +457,7 @@ def stopka():
 
 
 if demo and krok == 1:
-    st.info("Najedź na pole, żeby zobaczyć dane z Sentinel-2. Kliknij **Dalej →**, żeby roboty zaczęły pracę.")
+    st.info("Najedź na pole, żeby zobaczyć jego numer i powierzchnię. Kliknij **Dalej →**, żeby roboty zaczęły pracę.")
     stopka()
     st.stop()
 
