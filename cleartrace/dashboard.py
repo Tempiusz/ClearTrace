@@ -30,7 +30,7 @@ import baza
 import config
 import wspolne
 
-st.set_page_config(page_title="ClearTrace · centrum danych", page_icon="🛰️", layout="wide")
+st.set_page_config(page_title="ClearTrace · centrum danych", layout="wide")
 
 # Kolory: czerwony = wysoki priorytet, zielony = niski (zawsze z podpisem w legendzie)
 CZERWONY, ZIELONY = [208, 59, 59], [12, 163, 12]
@@ -159,7 +159,7 @@ przejazdy = wczytaj_przejazdy()
 priorytety = wczytaj_priorytety()
 srednia = priorytety["trafnosc_srednia"]
 
-st.markdown("## 🛰️ ClearTrace · centrum danych")
+st.markdown("## ClearTrace · centrum danych")
 st.caption(f"Pola rolne w okolicach Izium (obwód charkowski) · obszar 10 × 10 km · środek {config.SRODEK_LAT} N, "
            f"{config.SRODEK_LON} E · zdjęcia Copernicus Sentinel-2 · pozycje robotów podpisane przez Galileo OSNMA")
 
@@ -317,7 +317,7 @@ if not pole_id:
 pole = next(p for p in pola if p["field_id"] == pole_id)
 przejazdy_pola = [r for r in przejazdy if r["field_id"] == pole_id]
 
-st.markdown(f"### 📜 Certyfikat działki {pole_id}")
+st.markdown(f"### Certyfikat działki {pole_id}")
 st.markdown(
     f'<div class="przypis">Priorytet przed nauką: <b>{pole["priorytet_przed"]}</b> → po nauce: '
     f'<b>{pole["priorytet_po"]}</b> (ryzyko wg modelu {pole["ryzyko_po"]:.0%}) · powierzchnia '
@@ -344,11 +344,11 @@ walec = r["robot"] == "walec"
 
 # Status OSNMA: zielony tylko wtedy, gdy WSZYSTKIE punkty śladu są uwierzytelnione
 if r["osnma_ok"]:
-    st.markdown(f'<div class="status ok">✔ <b>Pozycja uwierzytelniona przez Galileo OSNMA</b> - '
+    st.markdown(f'<div class="status ok"><b>Pozycja uwierzytelniona przez Galileo OSNMA</b> - '
                 f'{r["punkty_osnma"]} z {r["liczba_punktow"]} punktów śladu</div>', unsafe_allow_html=True)
 else:
     brak = r["liczba_punktow"] - r["punkty_osnma"]
-    st.markdown(f'<div class="status uwaga">⚠ <b>Ślad niepełnie uwierzytelniony</b> - {brak} z '
+    st.markdown(f'<div class="status uwaga"><b>Ślad niepełnie uwierzytelniony</b> - {brak} z '
                 f'{r["liczba_punktow"]} punktów bez podpisu Galileo OSNMA (np. zagłuszanie GNSS, jazda na '
                 f'odometrii). Ten fragment wymaga weryfikacji.</div>', unsafe_allow_html=True)
 
@@ -464,14 +464,14 @@ with kol_dane:
         if not plik.exists():
             st.error("Nie znaleziono pliku przejazdu na dysku.")
         elif hashlib.sha256(plik.read_bytes()).hexdigest() == r["sha256"]:
-            st.success("✔ Skrót zgodny - plik nie był zmieniany od wczytania do centrum danych.")
+            st.success("Skrót zgodny - plik nie był zmieniany od wczytania do centrum danych.")
         else:
-            st.error("✘ Skrót NIEZGODNY - plik został zmieniony po wczytaniu!")
+            st.error("Skrót NIEZGODNY - plik został zmieniony po wczytaniu!")
     if plik.exists():
         b2.download_button("Pobierz plik przejazdu", plik.read_bytes(), file_name=f"{run_id}.json",
                            mime="application/json", width="stretch")
     from certyfikat_pdf import certyfikat_pdf
-    st.download_button("📄 Pobierz certyfikat (PDF)", certyfikat_pdf(run_id),
+    st.download_button("Pobierz certyfikat (PDF)", certyfikat_pdf(run_id),
                        file_name=f"certyfikat_{pole_id}_{run_id}.pdf", mime="application/pdf", width="stretch")
 
 st.write("")

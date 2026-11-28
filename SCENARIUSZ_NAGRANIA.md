@@ -29,15 +29,15 @@ Plan filmu przewiduje trzy ujęcia z dashboardu: **4–8 s** (mapa priorytetów)
 ## Ujęcie C (do 26–30 s): certyfikat z zielonym Galileo
 - Z listy „…albo wybierz pole z przejazdem” wybierz **izium-223** (Unitree, 3 detekcje).
 - Przewiń w dół do certyfikatu (kółko myszy poza mapą przewija stronę).
-- 0–2 s: kadr na zielony pasek „✔ Pozycja uwierzytelniona przez Galileo OSNMA” i mapę pasa z detekcjami.
-- 2–3 s: klik **Sprawdź skrót teraz**, pojawia się „✔ Skrót zgodny”.
+- 0–2 s: kadr na zielony pasek „Pozycja uwierzytelniona przez Galileo OSNMA” i mapę pasa z detekcjami.
+- 2–3 s: klik **Sprawdź skrót teraz**, pojawia się „Skrót zgodny”.
 - Tekst na filmie: „Galileo OSNMA podpisuje pozycję · certyfikat działki”.
 
 ## Ujęcia zapasowe (na slajdy albo pytania jury)
 - **izium-063**: zagłuszanie GNSS, pomarańczowy fragment śladu i pomarańczowy status.
 - **izium-991**: walec odpala minę na polu „zielonym” (pomyłka modelu wraca jako etykieta).
 - **izium-427**: walec bez min: „sprawdzone na miny przeciwpiechotne naciskowe… nie wyklucza min przeciwpancernych”.
-- Przycisk **📄 Pobierz certyfikat (PDF)**: gotowy certyfikat do pokazania jury.
+- Przycisk **Pobierz certyfikat (PDF)**: gotowy certyfikat do pokazania jury.
 
 ## Czego nie pokazywać / nie mówić
 - Nie mówić „pole czyste” przy walcu.
