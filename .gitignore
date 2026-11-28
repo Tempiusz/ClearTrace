@@ -1,0 +1,23 @@
+# Dane logowania - NIGDY do repozytorium
+.env
+
+# Środowisko Pythona
+.venv/
+__pycache__/
+*.pyc
+
+# Duże pobrane dane (każdy pobiera sam: python krok1_prawdziwe_dane.py)
+dane/
+
+# Dzienniki
+*.log
+dane_log.txt
+
+# Wewnętrzne dokumenty zespołu (plan pitchu, dane od Gosi) - nie do publicznego repo.
+# Jeśli repo będzie prywatne i chcecie je mieć w gicie, usuńcie te linie.
+plan.txt
+*.docx
+
+# Pliki blokady LibreOffice/Word
+.~lock.*
+~$*

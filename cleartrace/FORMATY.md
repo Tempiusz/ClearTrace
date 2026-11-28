@@ -1,0 +1,54 @@
+# ClearTrace: formaty plików (dla zespołu)
+
+Wszystkie pliki leżą w `cleartrace/wyniki/`. Współrzędne w metrach są w układzie **UTM 37N (EPSG:32637)**: x = na wschód, y = na północ. Współrzędne geograficzne zapisujemy jako **[lat, lon]**.
+
+## pola.json (krok 1)
+```json
+{"opis": "...", "uwaga": "...", "uklad_wielokat_m": "EPSG:32637", "kolejnosc_wielokat_latlon": "[lat, lon]",
+ "pola": [{"field_id": "izium-017",
+           "wielokat_m": [[x, y], ...],          // zamknięty: ostatni punkt = pierwszy
+           "wielokat_latlon": [[lat, lon], ...],
+           "ndvi_zmiana": -0.21,                 // NDVI 2023/24 minus NDVI 2021 (ujemne = pole straciło zieleń)
+           "dnbr": 0.12,                         // wzrost wskaźnika wypalenia
+           "nachylenie": 2.4,                    // stopnie
+           "_PRAWDA_zaminowane": false}]}        // ETYKIETA SYNTETYCZNA (zmyślona)
+```
+
+## priorytety.json (krok 3, przydział robotów)
+```json
+{"prog_wysokiego_priorytetu": 0.4,
+ "rundy": [{"runda": 0, "sprawdzonych_pol": 10, "trafnosc_zrownowazona": 0.88, "nowe_pola": ["izium-...", ...]}],
+ "trafnosc_srednia": [{"runda": 0, "sprawdzonych_pol": 10, "trafnosc_srednia": 0.78, "trafnosc_p25": ..., "trafnosc_p75": ...}],
+ "pola": [{"field_id": "izium-017", "ryzyko_przed": 0.12, "ryzyko_po": 0.05,
+           "priorytet_przed": "niski", "priorytet_po": "niski",
+           "robot": "walec",                    // "walec" albo "unitree" (wg mapy PO)
+           "sprawdzone_w_rundzie": null,        // numer rundy albo null
+           "pole_testowe": false}]}
+```
+
+## trasa_<field_id>_<robot>[_fragment30m].json (dla robotyka)
+To jest plan przejazdu. Punkty to **punkt roboczy** (środek walca lub cewki), nie antena.
+```json
+{"field_id": "izium-095", "robot": "unitree", "fragment_m": 30,
+ "uklad_utm": "EPSG:32637", "poczatek_lokalny_utm": [E0, N0],   // (0,0) układu lokalnego
+ "szerokosc_pasa_m": 0.3, "odstep_sciezek_m": 0.25, "predkosc_m_s": 0.25,
+ "liczba_sciezek": 120, "powierzchnia_m2": 900, "dlugosc_m": 3629.7, "czas_h": 4.03,
+ "czas_calego_pola_h_szacunek": 400.0,
+ "uwagi": ["..."],
+ "obszar_latlon": [[lat, lon], ...],
+ "sciezki": [{"nr": 1,
+              "start":  {"x_lok_m": 29.85, "y_lok_m": 0.0, "e_utm": ..., "n_utm": ..., "lat": ..., "lon": ...},
+              "koniec": {...},
+              "kurs_stopnie": 0.0,              // od północy, zgodnie z ruchem wskazówek zegara
+              "strona_zrzutu": "right"}]}        // tylko Unitree: "left" / "right"
+```
+
+## Plik przejazdu (od robotyka, format uzgodniony, bez zmian)
+```json
+{"run_id": "run-001", "robot": "walec", "field_id": "izium-017",
+ "trace": [{"t": "2026-11-29T10:00:00Z", "lat": 49.21, "lon": 37.25, "osnma": true}],
+ "events": [{"type": "detection", "t": "...", "lat": ..., "lon": ...},
+            {"type": "neutralization", "t": "...", "lat": ..., "lon": ...}]}
+```
+`robot`: `"walec"` albo `"unitree"`; `type`: `"detection"` albo `"neutralization"`.
+Do ustalenia z robotykiem (propozycja Gosi): `trace` zawiera punkt roboczy, a nie antenę. Opcjonalnie w `neutralization` może być pole `"side": "left"/"right"`.

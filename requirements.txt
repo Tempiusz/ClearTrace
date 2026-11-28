@@ -1,0 +1,27 @@
+# Biblioteki dla ClearTrace (centrum danych)
+# Instalacja:  .venv\Scripts\python -m pip install -r requirements.txt
+
+# --- liczenie i tabele ---
+numpy
+pandas
+
+# --- model (las losowy) ---
+scikit-learn
+
+# --- wykresy ---
+matplotlib
+
+# --- dane przestrzenne (rastry, wielokąty pól) ---
+rasterio
+geopandas
+shapely
+pyproj
+
+# --- pobieranie danych z internetu (Copernicus, OpenStreetMap) ---
+requests
+python-dotenv      # czyta login/hasło z pliku .env, żeby nie trzymać ich w kodzie
+
+# --- dashboard i mapy ---
+streamlit
+folium
+streamlit-folium   # pozwala kliknąć pole na mapie folium w Streamlit

@@ -1,0 +1,2568 @@
+{
+ "field_id": "izium-685",
+ "robot": "unitree",
+ "fragment_m": 30,
+ "uklad_utm": "EPSG:32637",
+ "poczatek_lokalny_utm": [
+  359561.243,
+  5438531.635
+ ],
+ "szerokosc_pasa_m": 0.3,
+ "odstep_sciezek_m": 0.25,
+ "predkosc_m_s": 0.25,
+ "liczba_sciezek": 120,
+ "powierzchnia_m2": 900.0,
+ "dlugosc_m": 3629.7,
+ "czas_h": 4.03,
+ "czas_calego_pola_h_szacunek": 103.9,
+ "uwagi": [
+  "Punkty to PUNKT ROBOCZY (środek walca / cewki). Antena GNSS jest 0.93 m za nim, wzdłuż kursu.",
+  "Kurs liczony od północy, zgodnie z ruchem wskazówek zegara.",
+  "Ścieżki jedziemy po kolei; między końcem jednej a startem następnej robot zawraca.",
+  "Unitree: ładunek zrzucany 0.19 m w bok od osi cewki, po stronie 'strona_zrzutu' (tam leży już sprawdzony pas)."
+ ],
+ "obszar_latlon": [
+  [
+   49.083607,
+   37.076658
+  ],
+  [
+   49.083877,
+   37.076648
+  ],
+  [
+   49.083884,
+   37.077058
+  ],
+  [
+   49.083614,
+   37.077069
+  ],
+  [
+   49.083607,
+   37.076658
+  ]
+ ],
+ "sciezki": [
+  {
+   "nr": 1,
+   "start": {
+    "x_lok_m": 29.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359591.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836142,
+    "lon": 37.0770665
+   },
+   "koniec": {
+    "x_lok_m": 29.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359591.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838839,
+    "lon": 37.0770561
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 2,
+   "start": {
+    "x_lok_m": 29.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359590.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838839,
+    "lon": 37.0770527
+   },
+   "koniec": {
+    "x_lok_m": 29.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359590.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836142,
+    "lon": 37.0770631
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 3,
+   "start": {
+    "x_lok_m": 29.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359590.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836141,
+    "lon": 37.0770597
+   },
+   "koniec": {
+    "x_lok_m": 29.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359590.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838838,
+    "lon": 37.0770492
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 4,
+   "start": {
+    "x_lok_m": 29.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359590.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838838,
+    "lon": 37.0770458
+   },
+   "koniec": {
+    "x_lok_m": 29.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359590.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836141,
+    "lon": 37.0770562
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 5,
+   "start": {
+    "x_lok_m": 28.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359590.093,
+    "n_utm": 5438531.635,
+    "lat": 49.083614,
+    "lon": 37.0770528
+   },
+   "koniec": {
+    "x_lok_m": 28.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359590.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838837,
+    "lon": 37.0770424
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 6,
+   "start": {
+    "x_lok_m": 28.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359589.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838837,
+    "lon": 37.077039
+   },
+   "koniec": {
+    "x_lok_m": 28.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359589.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836139,
+    "lon": 37.0770494
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 7,
+   "start": {
+    "x_lok_m": 28.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359589.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836139,
+    "lon": 37.077046
+   },
+   "koniec": {
+    "x_lok_m": 28.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359589.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838836,
+    "lon": 37.0770356
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 8,
+   "start": {
+    "x_lok_m": 28.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359589.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838835,
+    "lon": 37.0770321
+   },
+   "koniec": {
+    "x_lok_m": 28.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359589.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836138,
+    "lon": 37.0770426
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 9,
+   "start": {
+    "x_lok_m": 27.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359589.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836138,
+    "lon": 37.0770391
+   },
+   "koniec": {
+    "x_lok_m": 27.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359589.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838835,
+    "lon": 37.0770287
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 10,
+   "start": {
+    "x_lok_m": 27.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359588.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838834,
+    "lon": 37.0770253
+   },
+   "koniec": {
+    "x_lok_m": 27.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359588.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836137,
+    "lon": 37.0770357
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 11,
+   "start": {
+    "x_lok_m": 27.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359588.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836137,
+    "lon": 37.0770323
+   },
+   "koniec": {
+    "x_lok_m": 27.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359588.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838834,
+    "lon": 37.0770219
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 12,
+   "start": {
+    "x_lok_m": 27.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359588.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838833,
+    "lon": 37.0770185
+   },
+   "koniec": {
+    "x_lok_m": 27.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359588.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836136,
+    "lon": 37.0770289
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 13,
+   "start": {
+    "x_lok_m": 26.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359588.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836135,
+    "lon": 37.0770254
+   },
+   "koniec": {
+    "x_lok_m": 26.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359588.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838833,
+    "lon": 37.077015
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 14,
+   "start": {
+    "x_lok_m": 26.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359587.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838832,
+    "lon": 37.0770116
+   },
+   "koniec": {
+    "x_lok_m": 26.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359587.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836135,
+    "lon": 37.077022
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 15,
+   "start": {
+    "x_lok_m": 26.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359587.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836134,
+    "lon": 37.0770186
+   },
+   "koniec": {
+    "x_lok_m": 26.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359587.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838831,
+    "lon": 37.0770082
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 16,
+   "start": {
+    "x_lok_m": 26.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359587.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838831,
+    "lon": 37.0770048
+   },
+   "koniec": {
+    "x_lok_m": 26.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359587.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836134,
+    "lon": 37.0770152
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 17,
+   "start": {
+    "x_lok_m": 25.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359587.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836133,
+    "lon": 37.0770118
+   },
+   "koniec": {
+    "x_lok_m": 25.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359587.093,
+    "n_utm": 5438561.635,
+    "lat": 49.083883,
+    "lon": 37.0770013
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 18,
+   "start": {
+    "x_lok_m": 25.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359586.843,
+    "n_utm": 5438561.635,
+    "lat": 49.083883,
+    "lon": 37.0769979
+   },
+   "koniec": {
+    "x_lok_m": 25.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359586.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836133,
+    "lon": 37.0770083
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 19,
+   "start": {
+    "x_lok_m": 25.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359586.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836132,
+    "lon": 37.0770049
+   },
+   "koniec": {
+    "x_lok_m": 25.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359586.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838829,
+    "lon": 37.0769945
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 20,
+   "start": {
+    "x_lok_m": 25.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359586.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838829,
+    "lon": 37.0769911
+   },
+   "koniec": {
+    "x_lok_m": 25.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359586.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836131,
+    "lon": 37.0770015
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 21,
+   "start": {
+    "x_lok_m": 24.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359586.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836131,
+    "lon": 37.0769981
+   },
+   "koniec": {
+    "x_lok_m": 24.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359586.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838828,
+    "lon": 37.0769877
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 22,
+   "start": {
+    "x_lok_m": 24.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359585.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838827,
+    "lon": 37.0769842
+   },
+   "koniec": {
+    "x_lok_m": 24.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359585.843,
+    "n_utm": 5438531.635,
+    "lat": 49.083613,
+    "lon": 37.0769947
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 23,
+   "start": {
+    "x_lok_m": 24.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359585.593,
+    "n_utm": 5438531.635,
+    "lat": 49.083613,
+    "lon": 37.0769912
+   },
+   "koniec": {
+    "x_lok_m": 24.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359585.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838827,
+    "lon": 37.0769808
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 24,
+   "start": {
+    "x_lok_m": 24.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359585.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838826,
+    "lon": 37.0769774
+   },
+   "koniec": {
+    "x_lok_m": 24.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359585.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836129,
+    "lon": 37.0769878
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 25,
+   "start": {
+    "x_lok_m": 23.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359585.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836129,
+    "lon": 37.0769844
+   },
+   "koniec": {
+    "x_lok_m": 23.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359585.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838826,
+    "lon": 37.076974
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 26,
+   "start": {
+    "x_lok_m": 23.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359584.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838825,
+    "lon": 37.0769705
+   },
+   "koniec": {
+    "x_lok_m": 23.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359584.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836128,
+    "lon": 37.076981
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 27,
+   "start": {
+    "x_lok_m": 23.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359584.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836128,
+    "lon": 37.0769775
+   },
+   "koniec": {
+    "x_lok_m": 23.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359584.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838825,
+    "lon": 37.0769671
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 28,
+   "start": {
+    "x_lok_m": 23.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359584.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838824,
+    "lon": 37.0769637
+   },
+   "koniec": {
+    "x_lok_m": 23.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359584.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836127,
+    "lon": 37.0769741
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 29,
+   "start": {
+    "x_lok_m": 22.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359584.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836126,
+    "lon": 37.0769707
+   },
+   "koniec": {
+    "x_lok_m": 22.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359584.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838823,
+    "lon": 37.0769603
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 30,
+   "start": {
+    "x_lok_m": 22.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359583.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838823,
+    "lon": 37.0769569
+   },
+   "koniec": {
+    "x_lok_m": 22.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359583.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836126,
+    "lon": 37.0769673
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 31,
+   "start": {
+    "x_lok_m": 22.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359583.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836125,
+    "lon": 37.0769639
+   },
+   "koniec": {
+    "x_lok_m": 22.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359583.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838822,
+    "lon": 37.0769534
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 32,
+   "start": {
+    "x_lok_m": 22.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359583.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838822,
+    "lon": 37.07695
+   },
+   "koniec": {
+    "x_lok_m": 22.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359583.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836125,
+    "lon": 37.0769604
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 33,
+   "start": {
+    "x_lok_m": 21.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359583.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836124,
+    "lon": 37.076957
+   },
+   "koniec": {
+    "x_lok_m": 21.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359583.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838821,
+    "lon": 37.0769466
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 34,
+   "start": {
+    "x_lok_m": 21.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359582.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838821,
+    "lon": 37.0769432
+   },
+   "koniec": {
+    "x_lok_m": 21.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359582.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836124,
+    "lon": 37.0769536
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 35,
+   "start": {
+    "x_lok_m": 21.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359582.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836123,
+    "lon": 37.0769502
+   },
+   "koniec": {
+    "x_lok_m": 21.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359582.593,
+    "n_utm": 5438561.635,
+    "lat": 49.083882,
+    "lon": 37.0769398
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 36,
+   "start": {
+    "x_lok_m": 21.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359582.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838819,
+    "lon": 37.0769363
+   },
+   "koniec": {
+    "x_lok_m": 21.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359582.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836122,
+    "lon": 37.0769467
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 37,
+   "start": {
+    "x_lok_m": 20.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359582.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836122,
+    "lon": 37.0769433
+   },
+   "koniec": {
+    "x_lok_m": 20.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359582.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838819,
+    "lon": 37.0769329
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 38,
+   "start": {
+    "x_lok_m": 20.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359581.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838818,
+    "lon": 37.0769295
+   },
+   "koniec": {
+    "x_lok_m": 20.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359581.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836121,
+    "lon": 37.0769399
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 39,
+   "start": {
+    "x_lok_m": 20.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359581.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836121,
+    "lon": 37.0769365
+   },
+   "koniec": {
+    "x_lok_m": 20.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359581.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838818,
+    "lon": 37.0769261
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 40,
+   "start": {
+    "x_lok_m": 20.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359581.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838817,
+    "lon": 37.0769226
+   },
+   "koniec": {
+    "x_lok_m": 20.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359581.343,
+    "n_utm": 5438531.635,
+    "lat": 49.083612,
+    "lon": 37.0769331
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 41,
+   "start": {
+    "x_lok_m": 19.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359581.093,
+    "n_utm": 5438531.635,
+    "lat": 49.083612,
+    "lon": 37.0769296
+   },
+   "koniec": {
+    "x_lok_m": 19.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359581.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838817,
+    "lon": 37.0769192
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 42,
+   "start": {
+    "x_lok_m": 19.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359580.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838816,
+    "lon": 37.0769158
+   },
+   "koniec": {
+    "x_lok_m": 19.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359580.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836119,
+    "lon": 37.0769262
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 43,
+   "start": {
+    "x_lok_m": 19.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359580.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836118,
+    "lon": 37.0769228
+   },
+   "koniec": {
+    "x_lok_m": 19.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359580.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838816,
+    "lon": 37.0769124
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 44,
+   "start": {
+    "x_lok_m": 19.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359580.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838815,
+    "lon": 37.076909
+   },
+   "koniec": {
+    "x_lok_m": 19.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359580.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836118,
+    "lon": 37.0769194
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 45,
+   "start": {
+    "x_lok_m": 18.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359580.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836117,
+    "lon": 37.076916
+   },
+   "koniec": {
+    "x_lok_m": 18.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359580.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838814,
+    "lon": 37.0769055
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 46,
+   "start": {
+    "x_lok_m": 18.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359579.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838814,
+    "lon": 37.0769021
+   },
+   "koniec": {
+    "x_lok_m": 18.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359579.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836117,
+    "lon": 37.0769125
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 47,
+   "start": {
+    "x_lok_m": 18.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359579.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836116,
+    "lon": 37.0769091
+   },
+   "koniec": {
+    "x_lok_m": 18.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359579.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838813,
+    "lon": 37.0768987
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 48,
+   "start": {
+    "x_lok_m": 18.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359579.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838813,
+    "lon": 37.0768953
+   },
+   "koniec": {
+    "x_lok_m": 18.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359579.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836116,
+    "lon": 37.0769057
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 49,
+   "start": {
+    "x_lok_m": 17.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359579.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836115,
+    "lon": 37.0769023
+   },
+   "koniec": {
+    "x_lok_m": 17.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359579.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838812,
+    "lon": 37.0768918
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 50,
+   "start": {
+    "x_lok_m": 17.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359578.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838812,
+    "lon": 37.0768884
+   },
+   "koniec": {
+    "x_lok_m": 17.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359578.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836114,
+    "lon": 37.0768988
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 51,
+   "start": {
+    "x_lok_m": 17.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359578.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836114,
+    "lon": 37.0768954
+   },
+   "koniec": {
+    "x_lok_m": 17.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359578.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838811,
+    "lon": 37.076885
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 52,
+   "start": {
+    "x_lok_m": 17.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359578.343,
+    "n_utm": 5438561.635,
+    "lat": 49.083881,
+    "lon": 37.0768816
+   },
+   "koniec": {
+    "x_lok_m": 17.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359578.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836113,
+    "lon": 37.076892
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 53,
+   "start": {
+    "x_lok_m": 16.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359578.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836113,
+    "lon": 37.0768886
+   },
+   "koniec": {
+    "x_lok_m": 16.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359578.093,
+    "n_utm": 5438561.635,
+    "lat": 49.083881,
+    "lon": 37.0768782
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 54,
+   "start": {
+    "x_lok_m": 16.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359577.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838809,
+    "lon": 37.0768747
+   },
+   "koniec": {
+    "x_lok_m": 16.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359577.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836112,
+    "lon": 37.0768852
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 55,
+   "start": {
+    "x_lok_m": 16.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359577.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836112,
+    "lon": 37.0768817
+   },
+   "koniec": {
+    "x_lok_m": 16.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359577.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838809,
+    "lon": 37.0768713
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 56,
+   "start": {
+    "x_lok_m": 16.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359577.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838808,
+    "lon": 37.0768679
+   },
+   "koniec": {
+    "x_lok_m": 16.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359577.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836111,
+    "lon": 37.0768783
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 57,
+   "start": {
+    "x_lok_m": 15.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359577.093,
+    "n_utm": 5438531.635,
+    "lat": 49.083611,
+    "lon": 37.0768749
+   },
+   "koniec": {
+    "x_lok_m": 15.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359577.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838808,
+    "lon": 37.0768645
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 58,
+   "start": {
+    "x_lok_m": 15.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359576.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838807,
+    "lon": 37.0768611
+   },
+   "koniec": {
+    "x_lok_m": 15.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359576.843,
+    "n_utm": 5438531.635,
+    "lat": 49.083611,
+    "lon": 37.0768715
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 59,
+   "start": {
+    "x_lok_m": 15.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359576.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836109,
+    "lon": 37.076868
+   },
+   "koniec": {
+    "x_lok_m": 15.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359576.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838806,
+    "lon": 37.0768576
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 60,
+   "start": {
+    "x_lok_m": 15.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359576.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838806,
+    "lon": 37.0768542
+   },
+   "koniec": {
+    "x_lok_m": 15.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359576.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836109,
+    "lon": 37.0768646
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 61,
+   "start": {
+    "x_lok_m": 14.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359576.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836108,
+    "lon": 37.0768612
+   },
+   "koniec": {
+    "x_lok_m": 14.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359576.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838805,
+    "lon": 37.0768508
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 62,
+   "start": {
+    "x_lok_m": 14.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359575.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838805,
+    "lon": 37.0768474
+   },
+   "koniec": {
+    "x_lok_m": 14.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359575.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836108,
+    "lon": 37.0768578
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 63,
+   "start": {
+    "x_lok_m": 14.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359575.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836107,
+    "lon": 37.0768544
+   },
+   "koniec": {
+    "x_lok_m": 14.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359575.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838804,
+    "lon": 37.0768439
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 64,
+   "start": {
+    "x_lok_m": 14.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359575.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838804,
+    "lon": 37.0768405
+   },
+   "koniec": {
+    "x_lok_m": 14.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359575.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836106,
+    "lon": 37.0768509
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 65,
+   "start": {
+    "x_lok_m": 13.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359575.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836106,
+    "lon": 37.0768475
+   },
+   "koniec": {
+    "x_lok_m": 13.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359575.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838803,
+    "lon": 37.0768371
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 66,
+   "start": {
+    "x_lok_m": 13.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359574.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838802,
+    "lon": 37.0768337
+   },
+   "koniec": {
+    "x_lok_m": 13.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359574.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836105,
+    "lon": 37.0768441
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 67,
+   "start": {
+    "x_lok_m": 13.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359574.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836105,
+    "lon": 37.0768407
+   },
+   "koniec": {
+    "x_lok_m": 13.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359574.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838802,
+    "lon": 37.0768303
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 68,
+   "start": {
+    "x_lok_m": 13.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359574.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838801,
+    "lon": 37.0768268
+   },
+   "koniec": {
+    "x_lok_m": 13.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359574.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836104,
+    "lon": 37.0768373
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 69,
+   "start": {
+    "x_lok_m": 12.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359574.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836104,
+    "lon": 37.0768338
+   },
+   "koniec": {
+    "x_lok_m": 12.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359574.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838801,
+    "lon": 37.0768234
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 70,
+   "start": {
+    "x_lok_m": 12.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359573.843,
+    "n_utm": 5438561.635,
+    "lat": 49.08388,
+    "lon": 37.07682
+   },
+   "koniec": {
+    "x_lok_m": 12.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359573.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836103,
+    "lon": 37.0768304
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 71,
+   "start": {
+    "x_lok_m": 12.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359573.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836102,
+    "lon": 37.076827
+   },
+   "koniec": {
+    "x_lok_m": 12.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359573.593,
+    "n_utm": 5438561.635,
+    "lat": 49.08388,
+    "lon": 37.0768166
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 72,
+   "start": {
+    "x_lok_m": 12.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359573.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838799,
+    "lon": 37.0768131
+   },
+   "koniec": {
+    "x_lok_m": 12.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359573.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836102,
+    "lon": 37.0768236
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 73,
+   "start": {
+    "x_lok_m": 11.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359573.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836101,
+    "lon": 37.0768201
+   },
+   "koniec": {
+    "x_lok_m": 11.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359573.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838798,
+    "lon": 37.0768097
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 74,
+   "start": {
+    "x_lok_m": 11.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359572.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838798,
+    "lon": 37.0768063
+   },
+   "koniec": {
+    "x_lok_m": 11.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359572.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836101,
+    "lon": 37.0768167
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 75,
+   "start": {
+    "x_lok_m": 11.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359572.593,
+    "n_utm": 5438531.635,
+    "lat": 49.08361,
+    "lon": 37.0768133
+   },
+   "koniec": {
+    "x_lok_m": 11.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359572.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838797,
+    "lon": 37.0768029
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 76,
+   "start": {
+    "x_lok_m": 11.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359572.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838797,
+    "lon": 37.0767995
+   },
+   "koniec": {
+    "x_lok_m": 11.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359572.343,
+    "n_utm": 5438531.635,
+    "lat": 49.08361,
+    "lon": 37.0768099
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 77,
+   "start": {
+    "x_lok_m": 10.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359572.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836099,
+    "lon": 37.0768065
+   },
+   "koniec": {
+    "x_lok_m": 10.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359572.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838796,
+    "lon": 37.076796
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 78,
+   "start": {
+    "x_lok_m": 10.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359571.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838796,
+    "lon": 37.0767926
+   },
+   "koniec": {
+    "x_lok_m": 10.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359571.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836098,
+    "lon": 37.076803
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 79,
+   "start": {
+    "x_lok_m": 10.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359571.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836098,
+    "lon": 37.0767996
+   },
+   "koniec": {
+    "x_lok_m": 10.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359571.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838795,
+    "lon": 37.0767892
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 80,
+   "start": {
+    "x_lok_m": 10.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359571.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838794,
+    "lon": 37.0767858
+   },
+   "koniec": {
+    "x_lok_m": 10.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359571.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836097,
+    "lon": 37.0767962
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 81,
+   "start": {
+    "x_lok_m": 9.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359571.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836097,
+    "lon": 37.0767928
+   },
+   "koniec": {
+    "x_lok_m": 9.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359571.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838794,
+    "lon": 37.0767823
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 82,
+   "start": {
+    "x_lok_m": 9.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359570.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838793,
+    "lon": 37.0767789
+   },
+   "koniec": {
+    "x_lok_m": 9.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359570.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836096,
+    "lon": 37.0767893
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 83,
+   "start": {
+    "x_lok_m": 9.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359570.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836096,
+    "lon": 37.0767859
+   },
+   "koniec": {
+    "x_lok_m": 9.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359570.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838793,
+    "lon": 37.0767755
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 84,
+   "start": {
+    "x_lok_m": 9.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359570.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838792,
+    "lon": 37.0767721
+   },
+   "koniec": {
+    "x_lok_m": 9.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359570.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836095,
+    "lon": 37.0767825
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 85,
+   "start": {
+    "x_lok_m": 8.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359570.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836094,
+    "lon": 37.0767791
+   },
+   "koniec": {
+    "x_lok_m": 8.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359570.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838792,
+    "lon": 37.0767687
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 86,
+   "start": {
+    "x_lok_m": 8.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359569.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838791,
+    "lon": 37.0767652
+   },
+   "koniec": {
+    "x_lok_m": 8.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359569.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836094,
+    "lon": 37.0767757
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 87,
+   "start": {
+    "x_lok_m": 8.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359569.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836093,
+    "lon": 37.0767722
+   },
+   "koniec": {
+    "x_lok_m": 8.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359569.593,
+    "n_utm": 5438561.635,
+    "lat": 49.083879,
+    "lon": 37.0767618
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 88,
+   "start": {
+    "x_lok_m": 8.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359569.343,
+    "n_utm": 5438561.635,
+    "lat": 49.083879,
+    "lon": 37.0767584
+   },
+   "koniec": {
+    "x_lok_m": 8.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359569.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836093,
+    "lon": 37.0767688
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 89,
+   "start": {
+    "x_lok_m": 7.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359569.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836092,
+    "lon": 37.0767654
+   },
+   "koniec": {
+    "x_lok_m": 7.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359569.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838789,
+    "lon": 37.076755
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 90,
+   "start": {
+    "x_lok_m": 7.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359568.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838789,
+    "lon": 37.0767516
+   },
+   "koniec": {
+    "x_lok_m": 7.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359568.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836092,
+    "lon": 37.076762
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 91,
+   "start": {
+    "x_lok_m": 7.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359568.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836091,
+    "lon": 37.0767585
+   },
+   "koniec": {
+    "x_lok_m": 7.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359568.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838788,
+    "lon": 37.0767481
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 92,
+   "start": {
+    "x_lok_m": 7.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359568.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838788,
+    "lon": 37.0767447
+   },
+   "koniec": {
+    "x_lok_m": 7.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359568.343,
+    "n_utm": 5438531.635,
+    "lat": 49.083609,
+    "lon": 37.0767551
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 93,
+   "start": {
+    "x_lok_m": 6.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359568.093,
+    "n_utm": 5438531.635,
+    "lat": 49.083609,
+    "lon": 37.0767517
+   },
+   "koniec": {
+    "x_lok_m": 6.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359568.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838787,
+    "lon": 37.0767413
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 94,
+   "start": {
+    "x_lok_m": 6.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359567.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838786,
+    "lon": 37.0767379
+   },
+   "koniec": {
+    "x_lok_m": 6.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359567.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836089,
+    "lon": 37.0767483
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 95,
+   "start": {
+    "x_lok_m": 6.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359567.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836089,
+    "lon": 37.0767449
+   },
+   "koniec": {
+    "x_lok_m": 6.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359567.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838786,
+    "lon": 37.0767344
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 96,
+   "start": {
+    "x_lok_m": 6.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359567.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838785,
+    "lon": 37.076731
+   },
+   "koniec": {
+    "x_lok_m": 6.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359567.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836088,
+    "lon": 37.0767414
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 97,
+   "start": {
+    "x_lok_m": 5.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359567.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836088,
+    "lon": 37.076738
+   },
+   "koniec": {
+    "x_lok_m": 5.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359567.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838785,
+    "lon": 37.0767276
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 98,
+   "start": {
+    "x_lok_m": 5.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359566.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838784,
+    "lon": 37.0767242
+   },
+   "koniec": {
+    "x_lok_m": 5.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359566.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836087,
+    "lon": 37.0767346
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 99,
+   "start": {
+    "x_lok_m": 5.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359566.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836086,
+    "lon": 37.0767312
+   },
+   "koniec": {
+    "x_lok_m": 5.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359566.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838784,
+    "lon": 37.0767208
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 100,
+   "start": {
+    "x_lok_m": 5.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359566.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838783,
+    "lon": 37.0767173
+   },
+   "koniec": {
+    "x_lok_m": 5.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359566.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836086,
+    "lon": 37.0767278
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 101,
+   "start": {
+    "x_lok_m": 4.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359566.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836085,
+    "lon": 37.0767243
+   },
+   "koniec": {
+    "x_lok_m": 4.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359566.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838782,
+    "lon": 37.0767139
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 102,
+   "start": {
+    "x_lok_m": 4.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359565.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838782,
+    "lon": 37.0767105
+   },
+   "koniec": {
+    "x_lok_m": 4.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359565.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836085,
+    "lon": 37.0767209
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 103,
+   "start": {
+    "x_lok_m": 4.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359565.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836084,
+    "lon": 37.0767175
+   },
+   "koniec": {
+    "x_lok_m": 4.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359565.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838781,
+    "lon": 37.0767071
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 104,
+   "start": {
+    "x_lok_m": 4.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359565.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838781,
+    "lon": 37.0767036
+   },
+   "koniec": {
+    "x_lok_m": 4.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359565.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836084,
+    "lon": 37.0767141
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 105,
+   "start": {
+    "x_lok_m": 3.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359565.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836083,
+    "lon": 37.0767106
+   },
+   "koniec": {
+    "x_lok_m": 3.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359565.093,
+    "n_utm": 5438561.635,
+    "lat": 49.083878,
+    "lon": 37.0767002
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 106,
+   "start": {
+    "x_lok_m": 3.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359564.843,
+    "n_utm": 5438561.635,
+    "lat": 49.083878,
+    "lon": 37.0766968
+   },
+   "koniec": {
+    "x_lok_m": 3.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359564.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836082,
+    "lon": 37.0767072
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 107,
+   "start": {
+    "x_lok_m": 3.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359564.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836082,
+    "lon": 37.0767038
+   },
+   "koniec": {
+    "x_lok_m": 3.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359564.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838779,
+    "lon": 37.0766934
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 108,
+   "start": {
+    "x_lok_m": 3.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359564.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838778,
+    "lon": 37.07669
+   },
+   "koniec": {
+    "x_lok_m": 3.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359564.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836081,
+    "lon": 37.0767004
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 109,
+   "start": {
+    "x_lok_m": 2.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359564.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836081,
+    "lon": 37.076697
+   },
+   "koniec": {
+    "x_lok_m": 2.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359564.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838778,
+    "lon": 37.0766865
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 110,
+   "start": {
+    "x_lok_m": 2.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359563.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838777,
+    "lon": 37.0766831
+   },
+   "koniec": {
+    "x_lok_m": 2.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359563.843,
+    "n_utm": 5438531.635,
+    "lat": 49.083608,
+    "lon": 37.0766935
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 111,
+   "start": {
+    "x_lok_m": 2.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359563.593,
+    "n_utm": 5438531.635,
+    "lat": 49.083608,
+    "lon": 37.0766901
+   },
+   "koniec": {
+    "x_lok_m": 2.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359563.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838777,
+    "lon": 37.0766797
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 112,
+   "start": {
+    "x_lok_m": 2.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359563.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838776,
+    "lon": 37.0766763
+   },
+   "koniec": {
+    "x_lok_m": 2.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359563.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836079,
+    "lon": 37.0766867
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 113,
+   "start": {
+    "x_lok_m": 1.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359563.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836078,
+    "lon": 37.0766833
+   },
+   "koniec": {
+    "x_lok_m": 1.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359563.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838776,
+    "lon": 37.0766729
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 114,
+   "start": {
+    "x_lok_m": 1.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359562.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838775,
+    "lon": 37.0766694
+   },
+   "koniec": {
+    "x_lok_m": 1.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359562.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836078,
+    "lon": 37.0766798
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 115,
+   "start": {
+    "x_lok_m": 1.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359562.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836077,
+    "lon": 37.0766764
+   },
+   "koniec": {
+    "x_lok_m": 1.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359562.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838774,
+    "lon": 37.076666
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 116,
+   "start": {
+    "x_lok_m": 1.1,
+    "y_lok_m": 30.0,
+    "e_utm": 359562.343,
+    "n_utm": 5438561.635,
+    "lat": 49.0838774,
+    "lon": 37.0766626
+   },
+   "koniec": {
+    "x_lok_m": 1.1,
+    "y_lok_m": 0.0,
+    "e_utm": 359562.343,
+    "n_utm": 5438531.635,
+    "lat": 49.0836077,
+    "lon": 37.076673
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 117,
+   "start": {
+    "x_lok_m": 0.85,
+    "y_lok_m": 0.0,
+    "e_utm": 359562.093,
+    "n_utm": 5438531.635,
+    "lat": 49.0836076,
+    "lon": 37.0766696
+   },
+   "koniec": {
+    "x_lok_m": 0.85,
+    "y_lok_m": 30.0,
+    "e_utm": 359562.093,
+    "n_utm": 5438561.635,
+    "lat": 49.0838773,
+    "lon": 37.0766592
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 118,
+   "start": {
+    "x_lok_m": 0.6,
+    "y_lok_m": 30.0,
+    "e_utm": 359561.843,
+    "n_utm": 5438561.635,
+    "lat": 49.0838773,
+    "lon": 37.0766557
+   },
+   "koniec": {
+    "x_lok_m": 0.6,
+    "y_lok_m": 0.0,
+    "e_utm": 359561.843,
+    "n_utm": 5438531.635,
+    "lat": 49.0836076,
+    "lon": 37.0766662
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  },
+  {
+   "nr": 119,
+   "start": {
+    "x_lok_m": 0.35,
+    "y_lok_m": 0.0,
+    "e_utm": 359561.593,
+    "n_utm": 5438531.635,
+    "lat": 49.0836075,
+    "lon": 37.0766627
+   },
+   "koniec": {
+    "x_lok_m": 0.35,
+    "y_lok_m": 30.0,
+    "e_utm": 359561.593,
+    "n_utm": 5438561.635,
+    "lat": 49.0838772,
+    "lon": 37.0766523
+   },
+   "kurs_stopnie": 0.0,
+   "strona_zrzutu": "right"
+  },
+  {
+   "nr": 120,
+   "start": {
+    "x_lok_m": 0.15,
+    "y_lok_m": 30.0,
+    "e_utm": 359561.393,
+    "n_utm": 5438561.635,
+    "lat": 49.0838772,
+    "lon": 37.0766496
+   },
+   "koniec": {
+    "x_lok_m": 0.15,
+    "y_lok_m": 0.0,
+    "e_utm": 359561.393,
+    "n_utm": 5438531.635,
+    "lat": 49.0836075,
+    "lon": 37.07666
+   },
+   "kurs_stopnie": 180.0,
+   "strona_zrzutu": "left"
+  }
+ ]
+}
