@@ -1,1 +1,2 @@
 ClearTrace_kosmos_*.zip filter=lfs diff=lfs merge=lfs -text
+ClearTrace_film_*.zip filter=lfs diff=lfs merge=lfs -text
