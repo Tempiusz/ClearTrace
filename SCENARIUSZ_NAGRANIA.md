@@ -28,7 +28,7 @@ Plan filmu przewiduje trzy ujęcia z dashboardu: **4–8 s** (mapa priorytetów)
 
 ## Ujęcie C (do 26–30 s): certyfikat z zielonym Galileo
 - Z listy „…albo wybierz pole z przejazdem” wybierz **izium-223** (Unitree, 3 detekcje).
-- Przewiń w dół do certyfikatu (kółko myszy poza mapą przewija stronę).
+- Przewiń w dół do certyfikatu (kółko myszy nad mapą przybliża i oddala, obok mapy przewija stronę).
 - 0–2 s: kadr na zielony pasek „Pozycja uwierzytelniona przez Galileo OSNMA” i mapę pasa z detekcjami.
 - 2–3 s: klik **Sprawdź skrót teraz**, pojawia się „Skrót zgodny”.
 - Tekst na filmie: „Galileo OSNMA podpisuje pozycję · certyfikat działki”.

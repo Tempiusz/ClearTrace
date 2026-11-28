@@ -41,10 +41,13 @@ STATIC = config.KATALOG / "static"
 # zwykłym tekstem (np. jednostki "pixels"/"meters"), trzeba oznaczyć - inaczej mapa się nie narysuje.
 TEKST = pdk.types.String
 
-# Kółko myszy przewija STRONĘ, a nie przybliża mapy (inaczej trudno zjechać do certyfikatu).
-# Mapę można przesuwać myszą i przybliżać podwójnym kliknięciem.
-WIDOK_MAPY = pdk.View(type="MapView", controller={"scrollZoom": False, "doubleClickZoom": True,
-                                                  "dragPan": True, "dragRotate": False})
+# Mapę swobodnie przybliżamy i oddalamy: kółkiem myszy, dwoma palcami (touchpad, telefon),
+# podwójnym kliknięciem i klawiszami +/-. Przesuwanie: przeciągnięcie myszą. Bez obracania mapy.
+# Żeby przewinąć stronę w dół, kręć kółkiem obok mapy (np. nad wykresem po prawej).
+WIDOK_MAPY = pdk.View(type="MapView", controller={"scrollZoom": {"smooth": True, "speed": 0.02},
+                                                  "doubleClickZoom": True, "touchZoom": True,
+                                                  "keyboard": True, "dragPan": True,
+                                                  "dragRotate": False, "touchRotate": False})
 
 st.markdown("""
 <style>
@@ -265,8 +268,10 @@ with kol_mapa:
     mapa = pdk.Deck(
         layers=[warstwa_podkladu(rok_podkladu), warstwa_pol],
         # cały obszar (10 km + margines) ma się zmieścić w wysokości mapy (720 px)
+        # min_zoom: da się oddalić, ale nie tak, żeby obszar zniknął; max_zoom: zbliżenie do kilku metrów
         initial_view_state=pdk.ViewState(latitude=config.SRODEK_LAT, longitude=config.SRODEK_LON,
-                                         zoom=zoom_dla(config.BOK_OBSZARU_M * 1.06, 720, config.SRODEK_LAT)),
+                                         zoom=zoom_dla(config.BOK_OBSZARU_M * 1.06, 720, config.SRODEK_LAT),
+                                         min_zoom=9, max_zoom=19),
         map_provider=None,   # BEZ map z internetu - podkładem jest nasze zdjęcie Sentinel-2
         views=[WIDOK_MAPY],
         tooltip={"html": "<b>{field_id}</b><br/>priorytet: {priorytet} (ryzyko wg modelu {ryzyko})<br/>"
@@ -406,7 +411,7 @@ with kol_slad:
                       radius_units=TEKST("meters"), stroked=True, filled=True,
                       get_line_width=2.5, line_width_units=TEKST("pixels"), pickable=True),
         ],
-        initial_view_state=pdk.ViewState(latitude=lat0, longitude=lon0, max_zoom=23,
+        initial_view_state=pdk.ViewState(latitude=lat0, longitude=lon0, min_zoom=12, max_zoom=23,
                                          zoom=zoom_dla(42, 520, lat0)),
         map_provider=None,
         views=[WIDOK_MAPY],
