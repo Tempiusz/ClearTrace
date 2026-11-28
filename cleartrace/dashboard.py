@@ -36,6 +36,18 @@ import wspolne
 for _modul in (config, wspolne, baza):
     importlib.reload(_modul)
 
+
+@st.cache_resource
+def _stan_serwera():
+    return {}
+
+
+# Pamięć podręczna (st.cache_data) przeżywa aktualizację kodu. Gdy zmienia się plik bazy, czyścimy ją,
+# żeby nie pokazywać danych ze starej bazy.
+if _stan_serwera().get("baza") != str(config.BAZA):
+    st.cache_data.clear()
+    _stan_serwera()["baza"] = str(config.BAZA)
+
 st.set_page_config(page_title="ClearTrace · centrum danych", layout="wide")
 
 # Kolory statusu pola (zawsze z podpisem w legendzie)
