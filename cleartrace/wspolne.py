@@ -114,8 +114,8 @@ def syntetyczna_prawda(ndvi_zmiana, dnbr, nachylenie, rng):
     (każda cecha najpierw przeliczona na skalę "odchyleń od średniej").
     Najwyższe 25% wyników oznaczamy jako zaminowane.
 
-    To NIE jest wiedza o minach. To reguła, którą sami wymyśliliśmy,
-    żeby sprawdzić, czy pętla uczenia potrafi ją odkryć z przejazdów robotów.
+    To NIE jest wiedza o minach. To reguła, którą sami wymyśliliśmy, żeby symulowane
+    przejazdy robotów gdzieś "znajdowały" miny. Aplikacja nigdy tego nie pokazuje.
     """
     w = config.PRAWDA_WAGI
     wynik = (
@@ -128,12 +128,29 @@ def syntetyczna_prawda(ndvi_zmiana, dnbr, nachylenie, rng):
     return [bool(v) for v in wynik >= prog]
 
 
+def robot_dla_pola(pole):
+    """Jawna reguła (bez modelu): Go2 z wykrywaczem tam, gdzie pole wyraźnie zmieniło się od 2021, walec na resztę."""
+    if pole["ndvi_zmiana"] <= config.PROG_SPADEK_NDVI or pole["dnbr"] >= config.PROG_DNBR:
+        return "unitree"
+    return "walec"
+
+
+def powod_przydzialu(pole):
+    """Krótki opis, z jakich danych wynika przydział robota (do dashboardu i certyfikatu)."""
+    powody = []
+    if pole["ndvi_zmiana"] <= config.PROG_SPADEK_NDVI:
+        powody.append(f"spadek zieleni od 2021 (NDVI {pole['ndvi_zmiana']:+.2f})")
+    if pole["dnbr"] >= config.PROG_DNBR:
+        powody.append(f"ślady wypalenia (dNBR {pole['dnbr']:+.2f})")
+    return ", ".join(powody) if powody else "bez wyraźnych zmian od 2021"
+
+
 def zapisz_pola(pola, opis):
     """Zapisuje listę pól do wyniki/pola.json (z krótkim opisem, skąd są dane)."""
     config.WYNIKI.mkdir(parents=True, exist_ok=True)
     dane = {
         "opis": opis,
-        "uwaga": "_PRAWDA_zaminowane to ETYKIETY SYNTETYCZNE (zmyślone) - służą tylko do pokazania mechanizmu uczenia.",
+        "uwaga": "_PRAWDA_zaminowane to ETYKIETY SYNTETYCZNE (zmyślone) - mówią tylko, gdzie symulowane przejazdy znajdują miny.",
         "uklad_wielokat_m": config.UKLAD_METRYCZNY,
         "kolejnosc_wielokat_latlon": "[lat, lon]",
         "pola": pola,

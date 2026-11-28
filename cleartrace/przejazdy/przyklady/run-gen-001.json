@@ -3055,10 +3055,10 @@
  ],
  "events": [
   {"type": "detection", "t": "2026-11-29T08:32:37Z", "lat": 49.1224443, "lon": 37.156567},
-  {"type": "neutralization", "t": "2026-11-29T08:36:07Z", "lat": 49.1224443, "lon": 37.156567, "side": "right"},
+  {"type": "marking", "t": "2026-11-29T08:36:07Z", "lat": 49.1224443, "lon": 37.156567, "side": "right"},
   {"type": "detection", "t": "2026-11-29T11:01:52Z", "lat": 49.1224465, "lon": 37.1563196},
-  {"type": "neutralization", "t": "2026-11-29T11:05:22Z", "lat": 49.1224465, "lon": 37.1563196, "side": "right"},
+  {"type": "marking", "t": "2026-11-29T11:05:22Z", "lat": 49.1224465, "lon": 37.1563196, "side": "right"},
   {"type": "detection", "t": "2026-11-29T11:52:34Z", "lat": 49.1225652, "lon": 37.1562381},
-  {"type": "neutralization", "t": "2026-11-29T11:56:04Z", "lat": 49.1225652, "lon": 37.1562381, "side": "left"}
+  {"type": "marking", "t": "2026-11-29T11:56:04Z", "lat": 49.1225652, "lon": 37.1562381, "side": "left"}
  ]
 }

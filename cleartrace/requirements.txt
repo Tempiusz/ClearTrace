@@ -5,7 +5,5 @@ streamlit
 pandas
 numpy
 pydeck
-altair
 pyproj          # przeliczanie współrzędnych (wspolne.py)
 matplotlib      # certyfikat PDF (certyfikat_pdf.py)
-scikit-learn    # nauka z przejazdów (krok3/krok4)

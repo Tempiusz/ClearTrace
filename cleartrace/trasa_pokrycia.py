@@ -19,8 +19,8 @@ Antena jest za punktem roboczym o 'antena_do_punktu_m' metrów (config.py) - prz
 
 Uruchomienie:
   ..\\.venv\\Scripts\\python trasa_pokrycia.py
-      -> dwie trasy demo z priorytety.json (fragmenty 30 x 30 m):
-         najbardziej ryzykowne pole dla Unitree i najbezpieczniejsze dla walca
+      -> dwie trasy demo (fragmenty 30 x 30 m): pole o największym spadku zieleni od 2021
+         dla Unitree i pole bez zmian dla walca (jawna reguła, wspolne.robot_dla_pola)
   ..\\.venv\\Scripts\\python trasa_pokrycia.py --pole izium-017 --robot unitree
   ..\\.venv\\Scripts\\python trasa_pokrycia.py --pole izium-017 --robot walec --cale-pole
 """
@@ -234,8 +234,8 @@ def zrob_trase(pole, robot, fragment_m):
 
 def main():
     parser = argparse.ArgumentParser(description="Trasa pokrycia (kosiarka) dla robotyka")
-    parser.add_argument("--pole", help="field_id, np. izium-017 (bez tego: dwa pola demo z priorytety.json)")
-    parser.add_argument("--robot", choices=["walec", "unitree"], help="bez tego: robot z priorytety.json")
+    parser.add_argument("--pole", help="field_id, np. izium-017 (bez tego: dwa pola demo)")
+    parser.add_argument("--robot", choices=["walec", "unitree"], help="bez tego: robot wg reguły przydziału")
     parser.add_argument("--fragment", type=float, default=config.FRAGMENT_DLA_SYMULACJI_M,
                         help="bok kwadratowego fragmentu w metrach (domyślnie z config.py)")
     parser.add_argument("--cale-pole", action="store_true", help="trasa po całym polu zamiast fragmentu")
@@ -245,17 +245,15 @@ def main():
     if fragment is not None and float(fragment).is_integer():
         fragment = int(fragment)
     pola = {p["field_id"]: p for p in wspolne.wczytaj_pola()}
-    with open(config.PRIORYTETY_JSON, encoding="utf-8") as f:
-        priorytety = {p["field_id"]: p for p in json.load(f)["pola"]}
 
     if args.pole:
-        robot = args.robot or priorytety[args.pole]["robot"]
+        robot = args.robot or wspolne.robot_dla_pola(pola[args.pole])
         zrob_trase(pola[args.pole], robot, fragment)
     else:
-        # Demo: najbardziej ryzykowne pole -> Unitree, najbezpieczniejsze -> walec (wg mapy PO)
-        wg_ryzyka = sorted(priorytety.values(), key=lambda p: p["ryzyko_po"])
-        zrob_trase(pola[wg_ryzyka[-1]["field_id"]], "unitree", fragment)
-        zrob_trase(pola[wg_ryzyka[0]["field_id"]], "walec", fragment)
+        # Demo: pole o największym spadku zieleni -> Unitree, pole o najmniejszej zmianie -> walec
+        wg_zmiany = sorted(pola.values(), key=lambda p: p["ndvi_zmiana"])
+        zrob_trase(wg_zmiany[0], "unitree", fragment)
+        zrob_trase(min(pola.values(), key=lambda p: abs(p["ndvi_zmiana"]) + abs(p["dnbr"])), "walec", fragment)
 
 
 if __name__ == "__main__":

@@ -3007,8 +3007,8 @@
  ],
  "events": [
   {"type": "detection", "t": "2026-11-29T09:23:56Z", "lat": 49.0789828, "lon": 37.1855835},
-  {"type": "neutralization", "t": "2026-11-29T09:27:26Z", "lat": 49.0789828, "lon": 37.1855835, "side": "left"},
+  {"type": "marking", "t": "2026-11-29T09:27:26Z", "lat": 49.0789828, "lon": 37.1855835, "side": "left"},
   {"type": "detection", "t": "2026-11-29T11:49:31Z", "lat": 49.0789631, "lon": 37.1853419},
-  {"type": "neutralization", "t": "2026-11-29T11:53:01Z", "lat": 49.0789631, "lon": 37.1853419, "side": "right"}
+  {"type": "marking", "t": "2026-11-29T11:53:01Z", "lat": 49.0789631, "lon": 37.1853419, "side": "right"}
  ]
 }

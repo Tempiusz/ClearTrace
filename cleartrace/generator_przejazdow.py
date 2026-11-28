@@ -4,7 +4,7 @@ generator_przejazdow.py - PRZYKŁADOWE (symulowane) pliki przejazdów, żeby nie
 Format pliku: uzgodniony z robotykiem, wersja 2 (FORMATY.md, dokument Gosi rozdz. 2):
   {"run_id", "robot", "field_id",
    "trace":  [{t, lat, lon, osnma, hdg}],          <- pozycja ANTENY GNSS + kurs (stopnie od północy)
-   "events": [{type, t, lat, lon[, side]}]}         <- side tylko przy neutralizacji Unitree
+   "events": [{type, t, lat, lon[, side]}]}         <- type: detection / marking / triggered (format v3)
 
 Jak powstaje przejazd:
   1. Bierzemy trasę "kosiarki" po fragmencie 30 x 30 m pola (trasa_pokrycia.py). Trasa opisuje,
@@ -13,11 +13,10 @@ Jak powstaje przejazd:
      za punktem roboczym (walec 1,77 m, cewka 0,93 m), oraz kurs "hdg". Błąd pozycji ok. 10 cm (Galileo HAS).
      Pas, który robot naprawdę sprawdził, przelicza z tego centrum danych (wspolne.slad_roboczy).
   3. Jeśli pole jest "zaminowane" w SYNTETYCZNYM kluczu odpowiedzi, losujemy 1-4 miny na trasie:
-       Unitree: cewka nad miną -> "detection" (pozycja środka cewki) -> robot staje, zostawia znacznik
-                i ładunek obok miny, cofa się o ok. 1 m, saper zdalnie niszczy minę na miejscu ->
-                "neutralization" (pozycja miny + "side": po której stronie leży ładunek) -> jedzie dalej.
-       walec:   mina przeciwpiechotna naciskowa wybucha pod walcem -> "neutralization"
-                (niszczenie na miejscu, bez ładunku, więc bez "side") -> jedzie dalej.
+       Unitree: cewka nad miną -> "detection" (pozycja środka cewki) -> robot staje, znaczy miejsce
+                sprayem i chorągiewką -> "marking" (pozycja miny + "side": po której stronie stoi chorągiewka),
+                cofa się o ok. 1 m i jedzie dalej. Minę neutralizuje później certyfikowany saper.
+       walec:   mina przeciwpiechotna naciskowa odpala pod walcem -> "triggered" -> jedzie dalej.
   4. Scenariusz z zagłuszaniem GNSS: w środku przejazdu punkty mają osnma = false
      (pozycja z odometrii, nieuwierzytelniona) - wtedy certyfikat nie będzie zielony.
 
@@ -39,14 +38,14 @@ import config
 import wspolne
 from trasa_pokrycia import trasa_kosiarki
 
-# Scenariusze: (robot, priorytet pola wg modelu, czy pole zaminowane w kluczu, zagłuszanie GNSS, opis)
+# Scenariusze: (robot, -, czy pole zaminowane w kluczu, zagłuszanie GNSS, opis). Robot musi pasować do reguły przydziału.
 SCENARIUSZE = [
     ("unitree", "wysoki", True, False, "Unitree na polu podejrzanym - znajduje miny"),
     ("unitree", "wysoki", True, False, "Unitree na polu podejrzanym - znajduje miny"),
     ("unitree", "wysoki", False, False, "Unitree na polu podejrzanym - wykrywacz nic nie wskazał"),
     ("walec", "niski", False, False, "walec na polu 'zielonym' - brak odpaleń min przeciwpiechotnych"),
     ("walec", "niski", False, False, "walec na polu 'zielonym' - brak odpaleń min przeciwpiechotnych"),
-    ("walec", "niski", True, False, "walec na polu 'zielonym' - model się pomylił, walec odpala miny"),
+    ("walec", "niski", True, False, "walec na polu bez zmian - mimo to walec odpala minę naciskową"),
     ("walec", "niski", False, True, "walec na polu 'zielonym' - zagłuszanie GNSS w połowie przejazdu"),
 ]
 
@@ -57,19 +56,16 @@ def czas_iso(start, sekundy):
 
 
 def wybierz_pola(rng):
-    """Dla każdego scenariusza wybiera inne pole pasujące do (priorytet, zaminowane). Pola >= 2 ha."""
+    """Dla każdego scenariusza wybiera inne pole pasujące do (robot wg reguły, zaminowane). Pola >= 2 ha."""
     pola = {p["field_id"]: p for p in wspolne.wczytaj_pola()}
-    with open(config.PRIORYTETY_JSON, encoding="utf-8") as f:
-        priorytety = json.load(f)["pola"]
     zajete = set()
     wybor = []
-    for robot, priorytet, zaminowane, _, _ in SCENARIUSZE:
-        kandydaci = [p["field_id"] for p in priorytety
-                     if p["priorytet_po"] == priorytet and p["field_id"] not in zajete
-                     and pola[p["field_id"]]["_PRAWDA_zaminowane"] == zaminowane
-                     and pola[p["field_id"]].get("powierzchnia_ha", 9) >= 2]
+    for robot, _, zaminowane, _, _ in SCENARIUSZE:
+        kandydaci = [f for f, p in pola.items()
+                     if wspolne.robot_dla_pola(p) == robot and f not in zajete
+                     and p["_PRAWDA_zaminowane"] == zaminowane and p.get("powierzchnia_ha", 9) >= 2]
         if not kandydaci:
-            raise RuntimeError(f"Brak pola dla scenariusza {robot}/{priorytet}/zaminowane={zaminowane}")
+            raise RuntimeError(f"Brak pola dla scenariusza {robot}/zaminowane={zaminowane}")
         field_id = str(rng.choice(kandydaci))
         zajete.add(field_id)
         wybor.append(pola[field_id])
@@ -157,17 +153,17 @@ def symuluj_przejazd(run_id, robot, pole, zaminowane, zagluszanie, start, rng):
             lat, lon = punkt_roboczy(s_m)
             if robot == "unitree":
                 events.append({"type": "detection", "t": czas_iso(start, t_m), "lat": lat, "lon": lon})
-                # Pauza: robot cofa się ok. 1 m (dalej przodem do miny) i czeka, aż saper zdalnie
-                # zniszczy minę na miejscu
+                # Pauza: robot znaczy miejsce (spray + chorągiewka po stronie sprawdzonego pasa)
+                # i cofa się ok. 1 m. Minę neutralizuje później saper - nie robot.
                 k_m = kurs(s_m)
                 for k in range(1, config.PAUZA_PRZY_DETEKCJI_S // dt + 1):
                     zapisz_punkt(t_m + k * dt, s_m - 1.0, k_m, s_m)
-                events.append({"type": "neutralization", "t": czas_iso(start, t_m + config.PAUZA_PRZY_DETEKCJI_S - 30),
+                events.append({"type": "marking", "t": czas_iso(start, t_m + 20),
                                "lat": lat, "lon": lon, "side": strona_zrzutu(s_m)})
                 t += config.PAUZA_PRZY_DETEKCJI_S
             else:
-                # walec: mina naciskowa wybucha pod walcem = niszczenie na miejscu (bez ładunku)
-                events.append({"type": "neutralization", "t": czas_iso(start, t_m), "lat": lat, "lon": lon})
+                # walec: mina naciskowa odpala pod walcem
+                events.append({"type": "triggered", "t": czas_iso(start, t_m), "lat": lat, "lon": lon})
             i_miny += 1
 
         zapisz_punkt(t, s, kurs(s), s)

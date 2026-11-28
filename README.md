@@ -1,11 +1,14 @@
 # ClearTrace: centrum danych (hackathon CASSINI)
 
-ClearTrace zamyka pętlę między zdjęciami satelitarnymi a rozminowaniem:
+Centrum danych ClearTrace **zbiera i agreguje dane**, niczego nie przewiduje:
 
-**zdjęcia Copernicus → mapa priorytetów pól → roboty sprawdzają pola → wynik przejazdu wraca i uczy model → certyfikat działki z pozycją podpisaną przez Galileo (OSNMA)**
+**zdjęcia Copernicus Sentinel-2 (co się zmieniło na polu od 2021) → roboty sprawdzają pola → pliki przejazdów wracają do centrum → mapa wyników, lista oznaczonych min dla saperów i certyfikat działki z pozycją uwierzytelnioną przez Galileo OSNMA i skrótem SHA-256**
 
-- Pole o **wysokim** priorytecie → Unitree Go2 z wykrywaczem.
-- Pole o **niskim** priorytecie → tani robot z walcem.
+Przydział robota to jawna reguła (bez modelu, progi w `config.py`):
+- pole wyraźnie straciło zieleń od 2021 (NDVI ≤ −0,12) albo ma ślady wypalenia (dNBR ≥ 0,30) → **Unitree Go2** z wykrywaczem metali i georadarem (GPR),
+- pozostałe pola → tani **walec**.
+
+Robot tylko **wykrywa i oznacza** miny (spray + chorągiewka). Neutralizację przeprowadza certyfikowany saper.
 
 Obszar demo: 10 × 10 km pól rolnych w okolicach Izium (obwód charkowski), środek 49,095 N, 37,117 E.
 
@@ -15,10 +18,10 @@ Obszar demo: 10 × 10 km pól rolnych w okolicach Izium (obwód charkowski), śr
 |---|---|
 | Zdjęcia Sentinel-2 L2A (lato 2021, 2023, 2024), model terenu Copernicus DEM GLO-30, granice pól z OpenStreetMap | **prawdziwe** |
 | Cechy działek (zmiana NDVI, dNBR, nachylenie) | **prawdziwe**, liczone z powyższych danych |
-| Które pola są „zaminowane” (`_PRAWDA_zaminowane`) | **syntetyczne**: zmyślony klucz odpowiedzi (cechy + szum), żeby pokazać mechanizm uczenia |
-| Przejazdy robotów | **symulowane** (Isaac Sim) |
+| Które pola są „zaminowane” (`_PRAWDA_zaminowane`) | **syntetyczne**: zmyślony klucz, z którego generator robi przykładowe przejazdy |
+| Przejazdy robotów i pozycje min | **symulowane** (Isaac Sim / `generator_przejazdow.py`) |
 
-Model **nie wie**, gdzie naprawdę są miny. Pokazuje, jak system uczyłby się na prawdziwych wynikach z terenu.
+Aplikacja **nie wie**, gdzie naprawdę są miny, i nie próbuje tego zgadywać. Pokazuje, co roboty sprawdziły i co znalazły.
 
 ## Instalacja (Windows, PowerShell)
 
@@ -45,35 +48,31 @@ Test połączenia (ma wypisać `OK`):
 | Skrypt | Co robi | Wynik |
 |---|---|---|
 | `krok1_prawdziwe_dane.py` | pobiera wycinki Sentinel-2 (Sentinel Hub Process API w CDSE), DEM GLO-30, pola z OSM (Overpass) i dzieli duże pola na działki ok. 300 × 300 m | `dane/obszar_.../`, `wyniki/podglad_rgb_pola.png` |
-| `krok2_cechy_pol.py` | liczy cechy działek (mediana z lata, maska chmur SCL) i syntetyczny klucz odpowiedzi | `wyniki/pola.json`, `wyniki/mapa_cech.png` |
-| `krok3_petla_uczenia.py` | pętla uczenia: las losowy, roboty sprawdzają pola, przy których model jest najmniej pewny | `wyniki/priorytety.json`, `wyniki/mapa_przed_po.png`, `wyniki/trafnosc.png` |
+| `krok2_cechy_pol.py` | liczy dane o działkach (zmiana NDVI, dNBR, nachylenie; mediana z lata, maska chmur SCL) i syntetyczny klucz do symulacji | `wyniki/pola.json`, `wyniki/mapa_cech.png` |
 | `trasa_pokrycia.py` | trasa „kosiarki” dla robotyka (domyślnie fragment 30 × 30 m) | `wyniki/trasa_*.json` |
-| `generator_przejazdow.py` | 7 przykładowych (symulowanych) przejazdów w uzgodnionym formacie: detekcje i neutralizacje na polach z klucza odpowiedzi, jeden przejazd z zagłuszaniem GNSS | `przejazdy/przyklady/*.json` |
-| `baza.py` | baza SQLite (pola, przejazdy, zdarzenia); wczytuje pliki przejazdów z `przejazdy/`, sprawdza format, liczy SHA-256 pliku i status OSNMA | `baza/cleartrace.db` |
-| `krok4_nauka_z_przejazdow.py` | domknięcie pętli: model douczony na wynikach plików przejazdów z bazy (widok „Po przejazdach”; dashboard robi to też przyciskiem) | `wyniki/priorytety.json` |
+| `generator_przejazdow.py` | 7 przykładowych (symulowanych) przejazdów w formacie v3: wykrycia i oznaczenia min (Go2), odpalenia pod walcem, jeden przejazd z zagłuszaniem GNSS | `przejazdy/przyklady/*.json` |
+| `baza.py` | baza SQLite (pola, przejazdy, zdarzenia); wczytuje pliki przejazdów z `przejazdy/`, sprawdza format, liczy SHA-256 pliku i status OSNMA | `baza/cleartrace_v3.db` |
 | `eksport_terenu.py` | teren dla robotyka (Isaac Sim): siatka OBJ z DEM + tekstura Sentinel-2 + mapa wysokości, dla pól z przejazdami i trasami | `wyniki/teren/<pole>/` |
 | `certyfikat_pdf.py` | certyfikat działki jako PDF (A4) dla każdego przejazdu; dashboard ma przycisk „Pobierz certyfikat (PDF)” | `wyniki/certyfikaty/*.pdf` |
-| `paczka_zip.py` | pakuje materiały dla zespołu (teren, trasy, przejazdy, certyfikaty, scenariusz nagrania) | `ClearTrace_informatyk_paczka_*.zip` |
+| `paczka_zip.py` | pakuje materiały dla zespołu (teren, trasy, przejazdy, certyfikaty, scenariusz demo) | `ClearTrace_informatyk_paczka_*.zip` |
 | `podklad_mapy.py` | podkład mapy dla dashboardu z naszych zdjęć Sentinel-2 (2021 i 2024), przeliczony do Web Mercator | `static/s2_*.png`, `static/podklad.json` |
-| `dashboard.py` | dashboard Streamlit: mapa priorytetów (przed/po nauce), wykres trafności, certyfikat działki | strona `http://localhost:8501` |
+| `dashboard.py` | centrum danych (Streamlit): tryb „Demo dla jury” krok po kroku i pełny widok operatora; mapa wyników, lista dla saperów, certyfikat działki | strona `http://localhost:8501` |
 | `krok1_falszywe_pola.py` | zapasowo: 225 zmyślonych pól (bez internetu) | `wyniki/pola.json` |
 
 ```powershell
 cd cleartrace
 ..\.venv\Scripts\python krok1_prawdziwe_dane.py
 ..\.venv\Scripts\python krok2_cechy_pol.py
-..\.venv\Scripts\python krok3_petla_uczenia.py
 ..\.venv\Scripts\python trasa_pokrycia.py
 ..\.venv\Scripts\python generator_przejazdow.py
 ..\.venv\Scripts\python baza.py --od-nowa
-..\.venv\Scripts\python krok4_nauka_z_przejazdow.py
 ..\.venv\Scripts\python podklad_mapy.py
 ..\.venv\Scripts\python eksport_terenu.py
 ..\.venv\Scripts\python certyfikat_pdf.py
 ..\.venv\Scripts\python paczka_zip.py
 ```
 
-Scenariusz nagrania ujęć z dashboardu do filmu: `SCENARIUSZ_NAGRANIA.md`.
+Jak pokazać aplikację jury (tryb demo, 5 kroków, ok. 2 min): `SCENARIUSZ_DEMO.md`.
 
 ## Wersja online (Streamlit Community Cloud)
 
@@ -102,14 +101,17 @@ cd cleartrace
 
 i w przeglądarce (Chrome/Edge): `http://localhost:8501`.
 
-- Mapa: działki na prawdziwym zdjęciu Sentinel-2, kolor = priorytet; przełącznik **Przed nauką / Po nauce**.
-- Kliknięcie pola z białym obrysem (albo wybór z listy) pokazuje **certyfikat działki**: ślad przejazdu (zielony = pozycja podpisana przez Galileo OSNMA, pomarańczowy = bez podpisu), detekcje i neutralizacje, skrót SHA-256 pliku przejazdu z przyciskiem „Sprawdź skrót teraz”.
+- **Demo dla jury** (domyślnie): 5 kroków z przyciskami Wstecz / Dalej: dane z kosmosu → przejazdy wpływają do centrum (przycisk „Odbierz przejazd z robota”, liczby i mapa się aktualizują) → certyfikat działki → lista dla saperów → czy dane są prawdziwe (SHA-256 oryginału i pliku ze zmienionym jednym znakiem).
+- **Pełny widok operatora**: wszystkie przejazdy naraz, przełącznik mapy „Wyniki przejazdów / Zmiany z Sentinel-2”, wybór pola z listy, wczytywanie nowych plików.
+- Liczby u góry to czysta agregacja: pola w obszarze, sprawdzone pola i hektary pasów, miny oznaczone i przekazane saperom, odsetek punktów śladu uwierzytelnionych przez Galileo OSNMA.
+- Kliknięcie pola z białym obrysem pokazuje **certyfikat działki**: ślad przejazdu (zielony = pozycja uwierzytelniona przez Galileo OSNMA, żółty = bez uwierzytelnienia), oznaczone miny ze stroną chorągiewki, skrót SHA-256 pliku przejazdu, PDF.
+- **Lista dla saperów**: tabela oznaczonych min do pobrania jako CSV albo GeoJSON.
 - Nic nie jest pobierane z internetu: mapy rysuje deck.gl wbudowany w Streamlit, a podkładem jest nasze zdjęcie z `cleartrace/static/`. Baza tworzy się sama przy pierwszym uruchomieniu.
 - Nowe przejazdy od robotyka: wrzucić pliki do `cleartrace/przejazdy/` i kliknąć „Wczytaj nowe pliki” w dashboardzie.
 
 Pliki przejazdów od robotyka wrzucamy do `cleartrace/przejazdy/` i wczytujemy poleceniem `python baza.py`. Plik o tym samym `run_id`, ale innym skrócie SHA-256, zostanie odrzucony (ktoś zmienił dane).
 
-Wszystkie założenia (parametry robotów od Gosi, konstruktor, obszar, parametry pętli) są w `cleartrace/config.py`. Formaty plików JSON dla zespołu opisuje `cleartrace/FORMATY.md`.
+Wszystkie założenia (parametry robotów, które podała konstruktor Gosia, obszar, progi reguły przydziału) są w `cleartrace/config.py`. Formaty plików JSON dla zespołu opisuje `cleartrace/FORMATY.md`.
 
 ## Źródła danych i licencje
 

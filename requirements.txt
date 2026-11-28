@@ -5,9 +5,6 @@
 numpy
 pandas
 
-# --- model (las losowy) ---
-scikit-learn
-
 # --- wykresy ---
 matplotlib
 
@@ -23,8 +20,7 @@ python-dotenv      # czyta login/hasło z pliku .env, żeby nie trzymać ich w k
 
 # --- dashboard i mapy ---
 # Streamlit przynosi ze sobą pydeck (mapy deck.gl wbudowane w Streamlit, działają offline),
-# altair (wykres trafności) i pillow (zapis podkładu mapy) - wypisujemy je dla jasności.
+# i pillow (zapis podkładu mapy) - wypisujemy je dla jasności.
 streamlit
 pydeck
-altair
 pillow

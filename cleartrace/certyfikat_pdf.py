@@ -2,7 +2,7 @@
 certyfikat_pdf.py - certyfikat działki jako PDF (jedna strona A4), z danych w bazie.
 
 Treść jak w dashboardzie: status Galileo OSNMA, zakres sprawdzenia (walec: NIGDY "pole czyste"),
-mapa pasa walca / cewki (przeliczonego z pozycji anteny), detekcje i neutralizacje, skrót SHA-256.
+mapa pasa walca / cewki (przeliczonego z pozycji anteny), wykrycia i oznaczenia min, skrót SHA-256.
 
 Uruchomienie (z folderu cleartrace/):
   ..\\.venv\\Scripts\\python certyfikat_pdf.py            -> PDF dla każdego przejazdu w bazie
@@ -56,8 +56,8 @@ def certyfikat_pdf(run_id):
     # --- status Galileo OSNMA ---
     ok = bool(r["osnma_ok"])
     kolor = ZIELONY if ok else POMARANCZ
-    tekst = (f"✔ Pozycja uwierzytelniona przez Galileo OSNMA: {r['punkty_osnma']} z {r['liczba_punktow']} punktów"
-             if ok else f"⚠ Ślad niepełnie uwierzytelniony: {r['liczba_punktow'] - r['punkty_osnma']} z "
+    tekst = (f"Pozycja uwierzytelniona przez Galileo OSNMA: {r['punkty_osnma']} z {r['liczba_punktow']} punktów"
+             if ok else f"Ślad niepełnie uwierzytelniony: {r['liczba_punktow'] - r['punkty_osnma']} z "
                         f"{r['liczba_punktow']} punktów bez podpisu Galileo OSNMA")
     fig.patches.append(FancyBboxPatch((0.07, 0.885), 0.86, 0.035, boxstyle="round,pad=0.004", transform=fig.transFigure,
                                       facecolor=kolor, alpha=0.15, edgecolor=kolor))
@@ -67,15 +67,15 @@ def certyfikat_pdf(run_id):
     if walec:
         zakres = ("Zakres sprawdzenia: walec - miny przeciwpiechotne naciskowe (PMN-2, PFM-1). Walec nie odpala "
                   "i nie wykrywa min przeciwpancernych (np. TM-62).")
-        wynik = (f"Wynik: walec odpalił {len(zdarzenia)} min(y) - zniszczone na miejscu." if zdarzenia else
+        wynik = (f"Wynik: pod walcem odpaliło {len(zdarzenia)} min(y) naciskowych." if zdarzenia else
                  "Wynik: sprawdzone na miny przeciwpiechotne naciskowe; walec nie odpalił żadnej miny. "
                  "To nie wyklucza min przeciwpancernych.")
     else:
-        zakres = ("Zakres sprawdzenia: Unitree Go2 z wykrywaczem metalu (cewka Ø 0,30 m) - miny z elementami "
-                  "metalowymi. Miny prawie całe plastikowe (np. PFM-1) wykrywacz widzi słabo.")
+        zakres = ("Zakres sprawdzenia: Unitree Go2 z wykrywaczem metalu (cewka Ø 0,30 m) i georadarem (GPR). "
+                  "Robot tylko wykrywa i oznacza miny; neutralizację przeprowadza certyfikowany saper.")
         det = sum(z["typ"] == "detection" for z in zdarzenia)
-        wynik = (f"Wynik: {det} detekcji; każda mina zniszczona na miejscu ładunkiem odpalonym zdalnie przez sapera."
-                 if zdarzenia else "Wynik: wykrywacz metalu nie wskazał min na sprawdzonym fragmencie.")
+        wynik = (f"Wynik: {det} alarm(y) - miejsca oznaczone (spray + chorągiewka) i przekazane saperom."
+                 if zdarzenia else "Wynik: wykrywacz nie wskazał min na sprawdzonym fragmencie.")
     if not ok:
         zakres = ("Fragment bez podpisu (np. zagłuszanie GNSS, jazda na odometrii) wymaga weryfikacji. " + zakres)
     # ręczne łamanie linii (matplotlib sam tego dobrze nie robi) i schodzenie w dół
@@ -95,8 +95,8 @@ def certyfikat_pdf(run_id):
         ("Przejazd", f"{r['run_id']} · robot: {'walec' if walec else 'Unitree Go2 z wykrywaczem'}"),
         ("Czas (UTC)", f"{r['start'].replace('T', ' ')[:-1]} – {r['koniec'][11:19]} ({minuty // 60} h {minuty % 60:02d} min)"),
         ("Ślad", f"{r['liczba_punktow']} punktów, {r['dlugosc_m']:.0f} m (pozycja anteny GNSS)"),
-        ("Priorytet pola", f"przed nauką: {pole['priorytet_przed']} → po nauce: {pole['priorytet_po']} "
-                           f"(ryzyko wg modelu {pole['ryzyko_po']:.0%})"),
+        ("Dane z Sentinel-2", f"{wspolne.powod_przydzialu(pole)} · robot wg reguły: "
+                              f"{'Unitree Go2' if pole['robot'] == 'unitree' else 'walec'}"),
     ]
     y -= 0.012
     for k, v in linie:
@@ -131,7 +131,7 @@ def certyfikat_pdf(run_id):
     fig.text(0.65, 0.636, "●", color=CZERWONY, fontsize=11)
     fig.text(0.69, 0.636, "detekcja miny", fontsize=8.5)
     fig.text(0.65, 0.616, "○", color=TUSZ, fontsize=13)
-    fig.text(0.69, 0.616, "neutralizacja / odpalenie", fontsize=8.5)
+    fig.text(0.69, 0.616, "oznaczenie / odpalenie pod walcem", fontsize=8.5)
 
     # --- tabela zdarzeń ---
     fig.text(0.07, 0.33, "Zdarzenia", fontsize=11, weight="bold")
@@ -139,13 +139,13 @@ def certyfikat_pdf(run_id):
         wiersze = []
         for z in zdarzenia[:12]:
             strona = json.loads(z["dodatkowe"] or "{}").get("side")
-            nazwa = ("Detekcja miny" if z["typ"] == "detection" else
-                     "Odpalona pod walcem" if walec else "Neutralizacja (na miejscu)")
+            nazwa = ("Wykrycie (alarm)" if z["typ"] == "detection" else
+                     "Odpalona pod walcem" if z["typ"] == "triggered" else "Oznaczona, przekazana saperom")
             wiersze.append([nazwa, z["t"][11:19], f"{z['lat']:.7f}", f"{z['lon']:.7f}",
                             {"left": "w lewo", "right": "w prawo"}.get(strona, "")])
         axt = fig.add_axes([0.07, 0.33 - 0.022 * (len(wiersze) + 1) - 0.01, 0.86, 0.022 * (len(wiersze) + 1)])
         axt.axis("off")
-        tab = axt.table(cellText=wiersze, colLabels=["Zdarzenie", "Czas (UTC)", "Szerokość", "Długość", "Ładunek"],
+        tab = axt.table(cellText=wiersze, colLabels=["Zdarzenie", "Czas (UTC)", "Szerokość", "Długość", "Chorągiewka"],
                         loc="upper left", cellLoc="left", colWidths=[0.32, 0.15, 0.18, 0.18, 0.12])
         tab.auto_set_font_size(False)
         tab.set_fontsize(8.5)

@@ -2,9 +2,9 @@
 baza.py - baza danych centrum ClearTrace (SQLite = cała baza w jednym pliku, bez serwera).
 
 Tabele:
-  pola       - działki: kształt, cechy z satelity, priorytet przed/po nauce, przydzielony robot
+  pola       - działki: kształt, cechy z satelity (zmiana NDVI, dNBR, nachylenie), robot wg jawnej reguły
   przejazdy  - jeden wiersz na plik przejazdu: robot, pole, czas, ślad, skrót SHA-256, status OSNMA
-  zdarzenia  - detekcje i neutralizacje z przejazdów (typ, czas, pozycja)
+  zdarzenia  - wykrycia, oznaczenia i odpalenia pod walcem (typ, czas, pozycja)
 
 Najważniejsza funkcja: wczytaj_przejazd(plik) - czyta plik przejazdu od robotyka
 (format uzgodniony, patrz FORMATY.md), sprawdza go i zapisuje do bazy.
@@ -29,7 +29,17 @@ from datetime import datetime, timezone
 import config
 
 ROBOTY = {"walec", "unitree"}
-TYPY_ZDARZEN = {"detection", "neutralization"}
+# detection = alarm wykrywacza (Go2), marking = robot oznaczył miejsce (spray + chorągiewka),
+# triggered = mina naciskowa odpaliła pod walcem. "neutralization" to stara nazwa z formatu v2:
+# wczytujemy ją jako marking (Go2) albo triggered (walec). Robot NIE neutralizuje min - robi to saper.
+TYPY_ZDARZEN = {"detection", "marking", "triggered", "neutralization"}
+
+
+def typ_zdarzenia(typ, robot):
+    """Ujednolica typ zdarzenia (format v2 -> v3)."""
+    if typ == "neutralization":
+        return "triggered" if robot == "walec" else "marking"
+    return typ
 
 SCHEMAT = """
 CREATE TABLE IF NOT EXISTS pola (
@@ -39,11 +49,7 @@ CREATE TABLE IF NOT EXISTS pola (
     ndvi_zmiana      REAL,
     dnbr             REAL,
     nachylenie       REAL,
-    ryzyko_przed     REAL,               -- prawdopodobieństwo wg modelu przed nauką (0-1)
-    ryzyko_po        REAL,               -- ... i po nauce
-    priorytet_przed  TEXT,               -- 'wysoki' / 'niski'
-    priorytet_po     TEXT,
-    robot            TEXT                -- przydział wg mapy PO: 'unitree' / 'walec'
+    robot            TEXT                -- przydział wg jawnej reguły (wspolne.robot_dla_pola): 'unitree' / 'walec'
 );
 
 CREATE TABLE IF NOT EXISTS przejazdy (
@@ -65,7 +71,7 @@ CREATE TABLE IF NOT EXISTS przejazdy (
 CREATE TABLE IF NOT EXISTS zdarzenia (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     run_id           TEXT NOT NULL REFERENCES przejazdy(run_id) ON DELETE CASCADE,
-    typ              TEXT NOT NULL CHECK (typ IN ('detection', 'neutralization')),
+    typ              TEXT NOT NULL CHECK (typ IN ('detection', 'marking', 'triggered')),
     t                TEXT NOT NULL,
     lat              REAL NOT NULL,
     lon              REAL NOT NULL,
@@ -93,28 +99,20 @@ def polacz(od_nowa=False):
 
 
 def zaladuj_pola(baza):
-    """Wpisuje (albo odświeża) działki z wyniki/pola.json i wyniki/priorytety.json. Bez klucza odpowiedzi!"""
+    """Wpisuje (albo odświeża) działki z wyniki/pola.json. Bez klucza odpowiedzi (_PRAWDA_...)!"""
+    import wspolne
     with open(config.POLA_JSON, encoding="utf-8") as f:
         pola = json.load(f)["pola"]
-    priorytety = {}
-    if config.PRIORYTETY_JSON.exists():
-        with open(config.PRIORYTETY_JSON, encoding="utf-8") as f:
-            priorytety = {p["field_id"]: p for p in json.load(f)["pola"]}
     with baza:   # transakcja: albo wszystko, albo nic
         for p in pola:
-            pr = priorytety.get(p["field_id"], {})
             baza.execute(
-                """INSERT INTO pola VALUES (?,?,?,?,?,?,?,?,?,?,?)
+                """INSERT INTO pola VALUES (?,?,?,?,?,?,?)
                    ON CONFLICT(field_id) DO UPDATE SET
                      wielokat_latlon=excluded.wielokat_latlon, powierzchnia_ha=excluded.powierzchnia_ha,
                      ndvi_zmiana=excluded.ndvi_zmiana, dnbr=excluded.dnbr, nachylenie=excluded.nachylenie,
-                     ryzyko_przed=excluded.ryzyko_przed, ryzyko_po=excluded.ryzyko_po,
-                     priorytet_przed=excluded.priorytet_przed, priorytet_po=excluded.priorytet_po,
                      robot=excluded.robot""",
                 (p["field_id"], json.dumps(p["wielokat_latlon"]), p.get("powierzchnia_ha"),
-                 p["ndvi_zmiana"], p["dnbr"], p["nachylenie"],
-                 pr.get("ryzyko_przed"), pr.get("ryzyko_po"), pr.get("priorytet_przed"),
-                 pr.get("priorytet_po"), pr.get("robot")),
+                 p["ndvi_zmiana"], p["dnbr"], p["nachylenie"], wspolne.robot_dla_pola(p)),
             )
     return len(pola)
 
@@ -156,13 +154,13 @@ def sprawdz_przejazd(dane):
     for i, z in enumerate(dane["events"]):
         try:
             if z["type"] not in TYPY_ZDARZEN:
-                bledy.append(f"events[{i}]: type = '{z['type']}', a powinno być 'detection' albo 'neutralization'")
+                bledy.append(f"events[{i}]: type = '{z['type']}', a powinno być 'detection', 'marking' albo 'triggered'")
             _czas(z["t"])
             float(z["lat"]), float(z["lon"])
         except (KeyError, TypeError, ValueError):
             bledy.append(f"events[{i}]: potrzebne type, t (czas ISO), lat, lon")
             continue
-        # "side" (strona, po której leży ładunek) jest opcjonalne; jeśli jest: "left" albo "right"
+        # "side" (strona, po której stoi chorągiewka) jest opcjonalne; jeśli jest: "left" albo "right"
         if "side" in z and z["side"] not in ("left", "right"):
             bledy.append(f"events[{i}]: side = '{z['side']}', a powinno być 'left' albo 'right'")
     return bledy
@@ -221,7 +219,8 @@ def wczytaj_przejazd(baza, plik, nadpisz=False):
             dodatkowe = {k: v for k, v in z.items() if k not in ("type", "t", "lat", "lon")}
             baza.execute(
                 "INSERT INTO zdarzenia (run_id, typ, t, lat, lon, dodatkowe) VALUES (?,?,?,?,?,?)",
-                (run_id, z["type"], z["t"], z["lat"], z["lon"], json.dumps(dodatkowe) if dodatkowe else None),
+                (run_id, typ_zdarzenia(z["type"], dane["robot"]), z["t"], z["lat"], z["lon"],
+                 json.dumps(dodatkowe) if dodatkowe else None),
             )
     osnma = "OSNMA OK" if punkty_osnma == len(slad) else f"OSNMA {punkty_osnma}/{len(slad)} punktów"
     return (f"{run_id}: wczytano ({dane['robot']}, {dane['field_id']}, {len(slad)} punktów, "
@@ -240,30 +239,14 @@ def wczytaj_wszystkie(baza, nadpisz=False):
 
 
 # ---------------------------------------------------------------------------
-# Odczyt (dla dashboardu i pętli uczenia)
+# Odczyt (dla dashboardu)
 # ---------------------------------------------------------------------------
-def etykiety_z_przejazdow(baza):
-    """
-    Etykiety, które przejazdy zwracają do modelu: pole -> 1 (były miny: detekcja albo neutralizacja)
-    albo 0 (przejazd bez zdarzeń). To jest "wynik wraca do centrum danych".
-
-    UWAGA: 0 NIE znaczy "pole czyste". Walec sprawdza tylko miny przeciwpiechotne naciskowe
-    (min przeciwpancernych nie odpala ani nie wykrywa), a wykrywacz słabo widzi miny plastikowe.
-    """
-    wiersze = baza.execute(
-        """SELECT p.field_id, COUNT(z.id) AS zdarzen
-           FROM przejazdy p LEFT JOIN zdarzenia z ON z.run_id = p.run_id
-           GROUP BY p.field_id"""
-    ).fetchall()
-    return {w["field_id"]: int(w["zdarzen"] > 0) for w in wiersze}
-
-
 def podsumowanie(baza):
     """Krótka tabela przejazdów do wypisania na ekran."""
     return baza.execute(
         """SELECT p.run_id, p.robot, p.field_id, p.start, p.liczba_punktow, p.osnma_ok, p.dlugosc_m,
                   substr(p.sha256, 1, 12) AS sha,
-                  SUM(z.typ = 'detection') AS detekcje, SUM(z.typ = 'neutralization') AS neutralizacje
+                  SUM(z.typ = 'detection') AS detekcje, SUM(z.typ = 'triggered') AS odpalenia
            FROM przejazdy p LEFT JOIN zdarzenia z ON z.run_id = p.run_id
            GROUP BY p.run_id ORDER BY p.run_id"""
     ).fetchall()
@@ -291,11 +274,11 @@ def main():
         for linia in wczytaj_wszystkie(baza, args.nadpisz):
             print(" ", linia)
 
-    print("\nrun_id        robot    pole        start                 punktów  OSNMA  długość  det. neutr.  sha256")
+    print("\nrun_id        robot    pole        start                 punktów  OSNMA  długość  wykr. odpal.  sha256")
     for w in podsumowanie(baza):
         print(f"{w['run_id']:13s} {w['robot']:8s} {w['field_id']:11s} {w['start']}  {w['liczba_punktow']:6d}   "
               f"{'TAK' if w['osnma_ok'] else 'NIE':4s}  {w['dlugosc_m']:6.0f} m  {w['detekcje'] or 0:3d}  "
-              f"{w['neutralizacje'] or 0:4d}     {w['sha']}...")
+              f"{w['odpalenia'] or 0:4d}     {w['sha']}...")
     baza.close()
 
 

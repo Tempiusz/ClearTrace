@@ -47,7 +47,7 @@ KAT_CECHY = config.DANE_OBSZARU / "cechy"
 BUFOR_BRZEGU_M = 10            # tyle metrów od brzegu działki pomijamy
 MIN_PIKSELI = 20               # działka musi mieć co najmniej tyle czystych pikseli (20 x 100 m² = 0,2 ha)
 
-# Kolory wykresów (jak w krok3)
+# Kolory wykresów
 TLO, TUSZ, TUSZ_2, SZARY = "#fcfcfb", "#0b0b0b", "#52514e", "#898781"
 
 

@@ -11,20 +11,16 @@ Wszystkie pliki leżą w `cleartrace/wyniki/`. Współrzędne w metrach są w uk
            "ndvi_zmiana": -0.21,                 // NDVI 2023/24 minus NDVI 2021 (ujemne = pole straciło zieleń)
            "dnbr": 0.12,                         // wzrost wskaźnika wypalenia
            "nachylenie": 2.4,                    // stopnie
-           "_PRAWDA_zaminowane": false}]}        // ETYKIETA SYNTETYCZNA (zmyślona)
+           "_PRAWDA_zaminowane": false}]}        // ETYKIETA SYNTETYCZNA (zmyślona), tylko do symulacji przejazdów
 ```
 
-## priorytety.json (krok 3, przydział robotów)
-```json
-{"prog_wysokiego_priorytetu": 0.4,
- "rundy": [{"runda": 0, "sprawdzonych_pol": 10, "trafnosc_zrownowazona": 0.88, "nowe_pola": ["izium-...", ...]}],
- "trafnosc_srednia": [{"runda": 0, "sprawdzonych_pol": 10, "trafnosc_srednia": 0.78, "trafnosc_p25": ..., "trafnosc_p75": ...}],
- "pola": [{"field_id": "izium-017", "ryzyko_przed": 0.12, "ryzyko_po": 0.05,
-           "priorytet_przed": "niski", "priorytet_po": "niski",
-           "robot": "walec",                    // "walec" albo "unitree" (wg mapy PO)
-           "sprawdzone_w_rundzie": null,        // numer rundy albo null
-           "pole_testowe": false}]}
-```
+## Przydział robota (jawna reguła, bez modelu)
+Nie ma pliku z priorytetami ani modelu. Robot dla pola wynika z reguły w `wspolne.robot_dla_pola`
+(progi w `config.py`) i jest zapisany w bazie w kolumnie `pola.robot`:
+- `ndvi_zmiana <= -0.12` (pole wyraźnie straciło zieleń od 2021) **albo** `dnbr >= 0.30` (ślady wypalenia) → `"unitree"` (Go2 z wykrywaczem metali i GPR),
+- w pozostałych przypadkach → `"walec"`.
+
+Sentinel-2 nie wykrywa min. Reguła mówi tylko, jakim robotem sprawdzić pole; o terenie decyduje operator rozminowania.
 
 ## trasa_<field_id>_<robot>[_fragment30m].json (dla robotyka)
 To jest plan przejazdu. Punkty to **punkt roboczy** (środek walca lub cewki), nie antena.
@@ -43,18 +39,26 @@ To jest plan przejazdu. Punkty to **punkt roboczy** (środek walca lub cewki), n
               "strona_zrzutu": "right"}]}        // tylko Unitree: "left" / "right"
 ```
 
-## Plik przejazdu (od robotyka), wersja 2
-Ustalone przez zespół (dokument Gosi „ClearTrace_roboty_dla_informatyka”, wersja 2, rozdz. 2).
+## Plik przejazdu (od robotyka), wersja 3
+Ustalone przez zespół (dokument Gosi „ClearTrace_roboty_dla_informatyka”, rozdz. 2). Wersja 3 zmienia tylko nazwy zdarzeń:
+robot **wykrywa i oznacza** miny, a neutralizację przeprowadza certyfikowany saper.
 ```json
 {"run_id": "run-001", "robot": "unitree", "field_id": "izium-017",
  "trace": [{"t": "2026-11-29T10:00:00Z", "lat": 49.21, "lon": 37.25, "osnma": true, "hdg": 12.5}],
  "events": [{"type": "detection", "t": "...", "lat": ..., "lon": ...},
-            {"type": "neutralization", "t": "...", "lat": ..., "lon": ..., "side": "left"}]}
+            {"type": "marking", "t": "...", "lat": ..., "lon": ..., "side": "left"}]}
 ```
-- `robot`: `"walec"` albo `"unitree"`; `type`: `"detection"` albo `"neutralization"`.
+- `robot`: `"walec"` albo `"unitree"`.
+- `type`:
+  - `detection`: alarm wykrywacza metali / georadaru, pozycja środka cewki (Go2),
+  - `marking`: Go2 oznaczył minę sprayem i chorągiewką; pozycja miny, `side` (`"left"`/`"right"`) mówi, po której stronie stoi chorągiewka,
+  - `triggered`: mina naciskowa odpaliła pod walcem; pozycja miny, bez `side`.
+- Stare pliki z `"neutralization"` (wersja 2) nadal się wczytają: baza zamienia to na `marking` (Go2) albo `triggered` (walec).
 - `trace` to pozycja **anteny GNSS** (tę pozycję uwierzytelnia Galileo OSNMA i z tych surowych danych liczymy skrót SHA-256).
 - `hdg`: kurs robota w stopniach (0 = północ, zgodnie z ruchem wskazówek zegara). Pas, który robot naprawdę sprawdził, liczy centrum danych: walec 1,77 m przed anteną, cewka Go2 0,93 m przed anteną (`wspolne.slad_roboczy`). Jeśli `hdg` brak, kurs liczymy z kierunku ruchu.
-- `detection`: pozycja środka cewki (Unitree).
-- `neutralization`: pozycja miny. Unitree dopisuje `side` (`"left"`/`"right"`): ładunek leży 0,19 m w tę stronę. Walec nie kładzie ładunku (mina wybucha pod walcem), więc bez `side`.
 - Pola `hdg` i `side` są opcjonalne: plik bez nich też się wczyta.
 - Certyfikat z przejazdu walca: „sprawdzone na miny przeciwpiechotne naciskowe”, nigdy „pole czyste”.
+
+## Lista dla saperów (eksport z dashboardu)
+CSV albo GeoJSON (punkty, `[lon, lat]`) z kolumnami: pole, co (mina oznaczona / odpaliła pod walcem), czas UTC,
+strona chorągiewki, czy pozycja z OSNMA, przejazd.

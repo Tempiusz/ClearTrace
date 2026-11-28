@@ -16,15 +16,14 @@ from pathlib import Path
 # Foldery
 # ---------------------------------------------------------------------------
 KATALOG = Path(__file__).resolve().parent          # folder cleartrace/
-WYNIKI = KATALOG / "wyniki"                         # tu lądują pola.json, priorytety.json, trasy...
+WYNIKI = KATALOG / "wyniki"                         # tu lądują pola.json, trasy, certyfikaty...
 DANE = KATALOG.parent / "dane"                      # tu lądują pobrane dane satelitarne (krok 2)
 
 POLA_JSON = WYNIKI / "pola.json"
-PRIORYTETY_JSON = WYNIKI / "priorytety.json"
 
 PRZEJAZDY = KATALOG / "przejazdy"                   # pliki przejazdów (od robotyka + przykładowe)
 PRZEJAZDY_PRZYKLADY = PRZEJAZDY / "przyklady"       # przejazdy z generatora (symulowane)
-BAZA = KATALOG / "baza" / "cleartrace.db"           # baza SQLite (odtwarzana skryptem baza.py)
+BAZA = KATALOG / "baza" / "cleartrace_v3.db"        # baza SQLite (odtwarzana skryptem baza.py; v3 = bez modelu)
 
 # ---------------------------------------------------------------------------
 # Obszar demo: pola rolne w okolicach Izium (obwód charkowski)
@@ -91,7 +90,7 @@ ROBOTY = {
         "odstep_sciezek_m": 0.25,     # 5 cm zakładki
         "predkosc_m_s": 0.25,
         "antena_do_punktu_m": 0.93,
-        "zrzut_w_bok_m": 0.19,        # podajnik ładunku 0,19 m w lewo / w prawo od osi cewki
+        "zrzut_w_bok_m": 0.19,        # chorągiewka (znacznik) 0,19 m w lewo / w prawo od osi cewki
     },
 }
 
@@ -99,7 +98,7 @@ ROBOTY = {
 PRZEJAZD_START = "2026-11-29T08:00:00Z"   # pierwszy przykładowy przejazd
 PRZEJAZD_KROK_S = 5                       # robot zapisuje pozycję co 5 sekund
 PRZEJAZD_SZUM_M = 0.10                    # błąd pozycji Galileo HAS (ok. 10-20 cm)
-PAUZA_PRZY_DETEKCJI_S = 240               # Unitree: znacznik, ładunek, wycofanie, zdalna neutralizacja
+PAUZA_PRZY_DETEKCJI_S = 60                # Unitree: zatrzymanie, spray i chorągiewka, wycofanie
 MIN_MAX_MIN_NA_POLU = (1, 4)              # na polu "zaminowanym" losujemy od 1 do 4 min
 
 # Do symulacji w Isaac Sim dajemy robotykowi tylko fragment pola (bok w metrach),
@@ -117,30 +116,21 @@ FALSZYWE_POLE_BOK_M = 300         # każde pole ok. 300 x 300 m
 # ---------------------------------------------------------------------------
 # Nie mamy prawdziwych danych o minach. Dlatego zmyślamy, które pola są "zaminowane":
 # pola, które straciły zieleń i się paliły, mają większą szansę + losowy szum.
-# To pozwala POKAZAĆ mechanizm uczenia, a nie przewidywać prawdziwe miny.
+# W demo służy tylko do tego, żeby symulowane przejazdy gdzieś "znajdowały" miny. Nic nie przewidujemy.
 PRAWDA_ODSETEK_ZAMINOWANYCH = 0.25    # ok. 1/4 pól oznaczamy jako zaminowane
 PRAWDA_WAGI = {
     "spadek_ndvi": 1.0,   # pole przestało być zielone (porzucone)
     "dnbr": 0.8,          # pole się paliło
     "nachylenie": 0.3,    # słaby wpływ nachylenia
 }
-PRAWDA_SZUM = 0.7         # im większy, tym trudniej modelowi (więcej przypadku)
+PRAWDA_SZUM = 0.7         # im większy, tym bardziej przypadkowe położenie symulowanych min
 
 # ---------------------------------------------------------------------------
-# Pętla uczenia (krok3_petla_uczenia.py)
+# Przydział robota do pola: JAWNA REGUŁA na danych z Sentinel-2 (bez modelu, bez przewidywania)
 # ---------------------------------------------------------------------------
-LOSOWOSC = 42                 # stałe ziarno losowania -> za każdym razem ten sam wynik
-CECHY = ["ndvi_zmiana", "dnbr", "nachylenie"]
-ODSETEK_TESTOWYCH = 0.30      # 30% pól odkładamy na bok, model ich nigdy nie widzi (uczciwy sprawdzian)
-POL_NA_STARCIE = 6            # runda 0: model zna odpowiedź tylko dla tylu pól
-                              # (było 10; na prawdziwych cechach 10 pól wystarczało od razu i krzywa była płaska)
-POL_NA_RUNDE = 10             # tyle pól "sprawdzają roboty" w każdej rundzie
-LICZBA_RUND = 6
-LICZBA_DRZEW = 200            # wielkość lasu losowego
-# Pojedynczy przebieg pętli zależy od szczęścia (które pola trafią do testu i na start).
-# Dlatego wykres trafności to ŚREDNIA z tylu powtórzeń, każde z innym losowaniem.
-POWTORZENIA = 20
-
-# Próg prawdopodobieństwa: od tej wartości pole jest "wysokiego priorytetu" (czerwone, jedzie Unitree).
-# Celowo poniżej 0,5: walec ma jechać tylko na pola, które model uważa za raczej czyste.
-PROG_WYSOKIEGO_PRIORYTETU = 0.4
+# Go2 z wykrywaczem jedzie na pola, które wyraźnie zmieniły się od 2021 (straciły zieleń albo się paliły),
+# walec na resztę. To tylko kolejność i rodzaj sprawdzenia: o terenie decyduje operator rozminowania.
+PROG_SPADEK_NDVI = -0.12      # NDVI 2023/24 minus NDVI 2021 poniżej tego -> pole porzucone
+PROG_DNBR = 0.30              # dNBR powyżej tego -> wyraźne ślady wypalenia
+LOSOWOSC = 42                 # stałe ziarno losowania (generator przykładowych przejazdów)
+CECHY = ["ndvi_zmiana", "dnbr", "nachylenie"]   # cechy pól z Sentinel-2 i DEM (krok2_cechy_pol.py)
