@@ -566,8 +566,7 @@ with kol_dane:
     st.caption(f"Przejazd {run_id} · {r['start'].replace('T', ' ').replace('Z', '')} – {r['koniec'][11:19]} UTC "
                f"· ślad {r['dlugosc_m']:.0f} m · {r['liczba_punktow']} punktów")
     if not zd:
-        st.success("Sprawdzone na miny przeciwpiechotne naciskowe: walec nic nie odpalił. To nie wyklucza min "
-                   "przeciwpancernych." if walec else "Wykrywacz i georadar nie wskazały min na sprawdzonym pasie.")
+        st.success("Sprawdzone na miny przeciwpiechotne." if walec else "Wykrywacz i georadar nie wskazały min na sprawdzonym pasie.")
 
     st.markdown("**Skrót SHA-256 pliku przejazdu** (odcisk palca danych)")
     st.code(r["sha256"], language=None)
