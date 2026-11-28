@@ -22,6 +22,9 @@ requests
 python-dotenv      # czyta login/hasło z pliku .env, żeby nie trzymać ich w kodzie
 
 # --- dashboard i mapy ---
+# Streamlit przynosi ze sobą pydeck (mapy deck.gl wbudowane w Streamlit, działają offline),
+# altair (wykres trafności) i pillow (zapis podkładu mapy) - wypisujemy je dla jasności.
 streamlit
-folium
-streamlit-folium   # pozwala kliknąć pole na mapie folium w Streamlit
+pydeck
+altair
+pillow

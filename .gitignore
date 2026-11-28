@@ -1,6 +1,9 @@
 # Dane logowania - NIGDY do repozytorium
 .env
 
+# Lokalne ustawienia narzędzi (ścieżki z tego komputera)
+.claude/
+
 # Środowisko Pythona
 .venv/
 __pycache__/

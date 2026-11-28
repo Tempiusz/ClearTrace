@@ -50,6 +50,8 @@ Test połączenia (ma wypisać `OK`):
 | `trasa_pokrycia.py` | trasa „kosiarki” dla robotyka (domyślnie fragment 30 × 30 m) | `wyniki/trasa_*.json` |
 | `generator_przejazdow.py` | 7 przykładowych (symulowanych) przejazdów w uzgodnionym formacie: detekcje i neutralizacje na polach z klucza odpowiedzi, jeden przejazd z zagłuszaniem GNSS | `przejazdy/przyklady/*.json` |
 | `baza.py` | baza SQLite (pola, przejazdy, zdarzenia); wczytuje pliki przejazdów z `przejazdy/`, sprawdza format, liczy SHA-256 pliku i status OSNMA | `baza/cleartrace.db` |
+| `podklad_mapy.py` | podkład mapy dla dashboardu z naszych zdjęć Sentinel-2 (2021 i 2024), przeliczony do Web Mercator | `static/s2_*.png`, `static/podklad.json` |
+| `dashboard.py` | dashboard Streamlit: mapa priorytetów (przed/po nauce), wykres trafności, certyfikat działki | strona `http://localhost:8501` |
 | `krok1_falszywe_pola.py` | zapasowo: 225 zmyślonych pól (bez internetu) | `wyniki/pola.json` |
 
 ```powershell
@@ -60,15 +62,28 @@ cd cleartrace
 ..\.venv\Scripts\python trasa_pokrycia.py
 ..\.venv\Scripts\python generator_przejazdow.py
 ..\.venv\Scripts\python baza.py --od-nowa
+..\.venv\Scripts\python podklad_mapy.py
 ```
+
+## Dashboard (działa offline)
+
+Dwuklik na `dashboard.bat` w głównym folderze albo:
+
+```powershell
+cd cleartrace
+..\.venv\Scripts\python -m streamlit run dashboard.py
+```
+
+i w przeglądarce (Chrome/Edge): `http://localhost:8501`.
+
+- Mapa: działki na prawdziwym zdjęciu Sentinel-2, kolor = priorytet; przełącznik **Przed nauką / Po nauce**.
+- Kliknięcie pola z białym obrysem (albo wybór z listy) pokazuje **certyfikat działki**: ślad przejazdu (zielony = pozycja podpisana przez Galileo OSNMA, pomarańczowy = bez podpisu), detekcje i neutralizacje, skrót SHA-256 pliku przejazdu z przyciskiem „Sprawdź skrót teraz”.
+- Nic nie jest pobierane z internetu: mapy rysuje deck.gl wbudowany w Streamlit, a podkładem jest nasze zdjęcie z `cleartrace/static/`. Baza tworzy się sama przy pierwszym uruchomieniu.
+- Nowe przejazdy od robotyka: wrzucić pliki do `cleartrace/przejazdy/` i kliknąć „Wczytaj nowe pliki” w dashboardzie.
 
 Pliki przejazdów od robotyka wrzucamy do `cleartrace/przejazdy/` i wczytujemy poleceniem `python baza.py`. Plik o tym samym `run_id`, ale innym skrócie SHA-256, zostanie odrzucony (ktoś zmienił dane).
 
 Wszystkie założenia (parametry robotów od konstruktorki, obszar, parametry pętli) są w `cleartrace/config.py`. Formaty plików JSON dla zespołu opisuje `cleartrace/FORMATY.md`.
-
-## Do zrobienia
-
-- dashboard Streamlit z mapą priorytetów i certyfikatem działki.
 
 ## Źródła danych i licencje
 
