@@ -50,12 +50,13 @@ Test połączenia (ma wypisać `OK`):
 | `krok1_prawdziwe_dane.py` | pobiera wycinki Sentinel-2 (Sentinel Hub Process API w CDSE), DEM GLO-30, pola z OSM (Overpass) i dzieli duże pola na działki ok. 300 × 300 m | `dane/obszar_.../`, `wyniki/podglad_rgb_pola.png` |
 | `krok2_cechy_pol.py` | liczy dane o działkach (zmiana NDVI, dNBR, nachylenie; mediana z lata, maska chmur SCL) i syntetyczny klucz do symulacji | `wyniki/pola.json`, `wyniki/mapa_cech.png` |
 | `trasa_pokrycia.py` | trasa „kosiarki” dla robotyka (domyślnie fragment 30 × 30 m) | `wyniki/trasa_*.json` |
-| `generator_przejazdow.py` | 7 przykładowych (symulowanych) przejazdów w formacie v3: wykrycia i oznaczenia min (Go2), odpalenia pod walcem, jeden przejazd z zagłuszaniem GNSS | `przejazdy/przyklady/*.json` |
-| `baza.py` | baza SQLite (pola, przejazdy, zdarzenia); wczytuje pliki przejazdów z `przejazdy/`, sprawdza format, liczy SHA-256 pliku i status OSNMA | `baza/cleartrace_v3.db` |
+| `generator_przejazdow.py` | 20 przykładowych (symulowanych) przejazdów w formacie v3, każdy po całym polu w wycinku aplikacji: wykrycia i oznaczenia min (Go2), jeden przejazd z zagłuszaniem GNSS | `przejazdy/przyklady/*.json` |
+| `baza.py` | baza SQLite (pola, przejazdy, zdarzenia); wczytuje pliki przejazdów z `przejazdy/`, sprawdza format, liczy SHA-256 pliku i status OSNMA | `baza/cleartrace_v4.db` |
 | `eksport_terenu.py` | teren dla robotyka (Isaac Sim): siatka OBJ z DEM + tekstura Sentinel-2 + mapa wysokości, dla pól z przejazdami i trasami | `wyniki/teren/<pole>/` |
 | `certyfikat_pdf.py` | certyfikat działki jako PDF (A4) dla każdego przejazdu; dashboard ma przycisk „Pobierz certyfikat (PDF)” | `wyniki/certyfikaty/*.pdf` |
 | `paczka_zip.py` | pakuje materiały dla zespołu (teren, trasy, przejazdy, certyfikaty, scenariusz demo) | `ClearTrace_informatyk_paczka_*.zip` |
 | `podklad_mapy.py` | podkład mapy dla dashboardu z naszych zdjęć Sentinel-2 (2021 i 2024), przeliczony do Web Mercator | `static/s2_*.png`, `static/podklad.json` |
+| `podklad_obszar.py` | przycina podkład do wycinka ok. 7 × 4 km, który pokazuje aplikacja (`config.OBSZAR_APLIKACJI`) | `static/s2_*_obszar.png`, `static/podklad_obszar.json` |
 | `dashboard.py` | centrum danych (Streamlit): tryb „Demo dla jury” krok po kroku i pełny widok operatora; mapa wyników, lista dla saperów, certyfikat działki | strona `http://localhost:8501` |
 | `krok1_falszywe_pola.py` | zapasowo: 225 zmyślonych pól (bez internetu) | `wyniki/pola.json` |
 
@@ -67,12 +68,13 @@ cd cleartrace
 ..\.venv\Scripts\python generator_przejazdow.py
 ..\.venv\Scripts\python baza.py --od-nowa
 ..\.venv\Scripts\python podklad_mapy.py
+..\.venv\Scripts\python podklad_obszar.py
 ..\.venv\Scripts\python eksport_terenu.py
 ..\.venv\Scripts\python certyfikat_pdf.py
 ..\.venv\Scripts\python paczka_zip.py
 ```
 
-Jak pokazać aplikację jury (tryb demo, 5 kroków, ok. 2 min): `SCENARIUSZ_DEMO.md`.
+Jak pokazać aplikację jury (tryb demo, 4 kroki, ok. 1,5 min): `SCENARIUSZ_DEMO.md`.
 
 ## Wersja online (Streamlit Community Cloud)
 
@@ -101,7 +103,8 @@ cd cleartrace
 
 i w przeglądarce (Chrome/Edge): `http://localhost:8501`.
 
-- **Demo dla jury** (domyślnie): 5 kroków z przyciskami Wstecz / Dalej: dane z kosmosu → przejazdy wpływają do centrum (przycisk „Odbierz przejazd z robota”, mapa i lista przejazdów się aktualizują) → certyfikat działki → lista dla saperów → czy dane są prawdziwe (SHA-256 oryginału i pliku ze zmienionym jednym znakiem).
+- **Demo dla jury** (domyślnie): 4 kroki z przyciskami Wstecz / Dalej: dane z kosmosu → przejazdy wpływają do centrum (przycisk „Odbierz wszystkie”: 20 przejazdów, mapa się aktualizuje) → certyfikat działki → lista dla saperów.
+- Aplikacja pokazuje wycinek ok. 7 × 4 km (335 pól) z obszaru 10 × 10 km; granice w `config.OBSZAR_APLIKACJI`.
 - **Pełny widok operatora**: wszystkie przejazdy naraz, przełącznik mapy „Wyniki przejazdów / Zmiany z Sentinel-2”, wybór pola z listy, wczytywanie nowych plików.
 - Kliknięcie pola z białym obrysem pokazuje **certyfikat działki**: ślad przejazdu (zielony = pozycja uwierzytelniona przez Galileo OSNMA, żółty = bez uwierzytelnienia), oznaczone miny ze stroną chorągiewki, skrót SHA-256 pliku przejazdu, PDF.
 - **Lista dla saperów**: tabela oznaczonych min do pobrania jako CSV albo GeoJSON.

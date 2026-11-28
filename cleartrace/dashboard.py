@@ -9,7 +9,8 @@ To jest AGREGACJA DANYCH, bez modelu i bez przewidywania:
 Robot tylko wykrywa i oznacza miny. Neutralizację przeprowadza certyfikowany saper.
 
 Tryb „Demo dla jury” prowadzi krok po kroku: dane z kosmosu -> przejazdy wpływają do centrum
--> certyfikat działki -> lista dla saperów -> czy dane są prawdziwe (SHA-256).
+-> certyfikat działki -> lista dla saperów.
+Aplikacja pokazuje wycinek ok. 7 x 4 km (config.OBSZAR_APLIKACJI), podkład z podklad_obszar.py.
 
 Uruchomienie (z folderu cleartrace/):
   ..\\.venv\\Scripts\\python -m streamlit run dashboard.py
@@ -38,6 +39,8 @@ POMARANCZOWY = [232, 119, 46]    # Go2: alarm, mina oznaczona, przekazana sapero
 CZERWONY = [208, 59, 59]         # walec: mina odpaliła pod walcem
 ZOLTY, BIALY = [250, 178, 25], [240, 239, 236]
 STATIC = config.KATALOG / "static"
+OBSZAR = config.OBSZAR_APLIKACJI
+SZEROKOSC_OBSZARU_M = (OBSZAR["lon_max"] - OBSZAR["lon_min"]) * 111_320 * math.cos(math.radians(config.SRODEK_LAT))
 TEKST = pdk.types.String
 
 # Mapę swobodnie przybliżamy i oddalamy: kółkiem myszy, dwoma palcami, podwójnym kliknięciem i klawiszami +/-.
@@ -122,7 +125,10 @@ def wczytaj_slad(run_id):
 
 @st.cache_data
 def wczytaj_podklad():
-    with open(STATIC / "podklad.json", encoding="utf-8") as f:
+    plik = STATIC / "podklad_obszar.json"          # podkład przycięty do wycinka (podklad_obszar.py)
+    if not plik.exists():
+        plik = STATIC / "podklad.json"
+    with open(plik, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -156,17 +162,10 @@ def nazwa_robota(robot):
     return "Unitree Go2" if robot == "unitree" else "walec"
 
 
-def kolejnosc_demo(przejazdy):
-    """Kolejność przejazdów w demo: najpierw czysty walec, potem Go2 z alarmami, zagłuszanie, reszta."""
-    def klucz(r):
-        if r["robot"] == "walec" and r["odpalenia"] == 0 and r["osnma_ok"]:
-            return (0, r["start"])
-        if r["robot"] == "unitree" and r["wykrycia"] > 0:
-            return (1, r["start"])
-        if not r["osnma_ok"]:
-            return (2, r["start"])
-        return (3, r["start"])
-    return [r["run_id"] for r in sorted(przejazdy, key=klucz)]
+def pole_do_pokazania(przejazdy):
+    """Pole na certyfikat w demo: przejazd Go2 z największą liczbą oznaczonych min."""
+    z_minami = [r for r in przejazdy if r["robot"] == "unitree" and r["wykrycia"]]
+    return max(z_minami, key=lambda r: r["wykrycia"])["field_id"] if z_minami else None
 
 
 # ---------------------------------------------------------------------------
@@ -176,14 +175,13 @@ przygotuj_baze()
 pola = wczytaj_pola()
 wszystkie_przejazdy = wczytaj_przejazdy()
 wszystkie_zdarzenia = wczytaj_zdarzenia()
-KOLEJKA = kolejnosc_demo(wszystkie_przejazdy)
 
 st.session_state.setdefault("krok", 1)
 st.session_state.setdefault("odebrane", [])
 
 st.markdown("## ClearTrace · centrum danych")
-st.caption(f"Pola rolne w okolicach Izium (obwód charkowski) · obszar 10 × 10 km · środek {config.SRODEK_LAT} N, "
-           f"{config.SRODEK_LON} E · dane: Copernicus Sentinel-2 · pozycje robotów uwierzytelnione przez Galileo OSNMA")
+st.caption(f"Pola rolne w okolicach Izium (obwód charkowski) · wycinek ok. 7 × 4 km, {len(pola)} pól · "
+           f"dane: Copernicus Sentinel-2 · pozycje robotów uwierzytelnione przez Galileo OSNMA")
 
 tryb = st.segmented_control("Widok", ["Demo dla jury", "Pełny widok operatora"], default="Demo dla jury",
                             key="tryb", label_visibility="collapsed") or "Demo dla jury"
@@ -194,31 +192,25 @@ KROKI = [
      "zielone (porzucone) albo czy się paliło. To nie wykrywa min - mówi tylko, gdzie warto zacząć. Jawna reguła: "
      "pole z wyraźną zmianą -> Go2 z wykrywaczem metali i georadarem, pole bez zmian -> tani walec."),
     ("Przejazdy wpływają do centrum", "Każdy robot po pracy oddaje plik przejazdu: ślad z pozycją uwierzytelnioną "
-     "przez Galileo OSNMA i miejsca wykrytych min. Kliknij „Odbierz przejazd z robota” i patrz, jak zmienia się mapa "
-     "i lista odebranych przejazdów."),
+     "przez Galileo OSNMA i miejsca wykrytych min. Kliknij „Odbierz wszystkie”: 20 robotów oddaje swoje przejazdy, "
+     "a na mapie widać, które pola są już sprawdzone i gdzie są oznaczone miny."),
     ("Certyfikat działki", "Dla każdego przejazdu powstaje certyfikat: pas, który robot naprawdę sprawdził, "
      "oznaczone miny, status Galileo OSNMA i odcisk SHA-256 pliku. To materiał dla operatora rozminowania."),
     ("Lista dla saperów", "Robot tylko wykrywa i oznacza miny (spray + chorągiewka). Saperzy dostają gotową listę "
      "punktów i wchodzą tylko tam, gdzie są alarmy. Do pobrania jako CSV albo GeoJSON."),
-    ("Czy dane są prawdziwe?", "Skrót SHA-256 to odcisk palca pliku. Zmień w pliku jeden znak, a skrót przestanie "
-     "się zgadzać - widać, że ktoś poprawiał dane po przejeździe."),
 ]
 
 if demo:
-    widoczne_id = [r for r in KOLEJKA if r in st.session_state["odebrane"]]
+    widoczne_id = st.session_state["odebrane"]
 else:
     widoczne_id = [r["run_id"] for r in wszystkie_przejazdy]
 przejazdy = [r for r in wszystkie_przejazdy if r["run_id"] in widoczne_id]
 zdarzenia = [z for z in wszystkie_zdarzenia if z["run_id"] in widoczne_id]
 
 
-def odbierz_kolejny():
-    zostalo = [r for r in KOLEJKA if r not in st.session_state["odebrane"]]
-    if zostalo:
-        st.session_state["odebrane"].append(zostalo[0])
-        r = next(x for x in wszystkie_przejazdy if x["run_id"] == zostalo[0])
-        if r["robot"] == "unitree" and r["wykrycia"]:
-            st.session_state["pole"] = r["field_id"]
+def odbierz_wszystkie():
+    st.session_state["odebrane"] = [r["run_id"] for r in wszystkie_przejazdy]
+    st.session_state["pole"] = pole_do_pokazania(wszystkie_przejazdy)
 
 
 # ---------------------------------------------------------------------------
@@ -235,43 +227,34 @@ if demo:
             st.write(KROKI[krok - 1][1])
         with c2:
             if krok == 2:
-                zostalo = len(KOLEJKA) - len(st.session_state["odebrane"])
-                if st.button(f"Odbierz przejazd z robota ({zostalo} czeka)", type="primary", width="stretch",
-                             disabled=zostalo == 0):
-                    odbierz_kolejny()
-                    st.rerun()
-                if st.button("Odbierz wszystkie", width="stretch", disabled=zostalo == 0):
-                    for _ in range(zostalo):
-                        odbierz_kolejny()
+                if st.button("Odbierz wszystkie", type="primary", width="stretch",
+                             disabled=bool(st.session_state["odebrane"])):
+                    odbierz_wszystkie()
                     st.rerun()
             nav1, nav2 = st.columns(2)
             if nav1.button("← Wstecz", width="stretch", disabled=krok == 1):
                 st.session_state["krok"] = krok - 1
                 st.rerun()
-            if nav2.button("Dalej →", width="stretch", type="primary" if krok != 2 else "secondary",
+            if nav2.button("Dalej →", width="stretch",
+                           type="primary" if krok != 2 or st.session_state["odebrane"] else "secondary",
                            disabled=krok == len(KROKI)):
                 st.session_state["krok"] = krok + 1
-                if krok + 1 >= 3 and not any(
-                        x["robot"] == "unitree" and x["wykrycia"] and x["run_id"] in st.session_state["odebrane"]
-                        for x in wszystkie_przejazdy):
-                    while len(st.session_state["odebrane"]) < len(KOLEJKA) and not st.session_state.get("pole"):
-                        odbierz_kolejny()
+                if krok + 1 >= 3 and not st.session_state["odebrane"]:
+                    odbierz_wszystkie()
                 st.rerun()
             if st.button("Od nowa", width="stretch"):
                 for klucz in ("krok", "odebrane", "pole", "ostatni_klik"):
                     st.session_state.pop(klucz, None)
                 st.rerun()
         if krok == 2 and st.session_state["odebrane"]:
-            ost = st.session_state["odebrane"][-1]
-            r = next(x for x in wszystkie_przejazdy if x["run_id"] == ost)
-            if r["robot"] == "unitree":
-                wynik = f"{r['wykrycia']} alarm(y), miny oznaczone" if r["wykrycia"] else "bez alarmów"
-            else:
-                wynik = f"{r['odpalenia']} mina odpaliła pod walcem" if r["odpalenia"] else "nic nie odpaliło"
-            osnma = ("OSNMA: wszystkie punkty uwierzytelnione" if r["osnma_ok"] else
-                     f"OSNMA: {r['liczba_punktow'] - r['punkty_osnma']} punktów bez uwierzytelnienia (zagłuszanie)")
-            st.success(f"Odebrano **{ost}** · {nazwa_robota(r['robot'])} · pole {r['field_id']} · "
-                       f"{r['liczba_punktow']} punktów śladu · {wynik} · {osnma} · SHA-256 {r['sha256'][:16]}…")
+            go2 = [r for r in przejazdy if r["robot"] == "unitree"]
+            walce = [r for r in przejazdy if r["robot"] == "walec"]
+            miny = sum(r["wykrycia"] for r in go2)
+            zagluszone = sum(not r["osnma_ok"] for r in przejazdy)
+            st.success(f"Odebrano **{len(przejazdy)} przejazdów**: Go2 na {len(go2)} polach "
+                       f"({miny} min oznaczonych na {sum(1 for r in go2 if r['wykrycia'])} polach), walec na "
+                       f"{len(walce)} polach · każdy plik ze skrótem SHA-256 · zagłuszanie GNSS w {zagluszone} "
+                       f"przejeździe - ten fragment śladu jest oznaczony jako nieuwierzytelniony.")
 
 pola_sprawdzone = {r["field_id"] for r in przejazdy}
 st.write("")
@@ -310,17 +293,6 @@ with kol_bok:
         </div>""", unsafe_allow_html=True)
     st.markdown(f'<div class="przypis">Zdjęcie: Sentinel-2, {wczytaj_podklad()[rok_podkladu]["data"]}</div>',
                 unsafe_allow_html=True)
-
-    if przejazdy:
-        tabela = pd.DataFrame([{
-            "Przejazd": r["run_id"], "Robot": "Go2" if r["robot"] == "unitree" else "walec",
-            "Pole": r["field_id"], "Pas": ha(pas_m2(r)),
-            "Alarmy": r["wykrycia"] if r["robot"] == "unitree" else r["odpalenia"],
-            "OSNMA": "100%" if r["osnma_ok"] else f"{r['punkty_osnma'] / r['liczba_punktow']:.0%}",
-        } for r in reversed(przejazdy)])
-        st.write("")
-        st.markdown("**Odebrane przejazdy**")
-        st.dataframe(tabela, hide_index=True, width="stretch", height=min(36 * (len(tabela) + 1) + 4, 300))
 
     if not demo:
         def _wybor_z_listy():
@@ -381,8 +353,9 @@ with kol_mapa:
     )
     mapa = pdk.Deck(
         layers=[warstwa_podkladu(rok_podkladu), warstwa_pol],
-        initial_view_state=pdk.ViewState(latitude=config.SRODEK_LAT, longitude=config.SRODEK_LON,
-                                         zoom=zoom_dla(config.BOK_OBSZARU_M * 1.06, 720, config.SRODEK_LAT),
+        initial_view_state=pdk.ViewState(latitude=(OBSZAR["lat_min"] + OBSZAR["lat_max"]) / 2,
+                                         longitude=(OBSZAR["lon_min"] + OBSZAR["lon_max"]) / 2,
+                                         zoom=zoom_dla(SZEROKOSC_OBSZARU_M * 1.04, 1000, config.SRODEK_LAT),
                                          min_zoom=9, max_zoom=19),
         map_provider=None,
         views=[WIDOK_MAPY],
@@ -449,46 +422,12 @@ if demo and krok == 1:
     st.stop()
 
 if demo and krok == 2:
-    st.info("Odbierz kilka przejazdów, potem kliknij **Dalej →**, żeby zobaczyć certyfikat działki.")
+    st.info("Kliknij **Dalej →**, żeby zobaczyć certyfikat działki z oznaczonymi minami.")
     stopka()
     st.stop()
 
 if demo and krok == 4:
     lista_dla_saperow()
-    stopka()
-    st.stop()
-
-# ---------------------------------------------------------------------------
-# Krok 5: czy dane są prawdziwe (SHA-256)
-# ---------------------------------------------------------------------------
-if demo and krok == 5:
-    run_id = next((r["run_id"] for r in przejazdy if r["wykrycia"]), przejazdy[0]["run_id"] if przejazdy else None)
-    if not run_id:
-        st.info("Najpierw odbierz przejazd w kroku 2.")
-        st.stop()
-    r = next(x for x in przejazdy if x["run_id"] == run_id)
-    plik = config.KATALOG / r["plik"]
-    oryginal = plik.read_bytes()
-    zmieniony = oryginal.replace(b'"osnma": true', b'"osnma": false', 1)
-    st.markdown(f"### Odcisk palca pliku przejazdu {run_id}")
-    a, b = st.columns(2, gap="large")
-    with a:
-        st.markdown("**Oryginalny plik z robota.** Skrót zapisany w centrum danych w chwili odebrania:")
-        st.code(r["sha256"], language=None)
-        ok = hashlib.sha256(oryginal).hexdigest() == r["sha256"]
-        st.markdown(f'<div class="status {"ok" if ok else "zle"}"><b>'
-                    f'{"Skrót zgodny: plik nie był zmieniany." if ok else "Skrót niezgodny!"}</b></div>',
-                    unsafe_allow_html=True)
-    with b:
-        st.markdown("**Ktoś zmienia jeden znak:** w pierwszym punkcie śladu `\"osnma\": true` na `false`. "
-                    "Skrót zmienionego pliku:")
-        if st.toggle("Pokaż skutek zmiany", key="pokaz_zmiane"):
-            st.code(hashlib.sha256(zmieniony).hexdigest(), language=None)
-            st.markdown('<div class="status zle"><b>Skrót NIEZGODNY: widać, że plik zmieniono po przejeździe.</b>'
-                        '</div>', unsafe_allow_html=True)
-    st.markdown('<div class="przypis">OSNMA uwierzytelnia sygnał Galileo w odbiorniku (wykrywa podrobiony sygnał), '
-                "a SHA-256 pilnuje, żeby nikt nie poprawił zapisu po fakcie w centrum danych. Ochrona zapisu już "
-                "w robocie wymaga odbiornika, który sam podpisuje dane.</div>", unsafe_allow_html=True)
     stopka()
     st.stop()
 
@@ -560,8 +499,11 @@ with kol_slad:
         "kolor": (POMARANCZOWY if z["typ"] != "triggered" else CZERWONY) + [255],
         "promien": 0.45 if z["typ"] == "detection" else 0.8,
     } for z in zd]
-    lat0 = sum(p["lat"] for p in slad_pasa) / len(slad_pasa)
-    lon0 = sum(p["lon"] for p in slad_pasa) / len(slad_pasa)
+    obrys = json.loads(pole["wielokat_latlon"])
+    lat0 = (min(a for a, _ in obrys) + max(a for a, _ in obrys)) / 2
+    lon0 = (min(b for _, b in obrys) + max(b for _, b in obrys)) / 2
+    rozpietosc_m = max((max(b for _, b in obrys) - min(b for _, b in obrys)) * 111_320 * math.cos(math.radians(lat0)),
+                       (max(a for a, _ in obrys) - min(a for a, _ in obrys)) * 111_320 * 1.4)
     mapa_sladu = pdk.Deck(
         layers=[
             warstwa_podkladu(rok_podkladu, przezroczystosc=0.45),
@@ -570,14 +512,15 @@ with kol_slad:
                       get_polygon="polygon", filled=False, stroked=True, get_line_color=BIALY,
                       get_line_width=2, line_width_units=TEKST("pixels")),
             pdk.Layer("PathLayer", id="slad", data=kawalki, get_path="path", get_color="kolor",
-                      get_width=1.6 if walec else 1.0, width_units=TEKST("pixels")),
+                      get_width=config.ROBOTY[r["robot"]]["szerokosc_pasa_m"], width_units=TEKST("meters"),
+                      width_min_pixels=1),
             pdk.Layer("ScatterplotLayer", id="zdarzenia", data=punkty_zdarzen, get_position="pozycja",
                       get_fill_color="kolor", get_line_color=BIALY, get_radius="promien",
-                      radius_units=TEKST("meters"), stroked=True, filled=True,
+                      radius_units=TEKST("meters"), radius_min_pixels=7, stroked=True, filled=True,
                       get_line_width=1.5, line_width_units=TEKST("pixels"), pickable=True),
         ],
         initial_view_state=pdk.ViewState(latitude=lat0, longitude=lon0, min_zoom=12, max_zoom=23,
-                                         zoom=zoom_dla(42, 520, lat0)),
+                                         zoom=zoom_dla(rozpietosc_m * 1.15, 620, lat0)),
         map_provider=None, views=[WIDOK_MAPY],
         tooltip={"html": "<b>{nazwa}</b><br/>{t}",
                  "style": {"backgroundColor": "#1a1a19", "color": "#f0efec", "fontSize": "13px"}},

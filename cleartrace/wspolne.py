@@ -159,6 +159,17 @@ def zapisz_pola(pola, opis):
         json.dump(dane, f, ensure_ascii=False, indent=1)
 
 
+def w_obszarze_aplikacji(pole):
+    """Czy środek pola leży w wycinku pokazywanym w aplikacji (config.OBSZAR_APLIKACJI)."""
+    wielokat = pole["wielokat_latlon"]
+    if isinstance(wielokat, str):
+        wielokat = json.loads(wielokat)
+    lat = sum(p[0] for p in wielokat) / len(wielokat)
+    lon = sum(p[1] for p in wielokat) / len(wielokat)
+    o = config.OBSZAR_APLIKACJI
+    return o["lat_min"] <= lat <= o["lat_max"] and o["lon_min"] <= lon <= o["lon_max"]
+
+
 def wczytaj_pola():
     """Wczytuje wyniki/pola.json i zwraca listę pól."""
     with open(config.POLA_JSON, encoding="utf-8") as f:

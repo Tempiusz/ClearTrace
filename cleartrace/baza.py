@@ -103,6 +103,7 @@ def zaladuj_pola(baza):
     import wspolne
     with open(config.POLA_JSON, encoding="utf-8") as f:
         pola = json.load(f)["pola"]
+    pola = [p for p in pola if wspolne.w_obszarze_aplikacji(p)]     # tylko wycinek pokazywany w aplikacji
     with baza:   # transakcja: albo wszystko, albo nic
         for p in pola:
             baza.execute(

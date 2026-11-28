@@ -7,9 +7,9 @@ Format pliku: uzgodniony z robotykiem, wersja 2 (FORMATY.md, dokument Gosi rozdz
    "events": [{type, t, lat, lon[, side]}]}         <- type: detection / marking / triggered (format v3)
 
 Jak powstaje przejazd:
-  1. Bierzemy trasę "kosiarki" po fragmencie 30 x 30 m pola (trasa_pokrycia.py). Trasa opisuje,
-     którędy ma iść WALEC / CEWKA (punkt roboczy).
-  2. Robot jedzie po niej ze swoją prędkością i co 5 s zapisuje pozycję ANTENY GNSS, która jest
+  1. Bierzemy trasę "kosiarki" po CAŁYM polu (trasa_pokrycia.py): ścieżki co 0,90 m (walec)
+     albo co 0,25 m (Go2). Trasa opisuje, którędy ma iść WALEC / CEWKA (punkt roboczy).
+  2. Robot jedzie po niej ze swoją prędkością i co ok. 25 m trasy zapisuje pozycję ANTENY GNSS, która jest
      za punktem roboczym (walec 1,77 m, cewka 0,93 m), oraz kurs "hdg". Błąd pozycji ok. 10 cm (Galileo HAS).
      Pas, który robot naprawdę sprawdził, przelicza z tego centrum danych (wspolne.slad_roboczy).
   3. Jeśli pole jest "zaminowane" w SYNTETYCZNYM kluczu odpowiedzi, losujemy 1-4 miny na trasie:
@@ -23,7 +23,7 @@ Jak powstaje przejazd:
 Wszystko tu jest SYMULACJĄ. Miny są zmyślone (klucz odpowiedzi), przejazdy też.
 
 Uruchomienie (z folderu cleartrace/):
-  ..\\.venv\\Scripts\\python generator_przejazdow.py     -> 7 przykładowych przejazdów w przejazdy/przyklady/
+  ..\\.venv\\Scripts\\python generator_przejazdow.py     -> 20 przykładowych przejazdów w przejazdy/przyklady/
   ..\\.venv\\Scripts\\python baza.py --od-nowa            -> wczytanie ich do bazy
 """
 
@@ -39,15 +39,13 @@ import wspolne
 from trasa_pokrycia import trasa_kosiarki
 
 # Scenariusze: (robot, -, czy pole zaminowane w kluczu, zagłuszanie GNSS, opis). Robot musi pasować do reguły przydziału.
-SCENARIUSZE = [
-    ("unitree", "wysoki", True, False, "Unitree na polu podejrzanym - znajduje miny"),
-    ("unitree", "wysoki", True, False, "Unitree na polu podejrzanym - znajduje miny"),
-    ("unitree", "wysoki", False, False, "Unitree na polu podejrzanym - wykrywacz nic nie wskazał"),
-    ("walec", "niski", False, False, "walec na polu 'zielonym' - brak odpaleń min przeciwpiechotnych"),
-    ("walec", "niski", False, False, "walec na polu 'zielonym' - brak odpaleń min przeciwpiechotnych"),
-    ("walec", "niski", True, False, "walec na polu bez zmian - mimo to walec odpala minę naciskową"),
-    ("walec", "niski", False, True, "walec na polu 'zielonym' - zagłuszanie GNSS w połowie przejazdu"),
-]
+# 20 przejazdów w wycinku pokazywanym w aplikacji (config.OBSZAR_APLIKACJI), każdy po całym polu.
+GO2_MINY = ("unitree", "-", True, False, "Go2 na polu ze zmianami - znajduje i oznacza miny")
+GO2_CZYSTE = ("unitree", "-", False, False, "Go2 na polu ze zmianami - wykrywacz i georadar nic nie wskazały")
+WALEC = ("walec", "-", False, False, "walec na polu bez zmian - nic nie odpaliło")
+WALEC_ZAGLUSZANIE = ("walec", "-", False, True, "walec na polu bez zmian - zagłuszanie GNSS w połowie przejazdu")
+SCENARIUSZE = [GO2_MINY] * 6 + [GO2_CZYSTE] * 4 + [WALEC] * 9 + [WALEC_ZAGLUSZANIE]
+MAKS_HA = {"unitree": 3.0, "walec": 4.0}    # mniejsze pola: całe pokrycie Go2 to i tak ok. 100 h jazdy
 
 
 def czas_iso(start, sekundy):
@@ -56,14 +54,14 @@ def czas_iso(start, sekundy):
 
 
 def wybierz_pola(rng):
-    """Dla każdego scenariusza wybiera inne pole pasujące do (robot wg reguły, zaminowane). Pola >= 2 ha."""
-    pola = {p["field_id"]: p for p in wspolne.wczytaj_pola()}
+    """Dla każdego scenariusza wybiera inne pole z wycinka aplikacji pasujące do (robot wg reguły, zaminowane)."""
+    pola = {p["field_id"]: p for p in wspolne.wczytaj_pola() if wspolne.w_obszarze_aplikacji(p)}
     zajete = set()
     wybor = []
     for robot, _, zaminowane, _, _ in SCENARIUSZE:
         kandydaci = [f for f, p in pola.items()
                      if wspolne.robot_dla_pola(p) == robot and f not in zajete
-                     and p["_PRAWDA_zaminowane"] == zaminowane and p.get("powierzchnia_ha", 9) >= 2]
+                     and p["_PRAWDA_zaminowane"] == zaminowane and p.get("powierzchnia_ha", 9) <= MAKS_HA[robot]]
         if not kandydaci:
             raise RuntimeError(f"Brak pola dla scenariusza {robot}/zaminowane={zaminowane}")
         field_id = str(rng.choice(kandydaci))
@@ -76,12 +74,12 @@ def symuluj_przejazd(run_id, robot, pole, zaminowane, zagluszanie, start, rng):
     """Zwraca słownik w formacie pliku przejazdu (trace = antena + hdg, events)."""
     parametry = config.ROBOTY[robot]
     v = parametry["predkosc_m_s"]
-    dt = config.PRZEJAZD_KROK_S
+    dt = config.PRZEJAZD_KROK_M / v                 # co tyle sekund zapisujemy punkt śladu
     d_anteny = parametry["antena_do_punktu_m"]      # o tyle antena jest ZA walcem / cewką
 
-    # Trasa kosiarki po fragmencie pola -> jedna łamana (ścieżki + zawroty między nimi).
-    # Zapamiętujemy, na jakim odcinku trasy leży każda ścieżka (do strony zrzutu ładunku).
-    _, sciezki = trasa_kosiarki(pole["wielokat_m"], robot, config.FRAGMENT_DLA_SYMULACJI_M)
+    # Trasa kosiarki po CAŁYM polu -> jedna łamana (ścieżki + zawroty między nimi).
+    # Zapamiętujemy, na jakim odcinku trasy leży każda ścieżka (do strony chorągiewki).
+    _, sciezki = trasa_kosiarki(pole["wielokat_m"], robot, None)
     punkty, zakresy, s_akt = [], [], 0.0
     for i, sc in enumerate(sciezki):
         if i > 0:
@@ -156,7 +154,7 @@ def symuluj_przejazd(run_id, robot, pole, zaminowane, zagluszanie, start, rng):
                 # Pauza: robot znaczy miejsce (spray + chorągiewka po stronie sprawdzonego pasa)
                 # i cofa się ok. 1 m. Minę neutralizuje później saper - nie robot.
                 k_m = kurs(s_m)
-                for k in range(1, config.PAUZA_PRZY_DETEKCJI_S // dt + 1):
+                for k in range(1, int(config.PAUZA_PRZY_DETEKCJI_S // dt) + 1):
                     zapisz_punkt(t_m + k * dt, s_m - 1.0, k_m, s_m)
                 events.append({"type": "marking", "t": czas_iso(start, t_m + 20),
                                "lat": lat, "lon": lon, "side": strona_zrzutu(s_m)})
@@ -194,6 +192,8 @@ def zapisz(przejazd, plik):
 def main():
     rng = np.random.default_rng(config.LOSOWOSC)
     config.PRZEJAZDY_PRZYKLADY.mkdir(parents=True, exist_ok=True)
+    for stary in config.PRZEJAZDY_PRZYKLADY.glob("run-gen-*.json"):
+        stary.unlink()
     start = datetime.fromisoformat(config.PRZEJAZD_START.replace("Z", "+00:00"))
 
     for nr, (pole, (robot, _, zaminowane, zagluszanie, opis)) in enumerate(zip(wybierz_pola(rng), SCENARIUSZE), 1):

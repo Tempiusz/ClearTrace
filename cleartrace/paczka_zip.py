@@ -35,7 +35,7 @@ Uczciwie: zdjęcia satelitarne, teren i granice pól są prawdziwe; miny, etykie
                                       ze stroną zrzutu ładunku dla każdej ścieżki
   FORMATY.md                          format pliku przejazdu (wersja 3: trace = antena + "hdg",
                                       zdarzenia detection / marking / triggered)
-  przyklady_przejazdow/*.json         7 przykładowych przejazdów w tym formacie
+  przyklady_przejazdow/*.json        20 przykładowych przejazdów w tym formacie
 
   Trasa na terenie: punkt (e_utm, n_utm) z trasy -> (e_utm - poczatek_utm[0], n_utm - poczatek_utm[1]).
   Pliki przejazdów z symulacji wrzucamy do cleartrace/przejazdy/ i wczytujemy w dashboardzie.

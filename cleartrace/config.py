@@ -23,7 +23,7 @@ POLA_JSON = WYNIKI / "pola.json"
 
 PRZEJAZDY = KATALOG / "przejazdy"                   # pliki przejazdów (od robotyka + przykładowe)
 PRZEJAZDY_PRZYKLADY = PRZEJAZDY / "przyklady"       # przejazdy z generatora (symulowane)
-BAZA = KATALOG / "baza" / "cleartrace_v3.db"        # baza SQLite (odtwarzana skryptem baza.py; v3 = bez modelu)
+BAZA = KATALOG / "baza" / "cleartrace_v4.db"        # baza SQLite (odtwarzana skryptem baza.py; v4 = wycinek obszaru, 20 przejazdów)
 
 # ---------------------------------------------------------------------------
 # Obszar demo: pola rolne w okolicach Izium (obwód charkowski)
@@ -34,6 +34,10 @@ BAZA = KATALOG / "baza" / "cleartrace_v3.db"        # baza SQLite (odtwarzana sk
 SRODEK_LAT = 49.095
 SRODEK_LON = 37.117
 BOK_OBSZARU_M = 10_000            # obszar ok. 10 x 10 km
+
+# Aplikacja (dashboard) pokazuje tylko wycinek ok. 7 x 4 km z tego obszaru: pola, których środek leży
+# w tym prostokącie. Dane (pola.json, zdjęcia) dalej obejmują całe 10 x 10 km.
+OBSZAR_APLIKACJI = {"lon_min": 37.07045, "lat_min": 49.08635, "lon_max": 37.16657, "lat_max": 49.12449}
 
 # Dane każdego obszaru w osobnym podfolderze - po zmianie środka nic się nie pomiesza
 DANE_OBSZARU = DANE / f"obszar_{SRODEK_LAT}N_{SRODEK_LON}E"
@@ -96,13 +100,15 @@ ROBOTY = {
 
 # Generator przykładowych przejazdów (generator_przejazdow.py) [ZAŁOŻENIE]
 PRZEJAZD_START = "2026-11-29T08:00:00Z"   # pierwszy przykładowy przejazd
-PRZEJAZD_KROK_S = 5                       # robot zapisuje pozycję co 5 sekund
+PRZEJAZD_KROK_M = 25                      # w symulacji zapisujemy punkt śladu co ok. 25 m trasy
+                                          # (całe pole to dziesiątki km ścieżek; prawdziwy robot zapisuje częściej)
 PRZEJAZD_SZUM_M = 0.10                    # błąd pozycji Galileo HAS (ok. 10-20 cm)
 PAUZA_PRZY_DETEKCJI_S = 60                # Unitree: zatrzymanie, spray i chorągiewka, wycofanie
 MIN_MAX_MIN_NA_POLU = (1, 4)              # na polu "zaminowanym" losujemy od 1 do 4 min
 
 # Do symulacji w Isaac Sim dajemy robotykowi tylko fragment pola (bok w metrach),
-# bo całe pole 300 x 300 m to setki godzin pracy Unitree.
+# bo całe pole 300 x 300 m to setki godzin pracy Unitree. Generator przykładowych przejazdów
+# (generator_przejazdow.py) pokrywa za to CAŁE pole.
 FRAGMENT_DLA_SYMULACJI_M = 30
 
 # ---------------------------------------------------------------------------
