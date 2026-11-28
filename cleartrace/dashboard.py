@@ -135,7 +135,9 @@ def warstwa_podkladu(rok, przezroczystosc=1.0):
     # Lokalnie http, w Streamlit Cloud https (inaczej przeglądarka zablokuje obraz jako „mixed content”).
     lokalnie = serwer.startswith(("localhost", "127.0.0.1"))
     schemat = st.context.headers.get("X-Forwarded-Proto", "http" if lokalnie else "https")
-    return pdk.Layer("BitmapLayer", id="podklad", image=f"{schemat}://{serwer}/app/static/{p['plik']}",
+    # Streamlit Community Cloud serwuje aplikację pod ścieżką /~/+/ (bez niej dostajemy przekierowanie na HTML).
+    prefiks = "/~/+" if serwer.endswith(".streamlit.app") else ""
+    return pdk.Layer("BitmapLayer", id="podklad", image=f"{schemat}://{serwer}{prefiks}/app/static/{p['plik']}",
                      bounds=p["granice"], opacity=przezroczystosc)
 
 
