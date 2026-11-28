@@ -75,6 +75,22 @@ cd cleartrace
 
 Scenariusz nagrania ujęć z dashboardu do filmu: `SCENARIUSZ_NAGRANIA.md`.
 
+## Wersja online (Streamlit Community Cloud)
+
+Dashboard da się postawić za darmo w [Streamlit Community Cloud](https://share.streamlit.io) (Vercel nie uruchamia aplikacji Streamlit):
+
+1. Zaloguj się na share.streamlit.io kontem GitHub, które ma dostęp do tego repo.
+2. **Create app** → repo `Tempiusz/ClearTrace`, gałąź `main`, plik `cleartrace/dashboard.py`.
+3. **Advanced settings** → Python 3.12. Sekretów nie trzeba (dashboard nie łączy się z Copernicusem).
+4. **Deploy**. Pierwsza instalacja trwa kilka minut, baza SQLite buduje się sama przy pierwszym uruchomieniu.
+
+Co jest przygotowane pod chmurę:
+- `cleartrace/requirements.txt` – tylko biblioteki dashboardu (bez rasterio i geopandas, szybsza instalacja),
+- `.streamlit/config.toml` w katalogu głównym – Streamlit Cloud czyta konfigurację stąd (podkład mapy z `cleartrace/static/`, ciemny motyw),
+- adres podkładu mapy używa `https` poza `localhost` (inaczej przeglądarka blokuje obraz).
+
+Uwaga: dane w aplikacji są publiczne dla każdego z linkiem. Miny i przejazdy są symulowane, etykiety syntetyczne.
+
 ## Dashboard (działa offline)
 
 Dwuklik na `dashboard.bat` w głównym folderze albo:

@@ -132,7 +132,10 @@ def warstwa_podkladu(rok, przezroczystosc=1.0):
     # Pełny adres (np. http://localhost:8501/...) - inaczej pydeck wkleja cały plik (kilka MB)
     # do strony przy każdym kliknięciu. Adres serwera bierzemy z nagłówka zapytania przeglądarki.
     serwer = st.context.headers.get("Host", "localhost:8501")
-    return pdk.Layer("BitmapLayer", id="podklad", image=f"http://{serwer}/app/static/{p['plik']}",
+    # Lokalnie http, w Streamlit Cloud https (inaczej przeglądarka zablokuje obraz jako „mixed content”).
+    lokalnie = serwer.startswith(("localhost", "127.0.0.1"))
+    schemat = st.context.headers.get("X-Forwarded-Proto", "http" if lokalnie else "https")
+    return pdk.Layer("BitmapLayer", id="podklad", image=f"{schemat}://{serwer}/app/static/{p['plik']}",
                      bounds=p["granice"], opacity=przezroczystosc)
 
 

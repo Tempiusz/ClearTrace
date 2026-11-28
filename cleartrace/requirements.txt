@@ -1,0 +1,11 @@
+# Biblioteki potrzebne TYLKO do działania dashboardu (wersja online w Streamlit Community Cloud).
+# Streamlit Cloud bierze ten plik, bo leży obok dashboard.py. Pełna lista do pobierania danych
+# i liczenia cech (rasterio, geopandas...) jest w requirements.txt w katalogu głównym repo.
+streamlit
+pandas
+numpy
+pydeck
+altair
+pyproj          # przeliczanie współrzędnych (wspolne.py)
+matplotlib      # certyfikat PDF (certyfikat_pdf.py)
+scikit-learn    # nauka z przejazdów (krok3/krok4)
