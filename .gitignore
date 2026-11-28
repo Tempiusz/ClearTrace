@@ -9,6 +9,9 @@ __pycache__/
 # Duże pobrane dane (każdy pobiera sam: python krok1_prawdziwe_dane.py)
 dane/
 
+# Baza SQLite - odtwarzana z plików: python baza.py --od-nowa
+*.db
+
 # Dzienniki
 *.log
 dane_log.txt

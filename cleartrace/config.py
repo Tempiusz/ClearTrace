@@ -22,6 +22,10 @@ DANE = KATALOG.parent / "dane"                      # tu lądują pobrane dane s
 POLA_JSON = WYNIKI / "pola.json"
 PRIORYTETY_JSON = WYNIKI / "priorytety.json"
 
+PRZEJAZDY = KATALOG / "przejazdy"                   # pliki przejazdów (od robotyka + przykładowe)
+PRZEJAZDY_PRZYKLADY = PRZEJAZDY / "przyklady"       # przejazdy z generatora (symulowane)
+BAZA = KATALOG / "baza" / "cleartrace.db"           # baza SQLite (odtwarzana skryptem baza.py)
+
 # ---------------------------------------------------------------------------
 # Obszar demo: pola rolne w okolicach Izium (obwód charkowski)
 # ---------------------------------------------------------------------------
@@ -90,6 +94,13 @@ ROBOTY = {
         "zrzut_w_bok_m": 0.19,        # podajnik ładunku 0,19 m w lewo / w prawo od osi cewki
     },
 }
+
+# Generator przykładowych przejazdów (generator_przejazdow.py) [ZAŁOŻENIE]
+PRZEJAZD_START = "2026-11-29T08:00:00Z"   # pierwszy przykładowy przejazd
+PRZEJAZD_KROK_S = 5                       # robot zapisuje pozycję co 5 sekund
+PRZEJAZD_SZUM_M = 0.10                    # błąd pozycji Galileo HAS (ok. 10-20 cm)
+PAUZA_PRZY_DETEKCJI_S = 240               # Unitree: znacznik, ładunek, wycofanie, zdalna neutralizacja
+MIN_MAX_MIN_NA_POLU = (1, 4)              # na polu "zaminowanym" losujemy od 1 do 4 min
 
 # Do symulacji w Isaac Sim dajemy robotykowi tylko fragment pola (bok w metrach),
 # bo całe pole 300 x 300 m to setki godzin pracy Unitree.
