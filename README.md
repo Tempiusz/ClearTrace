@@ -2,11 +2,13 @@
 
 Centrum danych ClearTrace **zbiera i agreguje dane**, niczego nie przewiduje:
 
-**zdjęcia Copernicus Sentinel-2 (co się zmieniło na polu od 2021) → roboty sprawdzają pola → pliki przejazdów wracają do centrum → mapa wyników, lista oznaczonych min dla saperów i certyfikat działki z pozycją uwierzytelnioną przez Galileo OSNMA i skrótem SHA-256**
+**obszary podejrzane o zaminowanie na mapie Copernicus Sentinel-2 → roboty sprawdzają pola → pliki przejazdów wracają do centrum → mapa wyników, lista oznaczonych min dla saperów i certyfikat działki z pozycją uwierzytelnioną przez Galileo OSNMA i skrótem SHA-256**
 
-Przydział robota to jawna reguła (bez modelu, progi w `config.py`):
-- pole wyraźnie straciło zieleń od 2021 (NDVI ≤ −0,12) albo ma ślady wypalenia (dNBR ≥ 0,30) → **Unitree Go2** z wykrywaczem metali i georadarem (GPR),
-- pozostałe pola → tani **walec**.
+Skąd wiadomo, które pola sprawdzić: obszary podejrzane o zaminowanie znamy w przybliżeniu z danych o skażeniu,
+a pole i robota (Go2 z wykrywaczem metali i GPR albo tani walec) wybiera operator rozminowania. Copernicus Sentinel-2
+daje mapę pól i terenu; nie wykrywa min. Zmiana zieleni między 2021 a 2024 to głównie żniwa (w 2021 zboże, w 2024
+skoszone), więc aplikacja jej nie używa. Prosta reguła na tej zmianie (`wspolne.robot_dla_pola`) służy tylko do
+rozłożenia przykładowych, symulowanych przejazdów na Go2 i walec.
 
 Robot tylko **wykrywa i oznacza** miny (spray + chorągiewka). Neutralizację przeprowadza certyfikowany saper.
 
@@ -17,7 +19,7 @@ Obszar demo: 10 × 10 km pól rolnych w okolicach Izium (obwód charkowski), śr
 | Element | Status |
 |---|---|
 | Zdjęcia Sentinel-2 L2A (lato 2021, 2023, 2024), model terenu Copernicus DEM GLO-30, granice pól z OpenStreetMap | **prawdziwe** |
-| Cechy działek (zmiana NDVI, dNBR, nachylenie) | **prawdziwe**, liczone z powyższych danych |
+| Cechy działek (zmiana NDVI, dNBR, nachylenie) | **prawdziwe**, liczone z powyższych danych; zmiana 2021 → 2024 to głównie żniwa, więc nie wskazuje min |
 | Które pola są „zaminowane” (`_PRAWDA_zaminowane`) | **syntetyczne**: zmyślony klucz, z którego generator robi przykładowe przejazdy |
 | Przejazdy robotów i pozycje min | **symulowane** (Isaac Sim / `generator_przejazdow.py`) |
 
@@ -113,7 +115,7 @@ i w przeglądarce (Chrome/Edge): `http://localhost:8501`.
 
 Pliki przejazdów od robotyka wrzucamy do `cleartrace/przejazdy/` i wczytujemy poleceniem `python baza.py`. Plik o tym samym `run_id`, ale innym skrócie SHA-256, zostanie odrzucony (ktoś zmienił dane).
 
-Wszystkie założenia (parametry robotów, które podała konstruktor Gosia, obszar, progi reguły przydziału) są w `cleartrace/config.py`. Formaty plików JSON dla zespołu opisuje `cleartrace/FORMATY.md`.
+Wszystkie założenia (parametry robotów, które podała konstruktor Gosia, obszar, progi do symulacji przejazdów) są w `cleartrace/config.py`. Formaty plików JSON dla zespołu opisuje `cleartrace/FORMATY.md`.
 
 ## Źródła danych i licencje
 

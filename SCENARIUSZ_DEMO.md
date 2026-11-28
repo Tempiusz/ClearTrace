@@ -15,15 +15,16 @@ Adres online: **https://cleartrace.streamlit.app** (kod QR jest na slajdach). Lo
 ## Krok 1: Dane z kosmosu (ok. 20 s)
 - Mapa pokazuje 335 pól na wycinku ok. 7 × 4 km w okolicach Izium, na zdjęciu Copernicus Sentinel-2.
 - Przełącz **Zdjęcie Sentinel-2** na **2021** i z powrotem na **2024**: widać, jak pola zmieniły się od wojny.
-- Najedź na pomarańczowe pole: dymek pokazuje spadek zieleni (NDVI) i ślady wypalenia (dNBR).
-- Do powiedzenia: „Sentinel-2 nie wykrywa min. Mówi nam tylko, co się zmieniło na polu od 2021. Jawna reguła:
-  pole z wyraźną zmianą sprawdza Go2 z wykrywaczem metali i georadarem, pole bez zmian tani walec.”
+- Białe obrysy to granice pól z OpenStreetMap na zdjęciu Sentinel-2.
+- Do powiedzenia: „Copernicus gives us a free, fresh map of every field. The satellite does not see mines: we start
+  from areas already suspected to be mined, and the demining operator picks the field and the robot.”
+- Jeśli jury zapyta o różnicę 2021/2024: to głównie żniwa (zboże albo skoszone pole), nie ślad min.
 - **Dalej →**
 
 ## Krok 2: Przejazdy wpływają do centrum (ok. 20 s)
 - Kliknij **Odbierz wszystkie**. Do centrum trafia 20 przejazdów, każdy po **całym polu**:
-  - Go2 na 10 polach ze zmianami: na 6 polach oznaczył razem 13 min, na 4 nic nie znalazł,
-  - walec na 10 polach bez zmian: nic nie odpaliło; na izium-312 było **zagłuszanie GNSS**
+  - Go2 na 10 polach: na 6 polach oznaczył razem 13 min, na 4 nic nie znalazł,
+  - walec na 10 polach: nic nie odpaliło; na izium-312 było **zagłuszanie GNSS**
     (część śladu bez uwierzytelnienia OSNMA).
 - Zielony pasek podsumowuje, co przyszło, a pola na mapie zmieniają kolor (pomarańczowe = oznaczone miny).
 - Do powiedzenia: „Każdy robot po pracy oddaje plik: ślad z pozycją uwierzytelnioną przez Galileo OSNMA

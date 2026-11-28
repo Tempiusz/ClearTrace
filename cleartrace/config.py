@@ -132,11 +132,12 @@ PRAWDA_WAGI = {
 PRAWDA_SZUM = 0.7         # im większy, tym bardziej przypadkowe położenie symulowanych min
 
 # ---------------------------------------------------------------------------
-# Przydział robota do pola: JAWNA REGUŁA na danych z Sentinel-2 (bez modelu, bez przewidywania)
+# Robot dla pola w SYMULACJI (bez modelu, bez przewidywania)
 # ---------------------------------------------------------------------------
-# Go2 z wykrywaczem jedzie na pola, które wyraźnie zmieniły się od 2021 (straciły zieleń albo się paliły),
-# walec na resztę. To tylko kolejność i rodzaj sprawdzenia: o terenie decyduje operator rozminowania.
-PROG_SPADEK_NDVI = -0.12      # NDVI 2023/24 minus NDVI 2021 poniżej tego -> pole porzucone
-PROG_DNBR = 0.30              # dNBR powyżej tego -> wyraźne ślady wypalenia
+# Tylko po to, żeby przykładowe przejazdy rozłożyły się na Go2 i walec (wspolne.robot_dla_pola).
+# Zmiana zieleni między 2021 a 2024 to głównie żniwa, więc NIE jest sygnałem min i aplikacja jej nie pokazuje.
+# W terenie pole i robota wybiera operator rozminowania na podstawie danych o obszarach podejrzanych.
+PROG_SPADEK_NDVI = -0.12      # tylko do symulacji: podział przykładowych przejazdów na Go2 i walec
+PROG_DNBR = 0.30              # (zmiana 2021 -> 2024 to głównie żniwa, nie sygnał min)
 LOSOWOSC = 42                 # stałe ziarno losowania (generator przykładowych przejazdów)
 CECHY = ["ndvi_zmiana", "dnbr", "nachylenie"]   # cechy pól z Sentinel-2 i DEM (krok2_cechy_pol.py)

@@ -95,8 +95,8 @@ def certyfikat_pdf(run_id):
         ("Przejazd", f"{r['run_id']} · robot: {'walec' if walec else 'Unitree Go2 z wykrywaczem'}"),
         ("Czas (UTC)", f"{r['start'].replace('T', ' ')[:-1]} – {r['koniec'][11:19]} ({minuty // 60} h {minuty % 60:02d} min)"),
         ("Ślad", f"{r['liczba_punktow']} punktów, {r['dlugosc_m']:.0f} m (pozycja anteny GNSS)"),
-        ("Dane z Sentinel-2", f"{wspolne.powod_przydzialu(pole)} · robot wg reguły: "
-                              f"{'Unitree Go2' if pole['robot'] == 'unitree' else 'walec'}"),
+        ("Pole", f"{pole['powierzchnia_ha']:.1f} ha · nachylenie {pole['nachylenie']:.1f}° (Copernicus DEM) · "
+                 f"mapa: Sentinel-2, granice OSM".replace(".", ",", 2)),
     ]
     y -= 0.012
     for k, v in linie:

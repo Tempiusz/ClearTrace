@@ -2,7 +2,7 @@
 dashboard.py - centrum danych ClearTrace (Streamlit). Działa OFFLINE i w Streamlit Community Cloud.
 
 To jest AGREGACJA DANYCH, bez modelu i bez przewidywania:
-  * dane z kosmosu o każdym polu: zmiana zieleni od 2021 (NDVI) i ślady wypalenia (dNBR) z Sentinel-2,
+  * mapa z kosmosu: zdjęcia Copernicus Sentinel-2 (2021, 2024) z granicami pól z OpenStreetMap,
   * wyniki przejazdów robotów: które pola sprawdzono, ile hektarów pasów, gdzie są alarmy,
   * ślad każdego przejazdu z pozycją uwierzytelnioną przez Galileo OSNMA i skrótem SHA-256 pliku,
   * lista oznaczonych min dla saperów (CSV / GeoJSON) i certyfikat działki (PDF).
@@ -207,9 +207,9 @@ tryb = st.segmented_control("Widok", ["Demo dla jury", "Pełny widok operatora"]
 demo = tryb == "Demo dla jury"
 
 KROKI = [
-    ("Dane z kosmosu", "Copernicus Sentinel-2 pokazuje, jak zmieniło się każde pole od 2021: czy przestało być "
-     "zielone (porzucone) albo czy się paliło. To nie wykrywa min - mówi tylko, gdzie warto zacząć. Jawna reguła: "
-     "pole z wyraźną zmianą -> Go2 z wykrywaczem metali i georadarem, pole bez zmian -> tani walec."),
+    ("Dane z kosmosu", "Copernicus Sentinel-2 daje bezpłatną mapę (nowe zdjęcia co kilka dni): granice pól i teren, na którym "
+     "pracują roboty. Satelita nie wykrywa min. Obszary podejrzane o zaminowanie znamy w przybliżeniu z danych o "
+     "skażeniu, a które pole sprawdzić i jakim robotem, wybiera operator rozminowania."),
     ("Przejazdy wpływają do centrum", "Każdy robot po pracy oddaje plik przejazdu: ślad z pozycją uwierzytelnioną "
      "przez Galileo OSNMA i miejsca wykrytych min. Kliknij „Odbierz wszystkie”: 20 robotów oddaje swoje przejazdy, "
      "a na mapie widać, które pola są już sprawdzone i gdzie są oznaczone miny."),
@@ -282,24 +282,23 @@ st.write("")
 # Mapa + panel boczny
 # ---------------------------------------------------------------------------
 kol_mapa, kol_bok = st.columns([2.3, 1], gap="large")
-WARSTWY = ["Wyniki przejazdów", "Zmiany z Sentinel-2"]
+WARSTWY = ["Wyniki przejazdów", "Pola na zdjęciu Sentinel-2"]
 
 with kol_bok:
     if demo:
-        warstwa = "Zmiany z Sentinel-2" if krok == 1 else "Wyniki przejazdów"
+        warstwa = "Pola na zdjęciu Sentinel-2" if krok == 1 else "Wyniki przejazdów"
         st.markdown(f"**Mapa: {warstwa.lower()}**")
     else:
         warstwa = st.segmented_control("Mapa", WARSTWY, default="Wyniki przejazdów", key="warstwa") \
             or "Wyniki przejazdów"
     rok_podkladu = st.segmented_control("Zdjęcie Sentinel-2", ["2021", "2024"], default="2024",
                                         key="podklad") or "2024"
-    if warstwa == "Zmiany z Sentinel-2":
+    if warstwa == "Pola na zdjęciu Sentinel-2":
         st.markdown(f"""<div class="legenda">
-          <div><span class="kw" style="background:#e8772e"></span>wyraźna zmiana od 2021 (spadek zieleni NDVI
-               ≤ {config.PROG_SPADEK_NDVI:+.2f} albo wypalenie dNBR ≥ {config.PROG_DNBR:+.2f}) → Go2</div>
-          <div><span class="kw" style="background:#2ba3a0"></span>bez wyraźnych zmian → walec</div>
-          <div class="przypis">To są tylko dane z satelity (10 m na piksel), nie wykrywanie min. Reguła ustala
-               rodzaj sprawdzenia; o terenie decyduje operator rozminowania.</div>
+          <div><span class="kw" style="background:none; border:1px solid #f0efec"></span>granice pól (OpenStreetMap,
+               {len(pola)} pól)</div>
+          <div class="przypis">Zdjęcie Sentinel-2 ma 10 m na piksel i nie pokazuje min. Różnica między 2021 a 2024
+               to głównie żniwa (zboże na polu albo skoszone), więc nie służy do wyboru pól.</div>
         </div>""", unsafe_allow_html=True)
     else:
         st.markdown("""<div class="legenda">
@@ -346,23 +345,23 @@ with kol_mapa:
     dane_mapy = []
     for p in pola:
         status = status_pola.get(p["field_id"])
-        if warstwa == "Zmiany z Sentinel-2":
-            kolor = (POMARANCZOWY if p["robot"] == "unitree" else TURKUS) + [120]
+        tylko_mapa = warstwa == "Pola na zdjęciu Sentinel-2"
+        if tylko_mapa:
+            kolor, obrys, grubosc = [0, 0, 0, 0], BIALY + [170], 1.0
         else:
             kolor = KOLOR_STATUSU[status] + [190] if status else [0, 0, 0, 0]
-        if p["field_id"] == wybrane and warstwa != "Zmiany z Sentinel-2":
-            obrys, grubosc = ZOLTY, 4
-        elif status and warstwa != "Zmiany z Sentinel-2":
-            obrys, grubosc = BIALY, 2.5
-        else:
-            obrys, grubosc = SZARY, 0.6
+            if p["field_id"] == wybrane:
+                obrys, grubosc = ZOLTY, 4
+            elif status:
+                obrys, grubosc = BIALY, 2.5
+            else:
+                obrys, grubosc = SZARY, 0.6
         dane_mapy.append({
             "field_id": p["field_id"],
             "polygon": [[lon, lat] for lat, lon in json.loads(p["wielokat_latlon"])],
             "kolor": kolor, "obrys": obrys, "grubosc": grubosc,
             "status": OPIS_STATUSU[status],
-            "zmiana": wspolne.powod_przydzialu(p),
-            "robot": "Go2 z wykrywaczem i GPR" if p["robot"] == "unitree" else "walec",
+            "ha": f"{p['powierzchnia_ha'] or 0:.1f} ha".replace(".", ","),
         })
     warstwa_pol = pdk.Layer(
         "PolygonLayer", id="pola", data=dane_mapy, get_polygon="polygon",
@@ -378,7 +377,7 @@ with kol_mapa:
                                          min_zoom=9, max_zoom=19),
         map_provider=None,
         views=[WIDOK_MAPY],
-        tooltip={"html": "<b>{field_id}</b><br/>{status}<br/>Sentinel-2: {zmiana}<br/>robot wg reguły: {robot}",
+        tooltip={"html": "<b>{field_id}</b> · {ha}<br/>{status}",
                  "style": {"backgroundColor": "#1a1a19", "color": "#f0efec", "fontSize": "13px"}},
     )
     zdarzenie = st.pydeck_chart(mapa, height=720, on_select="rerun", selection_mode="single-object",
@@ -466,9 +465,9 @@ przejazdy_pola = [r for r in przejazdy if r["field_id"] == pole_id]
 
 st.markdown(f"### Certyfikat działki {pole_id}")
 st.markdown(
-    f'<div class="przypis">Powierzchnia {pole["powierzchnia_ha"]:.1f} ha · Sentinel-2: '.replace(".", ",") +
-    f'{wspolne.powod_przydzialu(pole)} · nachylenie {pole["nachylenie"]:.1f}° · robot wg reguły: '.replace(".", ",") +
-    f'{"Go2 z wykrywaczem i GPR" if pole["robot"] == "unitree" else "walec"}</div>', unsafe_allow_html=True)
+    f'<div class="przypis">Powierzchnia {pole["powierzchnia_ha"]:.1f} ha · nachylenie {pole["nachylenie"]:.1f}° '
+    f'(Copernicus DEM) · granice pola z OpenStreetMap na zdjęciu Sentinel-2</div>'.replace(".", ",", 2),
+    unsafe_allow_html=True)
 st.write("")
 
 run_id = (st.selectbox("Przejazd", [r["run_id"] for r in przejazdy_pola]) if len(przejazdy_pola) > 1

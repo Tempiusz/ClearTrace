@@ -129,20 +129,12 @@ def syntetyczna_prawda(ndvi_zmiana, dnbr, nachylenie, rng):
 
 
 def robot_dla_pola(pole):
-    """Jawna reguła (bez modelu): Go2 z wykrywaczem tam, gdzie pole wyraźnie zmieniło się od 2021, walec na resztę."""
+    """Robot dla pola w SYMULACJI (generator_przejazdow.py, trasa_pokrycia.py), żeby przykładowe przejazdy
+    rozłożyły się na Go2 i walec. To nie jest wiedza o minach: zmiana zieleni 2021 -> 2024 to głównie żniwa.
+    W terenie pole i robota wybiera operator rozminowania na podstawie danych o obszarach podejrzanych."""
     if pole["ndvi_zmiana"] <= config.PROG_SPADEK_NDVI or pole["dnbr"] >= config.PROG_DNBR:
         return "unitree"
     return "walec"
-
-
-def powod_przydzialu(pole):
-    """Krótki opis, z jakich danych wynika przydział robota (do dashboardu i certyfikatu)."""
-    powody = []
-    if pole["ndvi_zmiana"] <= config.PROG_SPADEK_NDVI:
-        powody.append(f"spadek zieleni od 2021 (NDVI {pole['ndvi_zmiana']:+.2f})")
-    if pole["dnbr"] >= config.PROG_DNBR:
-        powody.append(f"ślady wypalenia (dNBR {pole['dnbr']:+.2f})")
-    return ", ".join(powody) if powody else "bez wyraźnych zmian od 2021"
 
 
 def zapisz_pola(pola, opis):

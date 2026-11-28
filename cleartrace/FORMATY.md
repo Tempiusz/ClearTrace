@@ -14,13 +14,11 @@ Wszystkie pliki leżą w `cleartrace/wyniki/`. Współrzędne w metrach są w uk
            "_PRAWDA_zaminowane": false}]}        // ETYKIETA SYNTETYCZNA (zmyślona), tylko do symulacji przejazdów
 ```
 
-## Przydział robota (jawna reguła, bez modelu)
-Nie ma pliku z priorytetami ani modelu. Robot dla pola wynika z reguły w `wspolne.robot_dla_pola`
-(progi w `config.py`) i jest zapisany w bazie w kolumnie `pola.robot`:
-- `ndvi_zmiana <= -0.12` (pole wyraźnie straciło zieleń od 2021) **albo** `dnbr >= 0.30` (ślady wypalenia) → `"unitree"` (Go2 z wykrywaczem metali i GPR),
-- w pozostałych przypadkach → `"walec"`.
-
-Sentinel-2 nie wykrywa min. Reguła mówi tylko, jakim robotem sprawdzić pole; o terenie decyduje operator rozminowania.
+## Przydział robota
+Aplikacja nie przydziela robotów: robot pola wynika z przejazdu (`robot` w pliku przejazdu), a w terenie
+wybiera go operator rozminowania. Kolumna `pola.robot` w bazie i `wspolne.robot_dla_pola` służą tylko
+generatorowi przykładowych przejazdów (reguła na zmianie NDVI / dNBR, progi w `config.py`). Zmiana zieleni
+2021 → 2024 to głównie żniwa, więc nie jest sygnałem min.
 
 ## trasa_<field_id>_<robot>[_fragment30m].json (dla robotyka)
 To jest plan przejazdu. Punkty to **punkt roboczy** (środek walca lub cewki), nie antena.
