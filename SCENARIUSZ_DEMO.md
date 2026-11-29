@@ -16,23 +16,24 @@ Adres online: **https://cleartrace.streamlit.app** (kod QR jest na slajdach). Lo
 - Na zdjęciu Sentinel-2 widać obszary z krajowej bazy IMSMA: podejrzane (SHA, żółte), potwierdzone (CHA, czerwone)
   i teren już zwolniony (zielony). Najedź na obszar: dymek pokazuje typ, powierzchnię i numer w IMSMA.
 - Do powiedzenia: „We start from Ukraine's national mine action database: suspected and confirmed hazardous areas,
-  on a free Copernicus map. On suspect land we send the robot dog with a metal detector and radar; on the rest,
-  the cheap roller.”
+  on a free Copernicus map. Two robots, two jobs: on confirmed, high-threat areas the robot dog with a metal
+  detector and radar investigates every strip and marks each mine; on suspected, low-threat areas the cheap roller
+  confirms whether there are mines at all.”
 - Jeśli jury zapyta: dane IMSMA są publiczne, ale niepełne (strefa przyfrontowa i tereny okupowane nie są badane).
 - **Dalej →**
 
 ## Krok 2: Przejazdy wpływają do centrum (ok. 20 s)
 - Kliknij **Odbierz wszystkie**. Do centrum trafia 20 przejazdów, każdy po **całym polu**:
-  - Go2 na 10 polach z obszarów SHA/CHA: na 6 polach oznaczył miny, na 4 nic nie znalazł,
-  - walec na 10 polach poza SHA/CHA: na 2 polach mina naciskowa odpaliła pod walcem; na izium-312 było **zagłuszanie GNSS**
-    (część śladu bez uwierzytelnienia OSNMA).
+  - **wysokie zagrożenie (CHA):** Go2 dokładnie zbadał 4 pola i oznaczył miny dla saperów,
+  - **niskie zagrożenie (SHA):** walec sprawdził 16 pól; na 3 mina odpaliła (obszar potwierdzony, idzie Go2),
+    na reszcie nic nie odpaliło (dowód do zwolnienia terenu); na jednym było **zagłuszanie GNSS**.
 - Zielony pasek podsumowuje, co przyszło, a pola na mapie zmieniają kolor (pomarańczowe = oznaczone miny).
 - Do powiedzenia: „Każdy robot po pracy oddaje plik: ślad z pozycją uwierzytelnioną przez Galileo OSNMA
   i miejsca wykrytych min. Centrum danych tylko to zbiera i układa na mapie.”
 - **Dalej →**
 
 ## Krok 3: Certyfikat działki (ok. 30 s)
-- Otwiera się certyfikat pola Go2 z największą liczbą min (pole na obszarze SHA, numer IMSMA w nagłówku). Przewiń w dół.
+- Otwiera się certyfikat pola Go2 z największą liczbą min (obszar CHA, numer IMSMA w nagłówku). Przewiń w dół.
 - Pokaż: zielony pasek **Pozycja uwierzytelniona przez Galileo OSNMA**, mapę pola pokrytego w całości pasami
   cewki i pomarańczowe punkty min (najedź: „mina oznaczona: spray + chorągiewka”), zakres sprawdzenia
   (wykrywacz + GPR) i skrót SHA-256 pliku przejazdu.

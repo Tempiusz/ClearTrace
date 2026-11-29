@@ -257,8 +257,10 @@ demo = tryb == "Demo dla jury"
 KROKI = [
     ("Gdzie szukać", "Obszary podejrzane (SHA, żółte) i potwierdzone (CHA, czerwone) pochodzą z krajowej bazy działań "
      "przeciwminowych Ukrainy (IMSMA), z publicznej mapy Ministerstwa Obrony. Copernicus Sentinel-2 daje pod spodem "
-     "bezpłatną mapę pól (nowe zdjęcia co kilka dni). Pole na SHA/CHA sprawdza Go2 z wykrywaczem metali i georadarem, "
-     "pozostałe pola walec. Ostatecznie wybiera operator rozminowania."),
+     "bezpłatną mapę pól (nowe zdjęcia co kilka dni). Dwa roboty, dwa zadania: na obszarze potwierdzonym (CHA, wysokie "
+     "zagrożenie) Go2 z wykrywaczem metali i georadarem dokładnie bada pole i oznacza każdą minę; na obszarze "
+     "podejrzanym (SHA, niskie zagrożenie) tani walec potwierdza, czy miny w ogóle tam są. Ostatecznie wybiera "
+     "operator rozminowania."),
     ("Przejazdy wpływają do centrum", "Każdy robot po pracy oddaje plik przejazdu: ślad z pozycją uwierzytelnioną "
      "przez Galileo OSNMA i miejsca wykrytych min. Kliknij „Odbierz wszystkie”: 20 robotów oddaje swoje przejazdy, "
      "a na mapie widać, które pola są już sprawdzone i gdzie są oznaczone miny."),
@@ -319,10 +321,12 @@ if demo:
             walce = [r for r in przejazdy if r["robot"] == "walec"]
             miny = sum(r["wykrycia"] for r in go2)
             zagluszone = sum(not r["osnma_ok"] for r in przejazdy)
-            st.success(f"Odebrano **{len(przejazdy)} przejazdów**: Go2 na {len(go2)} polach "
-                       f"({miny} min oznaczonych na {sum(1 for r in go2 if r['wykrycia'])} polach), walec na "
-                       f"{len(walce)} polach · każdy plik ze skrótem SHA-256 · zagłuszanie GNSS w {zagluszone} "
-                       f"przejeździe - ten fragment śladu jest oznaczony jako nieuwierzytelniony.")
+            potwierdzone = sum(1 for r in walce if r["odpalenia"])
+            st.success(f"Odebrano **{len(przejazdy)} przejazdów**. **Wysokie zagrożenie (CHA):** Go2 dokładnie zbadał "
+                       f"{len(go2)} pola i oznaczył {miny} min dla saperów. **Niskie zagrożenie (SHA):** walec sprawdził "
+                       f"{len(walce)} pól; na {potwierdzone} mina odpaliła, więc obszar jest potwierdzony i idzie do Go2, "
+                       f"na pozostałych nic nie odpaliło (dowód do zwolnienia terenu). Każdy plik ze skrótem SHA-256; "
+                       f"zagłuszanie GNSS w {zagluszone} przejeździe - ten fragment śladu jest nieuwierzytelniony.")
 
 pola_sprawdzone = {r["field_id"] for r in przejazdy}
 st.write("")
@@ -355,10 +359,10 @@ with kol_bok:
         </div>""", unsafe_allow_html=True)
     else:
         st.markdown("""<div class="legenda">
-          <div><span class="kw" style="background:#e8772e"></span>Go2: alarm, mina oznaczona → saperzy</div>
-          <div><span class="kw" style="background:#0ca30c"></span>Go2: sprawdzony pas bez alarmu</div>
-          <div><span class="kw" style="background:#2ba3a0"></span>walec: sprawdzone na miny naciskowe</div>
-          <div><span class="kw" style="background:#d03b3b"></span>walec: mina odpaliła pod walcem</div>
+          <div><span class="kw" style="background:#e8772e"></span>Go2 (CHA): mina oznaczona → saperzy</div>
+          <div><span class="kw" style="background:#0ca30c"></span>Go2 (CHA): zbadane, bez alarmu</div>
+          <div><span class="kw" style="background:#2ba3a0"></span>walec (SHA): nic nie odpaliło, dowód do zwolnienia</div>
+          <div><span class="kw" style="background:#d03b3b"></span>walec (SHA): mina odpaliła → obszar potwierdzony, do Go2</div>
           <div><span class="kw" style="background:none; border:1px solid #8c8c87"></span>jeszcze nie sprawdzone</div>
           <div class="przypis">Kliknij pole z przejazdem, żeby zobaczyć certyfikat.</div>
         </div>""", unsafe_allow_html=True)
@@ -393,7 +397,8 @@ with kol_mapa:
         if s is None or WAGA[nowy] > WAGA[s]:
             status_pola[r["field_id"]] = nowy
     OPIS_STATUSU = {"alarm": "Go2: alarm, mina oznaczona", "go2_ok": "Go2: bez alarmu",
-                    "walec_ok": "walec: sprawdzone na miny naciskowe", "odpalenie": "walec: mina odpaliła",
+                    "walec_ok": "walec: nic nie odpaliło (dowód do zwolnienia)",
+                    "odpalenie": "walec: mina odpaliła → obszar potwierdzony, do Go2",
                     None: "jeszcze nie sprawdzone"}
     KOLOR_STATUSU = {"alarm": POMARANCZOWY, "go2_ok": ZIELONY, "walec_ok": TURKUS, "odpalenie": CZERWONY}
 
@@ -462,7 +467,7 @@ def lista_dla_saperow():
     strony = {"left": "po lewej", "right": "po prawej"}
     wiersze = [{
         "Pole": z["field_id"],
-        "Co": "mina oznaczona (Go2)" if z["typ"] == "marking" else "odpaliła pod walcem: sprawdzić okolicę",
+        "Co": "mina oznaczona (Go2)" if z["typ"] == "marking" else "odpaliła pod walcem: obszar potwierdzony, do zbadania przez Go2",
         "Czas (UTC)": z["t"].replace("T", " ").replace("Z", ""),
         "Szerokość": round(z["lat"], 7), "Długość": round(z["lon"], 7),
         "Chorągiewka": strony.get(z["side"], "") if z["side"] else "",
@@ -557,13 +562,15 @@ else:
                 f'odometrii). Ten fragment wymaga weryfikacji.</div>', unsafe_allow_html=True)
 
 if walec:
-    st.markdown('<div class="przypis"><b>Zakres sprawdzenia:</b> walec, miny przeciwpiechotne naciskowe '
-                "(PMN-2, PFM-1). Walec nie odpala min przeciwpancernych (np. TM-62), więc certyfikat nigdy nie mówi "
-                "„pole czyste”.</div>", unsafe_allow_html=True)
+    st.markdown('<div class="przypis"><b>Zadanie walca: potwierdzić.</b> Obszar podejrzany (SHA, niskie zagrożenie): '
+                "walec przejeżdża całe pole; mina przeciwpiechotna naciskowa (PMN-2, PFM-1) odpala pod walcem i obszar "
+                "staje się potwierdzony (idzie Go2 i saperzy). Walec nie odpala min przeciwpancernych (np. TM-62), "
+                "więc certyfikat nigdy nie mówi „pole czyste”.</div>", unsafe_allow_html=True)
 else:
-    st.markdown('<div class="przypis"><b>Zakres sprawdzenia:</b> Go2 z wykrywaczem metali (cewka Ø 0,30 m) i '
-                "georadarem (GPR), który widzi też miny plastikowe. Robot tylko wykrywa i oznacza; neutralizację "
-                "przeprowadza certyfikowany saper.</div>", unsafe_allow_html=True)
+    st.markdown('<div class="przypis"><b>Zadanie Go2: dokładnie zbadać.</b> Obszar potwierdzony (CHA, wysokie '
+                "zagrożenie): wykrywacz metali (cewka Ø 0,30 m) i georadar (GPR, widzi też miny plastikowe) pas po "
+                "pasie. Robot tylko wykrywa i oznacza; neutralizację przeprowadza certyfikowany saper.</div>",
+                unsafe_allow_html=True)
 st.write("")
 
 kol_slad, kol_dane = st.columns([1.4, 1], gap="large")

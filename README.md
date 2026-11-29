@@ -8,8 +8,10 @@ Skąd wiadomo, które pola sprawdzić: z krajowej bazy działań przeciwminowych
 rozminowania wpisują tam obszary podejrzane (**SHA**) i potwierdzone (**CHA**) po badaniach nietechnicznych, a teren
 sprawdzony jako zwolniony (*land release*). Bierzemy je z publicznej mapy Ministerstwa Obrony Ukrainy (Mine Action Centre
 z GICHD, koordynacja NMAA), warstwy ArcGIS `Hazard_Area_Report_readonly_public_v2`, skryptem `pobierz_imsma.py`
-(kopia w repo, aplikacja działa offline). Pole na SHA/CHA → **Unitree Go2** z wykrywaczem metali i GPR (wykrywa i
-oznacza), pozostałe pola (mniejsze prawdopodobieństwo) → **walec**, który odpala miny naciskowe. Ostatecznie pole i robota
+(kopia w repo, aplikacja działa offline). Dwa roboty, dwa zadania: obszar **potwierdzony (CHA,
+wysokie zagrożenie)** → **Unitree Go2** z wykrywaczem metali i GPR dokładnie bada pole i oznacza każdą minę dla saperów;
+obszar **podejrzany (SHA, niskie zagrożenie)** → tani **walec** potwierdza, czy miny w ogóle są: mina naciskowa odpala
+→ obszar staje się potwierdzony i idzie Go2, nic nie odpaliło → dowód do zwolnienia terenu (miny przeciwpiechotne). Ostatecznie pole i robota
 wybiera operator. Dane IMSMA są niepełne (strefa przyfrontowa i tereny okupowane nie są badane): brak oznaczenia nie
 znaczy, że teren jest czysty. Copernicus Sentinel-2 daje mapę pól; zmiana 2021 → 2024 to głównie żniwa, nie sygnał min.
 
@@ -56,7 +58,7 @@ Test połączenia (ma wypisać `OK`):
 | `krok2_cechy_pol.py` | liczy dane o działkach (zmiana NDVI, dNBR, nachylenie; mediana z lata, maska chmur SCL) i syntetyczny klucz do symulacji | `wyniki/pola.json`, `wyniki/mapa_cech.png` |
 | `trasa_pokrycia.py` | trasa „kosiarki” dla robotyka (domyślnie fragment 30 × 30 m) | `wyniki/trasa_*.json` |
 | `generator_przejazdow.py` | 20 przykładowych (symulowanych) przejazdów w formacie v3, każdy po całym polu w wycinku aplikacji: wykrycia i oznaczenia min (Go2), jeden przejazd z zagłuszaniem GNSS | `przejazdy/przyklady/*.json` |
-| `baza.py` | baza SQLite (pola, przejazdy, zdarzenia); wczytuje pliki przejazdów z `przejazdy/`, sprawdza format, liczy SHA-256 pliku i status OSNMA | `baza/cleartrace_v5.db` |
+| `baza.py` | baza SQLite (pola, przejazdy, zdarzenia); wczytuje pliki przejazdów z `przejazdy/`, sprawdza format, liczy SHA-256 pliku i status OSNMA | `baza/cleartrace_v6.db` |
 | `eksport_terenu.py` | teren dla robotyka (Isaac Sim): siatka OBJ z DEM + tekstura Sentinel-2 + mapa wysokości, dla pól z przejazdami i trasami | `wyniki/teren/<pole>/` |
 | `certyfikat_pdf.py` | certyfikat działki jako PDF (A4) dla każdego przejazdu; dashboard ma przycisk „Pobierz certyfikat (PDF)” | `wyniki/certyfikaty/*.pdf` |
 | `paczka_zip.py` | pakuje materiały dla zespołu (teren, trasy, przejazdy, certyfikaty, scenariusz demo) | `ClearTrace_informatyk_paczka_*.zip` |

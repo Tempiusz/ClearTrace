@@ -25,7 +25,7 @@ IMSMA_GEOJSON = KATALOG / "dane_imsma" / "obszary_niebezpieczne.geojson"   # wie
 
 PRZEJAZDY = KATALOG / "przejazdy"                   # pliki przejazdów (od robotyka + przykładowe)
 PRZEJAZDY_PRZYKLADY = PRZEJAZDY / "przyklady"       # przejazdy z generatora (symulowane)
-BAZA = KATALOG / "baza" / "cleartrace_v5.db"        # baza SQLite (odtwarzana skryptem baza.py; v5 = robot wg obszarów IMSMA)
+BAZA = KATALOG / "baza" / "cleartrace_v6.db"        # baza SQLite (odtwarzana skryptem baza.py; v6 = CHA -> Go2, SHA -> walec)
 
 # ---------------------------------------------------------------------------
 # Obszar demo: pola rolne w okolicach Izium (obwód charkowski)
@@ -134,8 +134,8 @@ PRAWDA_WAGI = {
 PRAWDA_SZUM = 0.7         # im większy, tym bardziej przypadkowe położenie symulowanych min
 
 # ---------------------------------------------------------------------------
-# Przydział robota: obszary podejrzane (SHA) i potwierdzone (CHA) z krajowej bazy IMSMA -> Go2,
-# reszta (mniejsze prawdopodobieństwo) -> walec (wspolne.robot_dla_pola). Progi niżej nie są już używane do
+# Przydział robota (wspolne.robot_dla_pola): obszar potwierdzony (CHA, wysokie zagrożenie) z krajowej bazy IMSMA
+# -> Go2 dokładnie bada; obszar podejrzany (SHA, niskie zagrożenie) i reszta -> walec potwierdza, czy miny są. Progi niżej nie są już używane do
 # przydziału; zostają tylko jako opis cech pól z Sentinel-2 (zmiana 2021 -> 2024 to głównie żniwa).
 # ---------------------------------------------------------------------------
 PROG_SPADEK_NDVI = -0.12      # tylko do symulacji: podział przykładowych przejazdów na Go2 i walec

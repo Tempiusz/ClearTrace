@@ -145,10 +145,13 @@ def obszar_imsma(field_id):
 
 
 def robot_dla_pola(pole):
-    """Proponowany robot: pole na obszarze podejrzanym (SHA) lub potwierdzonym (CHA) z IMSMA -> Go2 z wykrywaczem
-    metali i GPR (wykrywa i oznacza); pozostałe pola (mniejsze prawdopodobieństwo) -> walec, który odpala miny
-    naciskowe. W terenie ostatecznie wybiera operator rozminowania."""
-    return "unitree" if obszar_imsma(pole["field_id"]) else "walec"
+    """Dwa roboty, dwa zadania (wg obszarów z IMSMA):
+      CHA, potwierdzony obszar (wysokie zagrożenie) -> Go2 z wykrywaczem metali i GPR: dokładne badanie,
+          oznacza każdą minę dla saperów;
+      SHA i pozostałe (niskie zagrożenie) -> walec: potwierdza, czy miny w ogóle są (mina naciskowa odpala ->
+          obszar potwierdzony, idzie Go2); nic nie odpaliło -> dowód do zwolnienia terenu (miny przeciwpiechotne).
+    W terenie ostatecznie wybiera operator rozminowania."""
+    return "unitree" if (obszar_imsma(pole["field_id"]) or {}).get("typ") == "CHA" else "walec"
 
 
 def zapisz_pola(pola, opis):

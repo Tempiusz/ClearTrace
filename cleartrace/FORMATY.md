@@ -21,7 +21,8 @@ Wszystkie pliki leżą w `cleartrace/wyniki/`. Współrzędne w metrach są w uk
 `wyniki/pola_imsma.json`: `{"pobrano", "min_udzial", "pola": {"izium-318": {"typ": "SHA", "imsma_id": [...]}}}`:
 pole leży na obszarze, gdy obszar pokrywa co najmniej `min_udzial` (10%) pola; CHA ma pierwszeństwo przed SHA.
 
-Robot (`wspolne.robot_dla_pola`, kolumna `pola.robot`): pole na SHA/CHA → `"unitree"`, reszta → `"walec"`.
+Robot (`wspolne.robot_dla_pola`, kolumna `pola.robot`): pole na CHA (wysokie zagrożenie, dokładne badanie) → `"unitree"`,
+SHA i reszta (niskie zagrożenie, potwierdzenie) → `"walec"`.
 W terenie ostatecznie wybiera operator rozminowania.
 
 ## trasa_<field_id>_<robot>[_fragment30m].json (dla robotyka)

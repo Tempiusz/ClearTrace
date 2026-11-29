@@ -38,15 +38,18 @@ import config
 import wspolne
 from trasa_pokrycia import trasa_kosiarki
 
-# Scenariusze: (robot, -, czy pole zaminowane w kluczu, zagłuszanie GNSS, opis). Robot musi pasować do reguły przydziału.
-# 20 przejazdów w wycinku pokazywanym w aplikacji (config.OBSZAR_APLIKACJI), każdy po całym polu.
-GO2_MINY = ("unitree", "-", True, False, "Go2 na obszarze SHA/CHA z IMSMA - znajduje i oznacza miny")
-GO2_CZYSTE = ("unitree", "-", False, False, "Go2 na obszarze SHA/CHA z IMSMA - wykrywacz i georadar nic nie wskazały")
-WALEC = ("walec", "-", False, False, "walec poza obszarami IMSMA - nic nie odpaliło")
-WALEC_ZAGLUSZANIE = ("walec", "-", False, True, "walec poza obszarami IMSMA - zagłuszanie GNSS w połowie przejazdu")
-WALEC_ODPALENIE = ("walec", "-", True, False, "walec poza obszarami IMSMA - mina naciskowa odpala pod walcem")
-SCENARIUSZE = [GO2_MINY] * 6 + [GO2_CZYSTE] * 4 + [WALEC] * 7 + [WALEC_ODPALENIE] * 2 + [WALEC_ZAGLUSZANIE]
-MAKS_HA = {"unitree": 3.0, "walec": 4.0}    # mniejsze pola: całe pokrycie Go2 to i tak ok. 100 h jazdy
+# Scenariusze: (robot, typ obszaru w IMSMA, czy pole zaminowane w kluczu, zagłuszanie GNSS, opis).
+# Dwa roboty, dwa zadania:
+#   CHA (potwierdzony, wysokie zagrożenie) -> Go2 z wykrywaczem i GPR dokładnie bada pole i oznacza każdą minę,
+#   SHA (podejrzany, niskie zagrożenie)    -> walec potwierdza: mina naciskowa odpala = obszar potwierdzony (do Go2),
+#                                            nic nie odpaliło = dowód do zwolnienia terenu (miny przeciwpiechotne).
+# 20 przejazdów w wycinku aplikacji (config.OBSZAR_APLIKACJI), każdy po całym polu.
+GO2_CHA = ("unitree", "CHA", None, False, "Go2 na obszarze CHA - dokładne badanie, oznacza miny")
+WALEC_SHA = ("walec", "SHA", False, False, "walec na obszarze SHA - nic nie odpaliło (dowód do zwolnienia)")
+WALEC_SHA_ODPALENIE = ("walec", "SHA", True, False, "walec na obszarze SHA - mina odpala, obszar potwierdzony -> Go2")
+WALEC_SHA_ZAGLUSZANIE = ("walec", "SHA", False, True, "walec na obszarze SHA - zagłuszanie GNSS w połowie przejazdu")
+SCENARIUSZE = [GO2_CHA] * 4 + [WALEC_SHA] * 12 + [WALEC_SHA_ODPALENIE] * 3 + [WALEC_SHA_ZAGLUSZANIE]
+MAKS_HA = {"unitree": 6.0, "walec": 4.0}    # Go2 bierze najmniejsze pola CHA: całe pokrycie to i tak >100 h jazdy
 
 
 def czas_iso(start, sekundy):
@@ -55,18 +58,20 @@ def czas_iso(start, sekundy):
 
 
 def wybierz_pola(rng):
-    """Dla każdego scenariusza wybiera inne pole z wycinka aplikacji pasujące do (robot wg reguły, zaminowane)."""
+    """Dla każdego scenariusza wybiera inne pole z wycinka aplikacji o danym typie obszaru w IMSMA.
+    Go2: najmniejsze pola CHA (miny zawsze, bo obszar jest potwierdzony). Walec: losowe pola SHA."""
     pola = {p["field_id"]: p for p in wspolne.wczytaj_pola() if wspolne.w_obszarze_aplikacji(p)}
     zajete = set()
     wybor = []
-    for robot, _, zaminowane, _, _ in SCENARIUSZE:
+    for robot, typ, zaminowane, _, _ in SCENARIUSZE:
         kandydaci = [f for f, p in pola.items()
-                     if wspolne.robot_dla_pola(p) == robot and f not in zajete
-                     and p["_PRAWDA_zaminowane"] == zaminowane
+                     if (wspolne.obszar_imsma(f) or {}).get("typ") == typ and f not in zajete
+                     and (zaminowane is None or p["_PRAWDA_zaminowane"] == zaminowane)
                      and p.get("powierzchnia_ha", 9) <= MAKS_HA[robot]]
         if not kandydaci:
-            raise RuntimeError(f"Brak pola dla scenariusza {robot}/zaminowane={zaminowane}")
-        field_id = str(rng.choice(kandydaci))
+            raise RuntimeError(f"Brak pola dla scenariusza {robot}/{typ}/zaminowane={zaminowane}")
+        field_id = (min(kandydaci, key=lambda f: pola[f]["powierzchnia_ha"]) if robot == "unitree"
+                    else str(rng.choice(kandydaci)))
         zajete.add(field_id)
         wybor.append(pola[field_id])
     return wybor
@@ -199,6 +204,7 @@ def main():
     start = datetime.fromisoformat(config.PRZEJAZD_START.replace("Z", "+00:00"))
 
     for nr, (pole, (robot, _, zaminowane, zagluszanie, opis)) in enumerate(zip(wybierz_pola(rng), SCENARIUSZE), 1):
+        zaminowane = True if zaminowane is None else zaminowane          # CHA: obszar potwierdzony
         run_id = f"run-gen-{nr:03d}"
         przejazd = symuluj_przejazd(run_id, robot, pole, zaminowane, zagluszanie,
                                     start + timedelta(hours=nr - 1), rng)
