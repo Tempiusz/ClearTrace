@@ -9,7 +9,8 @@ Adres online: **https://cleartrace.streamlit.app** (kod QR jest na slajdach). Lo
 1. Otwórz aplikację **kilka minut przed** występem. Darmowa aplikacja w Streamlit Cloud usypia się po kilku dniach
    bez ruchu, a wybudzenie trwa ok. minuty.
 2. Przeglądarka na pełny ekran (**F11**), powiększenie 100% (**Ctrl + 0**).
-3. Strona zawsze otwiera się w demo. Jeśli ktoś już klikał, naciśnij **Od nowa**.
+3. Strona zawsze otwiera się w demo, **po angielsku** (przełącznik **EN | PL** w prawym górnym rogu; przyciski po
+   angielsku: **Next →**, **Receive all**, **Start over**). Jeśli ktoś już klikał, naciśnij **Start over**.
 4. Kółko myszy nad mapą przybliża i oddala mapę; stronę przewijaj obok mapy.
 
 ## Krok 1: Gdzie szukać (ok. 20 s)

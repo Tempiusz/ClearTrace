@@ -113,6 +113,7 @@ cd cleartrace
 i w przeglądarce (Chrome/Edge): `http://localhost:8501`.
 
 - **Demo dla jury** (domyślnie): 4 kroki z przyciskami Wstecz / Dalej: dane z kosmosu → przejazdy wpływają do centrum (przycisk „Odbierz wszystkie”: 20 przejazdów, mapa się aktualizuje) → certyfikat działki → lista dla saperów.
+- Język: domyślnie **angielski**, przełącznik **EN | PL** w prawym górnym rogu (teksty w `t("pl", "en")` w `dashboard.py`; certyfikat PDF też w obu językach).
 - Aplikacja pokazuje wycinek ok. 7 × 4 km (335 pól) z obszaru 10 × 10 km; granice w `config.OBSZAR_APLIKACJI`.
 - **Pełny widok operatora** (schowany, `POKAZ_PRZELACZNIK_TRYBU = True` w `dashboard.py`): wszystkie przejazdy naraz, przełącznik mapy „Wyniki przejazdów / Pola na zdjęciu Sentinel-2”, wybór pola z listy, wczytywanie nowych plików.
 - Kliknięcie pola z białym obrysem pokazuje **certyfikat działki**: ślad przejazdu (zielony = pozycja uwierzytelniona przez Galileo OSNMA, żółty = bez uwierzytelnienia), oznaczone miny ze stroną chorągiewki, skrót SHA-256 pliku przejazdu, PDF.
