@@ -22,7 +22,7 @@ import json
 from datetime import date
 
 import requests
-from shapely.geometry import Polygon, shape
+from shapely.geometry import Polygon, box, mapping, shape
 
 import config
 import wspolne
@@ -64,6 +64,17 @@ def main():
                             "properties": {"typ": "released", "imsma_id": s["imsma_ha_id"],
                                            "ha": round((s["hz_polygons_area"] or 0) / 10_000, 1)}})
 
+    # do mapy: wielokąty przycięte do zdjęcia Sentinel-2 wycinka (static/podklad_obszar.json), żeby nic nie
+    # wystawało poza podkład; do przydziału pól (niżej) bierzemy pełne wielokąty
+    with open(config.KATALOG / "static" / "podklad_obszar.json", encoding="utf-8") as f:
+        ramka = box(*json.load(f)["2024"]["granice"])
+    pelne = obiekty
+    obiekty = []
+    for f in pelne:
+        g = shape(f["geometry"]).buffer(0).intersection(ramka)
+        if not g.is_empty and g.geom_type in ("Polygon", "MultiPolygon"):
+            obiekty.append({**f, "geometry": mapping(g)})
+
     katalog = config.KATALOG / "dane_imsma"
     katalog.mkdir(exist_ok=True)
     geo = {"type": "FeatureCollection",
@@ -72,7 +83,7 @@ def main():
     (katalog / "obszary_niebezpieczne.geojson").write_text(json.dumps(geo, ensure_ascii=False), encoding="utf-8")
 
     # które pola leżą na SHA / CHA (CHA ważniejsze od SHA)
-    ksztalty = [(shape(f["geometry"]).buffer(0), f["properties"]) for f in obiekty if f["properties"]["typ"] in ("SHA", "CHA")]
+    ksztalty = [(shape(f["geometry"]).buffer(0), f["properties"]) for f in pelne if f["properties"]["typ"] in ("SHA", "CHA")]
     wynik = {}
     for p in wspolne.wczytaj_pola():
         if not wspolne.w_obszarze_aplikacji(p):

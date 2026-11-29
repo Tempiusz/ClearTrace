@@ -61,6 +61,8 @@ STATIC = config.KATALOG / "static"
 OBSZAR = config.OBSZAR_APLIKACJI
 SZEROKOSC_OBSZARU_M = (OBSZAR["lon_max"] - OBSZAR["lon_min"]) * 111_320 * math.cos(math.radians(config.SRODEK_LAT))
 TEKST = pdk.types.String
+# Warstwy rysowane na zdjęciu leżą na tej samej wysokości co ono; bez tego test głębi chowa je pod zdjęciem.
+NAD_ZDJECIEM = {"depthCompare": "always", "depthTest": False}
 
 # Telefon czy komputer? Rozpoznajemy po nagłówku przeglądarki (User-Agent).
 _agent = st.context.headers.get("User-Agent", "")
@@ -175,13 +177,14 @@ def warstwa_imsma(tylko_obrys=False):
         wielokaty = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         for w in wielokaty:
             k = kolory[pr["typ"]]
-            dane.append({"polygon": w[0], "kolor": k + ([0] if tylko_obrys else [70]), "obrys": k + [230],
+            dane.append({"polygon": w[0], "kolor": k + ([0] if tylko_obrys else [120]), "obrys": k + [255],
                          # te same klucze co pola, bo mapa ma jeden szablon dymka
                          "field_id": opisy[pr["typ"]], "ha": f"{pr['ha']:.1f} ha".replace(".", ","),
                          "status": "obszar z krajowej bazy", "imsma": pr["imsma_id"]})
     return pdk.Layer("PolygonLayer", id="imsma", data=dane, get_polygon="polygon", get_fill_color="kolor",
-                     get_line_color="obrys", get_line_width=2 if tylko_obrys else 1.5,
-                     line_width_units=TEKST("pixels"), stroked=True, filled=True, pickable=not tylko_obrys)
+                     get_line_color="obrys", get_line_width=2.5,
+                     line_width_units=TEKST("pixels"), stroked=True, filled=True, pickable=not tylko_obrys,
+                     parameters=NAD_ZDJECIEM)
 
 
 @st.cache_data
@@ -202,6 +205,12 @@ def warstwa_podkladu(rok, przezroczystosc=1.0):
     prefiks = "/~/+" if serwer.endswith(".streamlit.app") else ""     # Streamlit Community Cloud
     return pdk.Layer("BitmapLayer", id="podklad", image=f"{schemat}://{serwer}{prefiks}/app/static/{p['plik']}",
                      bounds=p["granice"], opacity=przezroczystosc)
+
+
+def granice_mapy():
+    """Mapy nie da się przesunąć poza zdjęcie Sentinel-2 wycinka (deck.gl maxBounds): [[lon, lat], [lon, lat]]."""
+    lon0, lat0, lon1, lat1 = wczytaj_podklad()[max(wczytaj_podklad())]["granice"]
+    return [[lon0, lat0], [lon1, lat1]]
 
 
 def zoom_dla(zasieg_m, szerokosc_px, lat):
@@ -429,7 +438,7 @@ with kol_mapa:
         "PolygonLayer", id="pola", data=dane_mapy, get_polygon="polygon",
         get_fill_color="kolor", get_line_color="obrys", get_line_width="grubosc",
         line_width_units=TEKST("pixels"), stroked=True, filled=True, pickable=True, auto_highlight=True,
-        highlight_color=[255, 255, 255, 60],
+        highlight_color=[255, 255, 255, 60], parameters=NAD_ZDJECIEM,
     )
     mapa = pdk.Deck(
         layers=([warstwa_podkladu(rok_podkladu), warstwa_imsma(), warstwa_pol] if tylko_mapa
@@ -437,7 +446,7 @@ with kol_mapa:
         initial_view_state=pdk.ViewState(latitude=(OBSZAR["lat_min"] + OBSZAR["lat_max"]) / 2,
                                          longitude=(OBSZAR["lon_min"] + OBSZAR["lon_max"]) / 2,
                                          zoom=zoom_dla(SZEROKOSC_OBSZARU_M * 1.04, 1000, config.SRODEK_LAT),
-                                         min_zoom=9, max_zoom=19),
+                                         min_zoom=11, max_zoom=19, max_bounds=granice_mapy()),
         map_provider=None,
         views=[WIDOK_MAPY],
         tooltip={"html": "<b>{field_id}</b> · {ha}<br/>{status}<br/>IMSMA: {imsma}",
@@ -613,7 +622,7 @@ with kol_slad:
                       get_line_width=1.5, line_width_units=TEKST("pixels"), pickable=True),
         ],
         initial_view_state=pdk.ViewState(latitude=lat0, longitude=lon0, min_zoom=12, max_zoom=23,
-                                         zoom=zoom_dla(rozpietosc_m * 1.15, 620, lat0)),
+                                         zoom=zoom_dla(rozpietosc_m * 1.15, 620, lat0), max_bounds=granice_mapy()),
         map_provider=None, views=[WIDOK_MAPY],
         tooltip={"html": "<b>{nazwa}</b><br/>{t}",
                  "style": {"backgroundColor": "#1a1a19", "color": "#f0efec", "fontSize": "13px"}},
