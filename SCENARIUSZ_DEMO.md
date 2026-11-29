@@ -12,20 +12,19 @@ Adres online: **https://cleartrace.streamlit.app** (kod QR jest na slajdach). Lo
 3. Strona zawsze otwiera się w demo. Jeśli ktoś już klikał, naciśnij **Od nowa**.
 4. Kółko myszy nad mapą przybliża i oddala mapę; stronę przewijaj obok mapy.
 
-## Krok 1: Dane z kosmosu (ok. 20 s)
-- Mapa pokazuje 335 pól na wycinku ok. 7 × 4 km w okolicach Izium, na zdjęciu Copernicus Sentinel-2.
-- Podkład to najnowsze zdjęcie Sentinel-2, jakie mamy (czerwiec 2024).
-- Na telefonie mapę przesuwa się i przybliża dwoma palcami; jeden palec przewija stronę.
-- Białe obrysy to granice pól z OpenStreetMap na zdjęciu Sentinel-2.
-- Do powiedzenia: „Copernicus gives us a free, fresh map of every field. The satellite does not see mines: we start
-  from areas already suspected to be mined, and the demining operator picks the field and the robot.”
-- Jeśli jury zapyta o różnicę 2021/2024: to głównie żniwa (zboże albo skoszone pole), nie ślad min.
+## Krok 1: Gdzie szukać (ok. 20 s)
+- Na zdjęciu Sentinel-2 widać obszary z krajowej bazy IMSMA: podejrzane (SHA, żółte), potwierdzone (CHA, czerwone)
+  i teren już zwolniony (zielony). Najedź na obszar: dymek pokazuje typ, powierzchnię i numer w IMSMA.
+- Do powiedzenia: „We start from Ukraine's national mine action database: suspected and confirmed hazardous areas,
+  on a free Copernicus map. On suspect land we send the robot dog with a metal detector and radar; on the rest,
+  the cheap roller.”
+- Jeśli jury zapyta: dane IMSMA są publiczne, ale niepełne (strefa przyfrontowa i tereny okupowane nie są badane).
 - **Dalej →**
 
 ## Krok 2: Przejazdy wpływają do centrum (ok. 20 s)
 - Kliknij **Odbierz wszystkie**. Do centrum trafia 20 przejazdów, każdy po **całym polu**:
-  - Go2 na 10 polach: na 6 polach oznaczył razem 13 min, na 4 nic nie znalazł,
-  - walec na 10 polach: nic nie odpaliło; na izium-312 było **zagłuszanie GNSS**
+  - Go2 na 10 polach z obszarów SHA/CHA: na 6 polach oznaczył miny, na 4 nic nie znalazł,
+  - walec na 10 polach poza SHA/CHA: na 2 polach mina naciskowa odpaliła pod walcem; na izium-312 było **zagłuszanie GNSS**
     (część śladu bez uwierzytelnienia OSNMA).
 - Zielony pasek podsumowuje, co przyszło, a pola na mapie zmieniają kolor (pomarańczowe = oznaczone miny).
 - Do powiedzenia: „Każdy robot po pracy oddaje plik: ślad z pozycją uwierzytelnioną przez Galileo OSNMA
@@ -33,7 +32,7 @@ Adres online: **https://cleartrace.streamlit.app** (kod QR jest na slajdach). Lo
 - **Dalej →**
 
 ## Krok 3: Certyfikat działki (ok. 30 s)
-- Otwiera się certyfikat pola z największą liczbą min (izium-318, Go2, 3 miny). Przewiń w dół.
+- Otwiera się certyfikat pola Go2 z największą liczbą min (pole na obszarze SHA, numer IMSMA w nagłówku). Przewiń w dół.
 - Pokaż: zielony pasek **Pozycja uwierzytelniona przez Galileo OSNMA**, mapę pola pokrytego w całości pasami
   cewki i pomarańczowe punkty min (najedź: „mina oznaczona: spray + chorągiewka”), zakres sprawdzenia
   (wykrywacz + GPR) i skrót SHA-256 pliku przejazdu.

@@ -40,11 +40,12 @@ from trasa_pokrycia import trasa_kosiarki
 
 # Scenariusze: (robot, -, czy pole zaminowane w kluczu, zagłuszanie GNSS, opis). Robot musi pasować do reguły przydziału.
 # 20 przejazdów w wycinku pokazywanym w aplikacji (config.OBSZAR_APLIKACJI), każdy po całym polu.
-GO2_MINY = ("unitree", "-", True, False, "Go2 na polu ze zmianami - znajduje i oznacza miny")
-GO2_CZYSTE = ("unitree", "-", False, False, "Go2 na polu ze zmianami - wykrywacz i georadar nic nie wskazały")
-WALEC = ("walec", "-", False, False, "walec na polu bez zmian - nic nie odpaliło")
-WALEC_ZAGLUSZANIE = ("walec", "-", False, True, "walec na polu bez zmian - zagłuszanie GNSS w połowie przejazdu")
-SCENARIUSZE = [GO2_MINY] * 6 + [GO2_CZYSTE] * 4 + [WALEC] * 9 + [WALEC_ZAGLUSZANIE]
+GO2_MINY = ("unitree", "-", True, False, "Go2 na obszarze SHA/CHA z IMSMA - znajduje i oznacza miny")
+GO2_CZYSTE = ("unitree", "-", False, False, "Go2 na obszarze SHA/CHA z IMSMA - wykrywacz i georadar nic nie wskazały")
+WALEC = ("walec", "-", False, False, "walec poza obszarami IMSMA - nic nie odpaliło")
+WALEC_ZAGLUSZANIE = ("walec", "-", False, True, "walec poza obszarami IMSMA - zagłuszanie GNSS w połowie przejazdu")
+WALEC_ODPALENIE = ("walec", "-", True, False, "walec poza obszarami IMSMA - mina naciskowa odpala pod walcem")
+SCENARIUSZE = [GO2_MINY] * 6 + [GO2_CZYSTE] * 4 + [WALEC] * 7 + [WALEC_ODPALENIE] * 2 + [WALEC_ZAGLUSZANIE]
 MAKS_HA = {"unitree": 3.0, "walec": 4.0}    # mniejsze pola: całe pokrycie Go2 to i tak ok. 100 h jazdy
 
 
@@ -61,7 +62,8 @@ def wybierz_pola(rng):
     for robot, _, zaminowane, _, _ in SCENARIUSZE:
         kandydaci = [f for f, p in pola.items()
                      if wspolne.robot_dla_pola(p) == robot and f not in zajete
-                     and p["_PRAWDA_zaminowane"] == zaminowane and p.get("powierzchnia_ha", 9) <= MAKS_HA[robot]]
+                     and p["_PRAWDA_zaminowane"] == zaminowane
+                     and p.get("powierzchnia_ha", 9) <= MAKS_HA[robot]]
         if not kandydaci:
             raise RuntimeError(f"Brak pola dla scenariusza {robot}/zaminowane={zaminowane}")
         field_id = str(rng.choice(kandydaci))

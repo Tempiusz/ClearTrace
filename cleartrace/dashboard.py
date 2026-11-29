@@ -156,6 +156,35 @@ def wczytaj_slad(run_id):
 
 
 @st.cache_data
+def wczytaj_imsma():
+    """Obszary SHA / CHA / zwolnione z krajowej bazy IMSMA (kopia z pobierz_imsma.py)."""
+    if not config.IMSMA_GEOJSON.exists():
+        return {"features": [], "pobrano": "-"}
+    with open(config.IMSMA_GEOJSON, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def warstwa_imsma(tylko_obrys=False):
+    """Wielokąty IMSMA jako warstwa mapy: CHA czerwone, SHA żółte, teren zwolniony zielony."""
+    kolory = {"CHA": [208, 59, 59], "SHA": [250, 178, 25], "released": [12, 163, 12]}
+    opisy = {"CHA": "potwierdzony obszar niebezpieczny (CHA)", "SHA": "podejrzany obszar niebezpieczny (SHA)",
+             "released": "teren zwolniony (land release)"}
+    dane = []
+    for f in wczytaj_imsma()["features"]:
+        g, pr = f["geometry"], f["properties"]
+        wielokaty = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        for w in wielokaty:
+            k = kolory[pr["typ"]]
+            dane.append({"polygon": w[0], "kolor": k + ([0] if tylko_obrys else [70]), "obrys": k + [230],
+                         # te same klucze co pola, bo mapa ma jeden szablon dymka
+                         "field_id": opisy[pr["typ"]], "ha": f"{pr['ha']:.1f} ha".replace(".", ","),
+                         "status": "obszar z krajowej bazy", "imsma": pr["imsma_id"]})
+    return pdk.Layer("PolygonLayer", id="imsma", data=dane, get_polygon="polygon", get_fill_color="kolor",
+                     get_line_color="obrys", get_line_width=2 if tylko_obrys else 1.5,
+                     line_width_units=TEKST("pixels"), stroked=True, filled=True, pickable=not tylko_obrys)
+
+
+@st.cache_data
 def wczytaj_podklad():
     plik = STATIC / "podklad_obszar.json"          # podkład przycięty do wycinka (podklad_obszar.py)
     if not plik.exists():
@@ -226,9 +255,10 @@ else:
 demo = tryb == "Demo dla jury"
 
 KROKI = [
-    ("Dane z kosmosu", "Copernicus Sentinel-2 daje bezpłatną mapę (nowe zdjęcia co kilka dni): granice pól i teren, na którym "
-     "pracują roboty. Satelita nie wykrywa min. Obszary podejrzane o zaminowanie znamy w przybliżeniu z danych o "
-     "skażeniu, a które pole sprawdzić i jakim robotem, wybiera operator rozminowania."),
+    ("Gdzie szukać", "Obszary podejrzane (SHA, żółte) i potwierdzone (CHA, czerwone) pochodzą z krajowej bazy działań "
+     "przeciwminowych Ukrainy (IMSMA), z publicznej mapy Ministerstwa Obrony. Copernicus Sentinel-2 daje pod spodem "
+     "bezpłatną mapę pól (nowe zdjęcia co kilka dni). Pole na SHA/CHA sprawdza Go2 z wykrywaczem metali i georadarem, "
+     "pozostałe pola walec. Ostatecznie wybiera operator rozminowania."),
     ("Przejazdy wpływają do centrum", "Każdy robot po pracy oddaje plik przejazdu: ślad z pozycją uwierzytelnioną "
      "przez Galileo OSNMA i miejsca wykrytych min. Kliknij „Odbierz wszystkie”: 20 robotów oddaje swoje przejazdy, "
      "a na mapie widać, które pola są już sprawdzone i gdzie są oznaczone miny."),
@@ -301,23 +331,27 @@ st.write("")
 # Mapa + panel boczny
 # ---------------------------------------------------------------------------
 kol_mapa, kol_bok = st.columns([2.3, 1], gap="large")
-WARSTWY = ["Wyniki przejazdów", "Pola na zdjęciu Sentinel-2"]
+WARSTWY = ["Wyniki przejazdów", "Obszary niebezpieczne (IMSMA)"]
 
 with kol_bok:
     if demo:
-        warstwa = "Pola na zdjęciu Sentinel-2" if krok == 1 else "Wyniki przejazdów"
+        warstwa = "Obszary niebezpieczne (IMSMA)" if krok == 1 else "Wyniki przejazdów"
         st.markdown(f"**Mapa: {warstwa.lower()}**")
     else:
         warstwa = st.segmented_control("Mapa", WARSTWY, default="Wyniki przejazdów", key="warstwa") \
             or "Wyniki przejazdów"
     # Bez wyboru daty: zawsze najnowsze zdjęcie Sentinel-2, jakie mamy (dziś 2024).
     rok_podkladu = max(wczytaj_podklad())
-    if warstwa == "Pola na zdjęciu Sentinel-2":
+    if warstwa == "Obszary niebezpieczne (IMSMA)":
         st.markdown(f"""<div class="legenda">
+          <div><span class="kw" style="background:#d03b3b"></span>potwierdzony obszar niebezpieczny (CHA)</div>
+          <div><span class="kw" style="background:#fab219"></span>podejrzany obszar niebezpieczny (SHA)</div>
+          <div><span class="kw" style="background:#0ca30c"></span>teren już zwolniony (land release)</div>
           <div><span class="kw" style="background:none; border:1px solid #f0efec"></span>granice pól (OpenStreetMap,
                {len(pola)} pól)</div>
-          <div class="przypis">Zdjęcie Sentinel-2 ma 10 m na piksel i nie pokazuje min. Zmiana na polach między
-               2021 a 2024 to głównie żniwa (zboże albo skoszone pole), więc nie służy do wyboru pól.</div>
+          <div class="przypis">Źródło: krajowa baza IMSMA, publiczna mapa Ministerstwa Obrony Ukrainy (Mine Action
+               Centre, GICHD), stan na {wczytaj_imsma()["pobrano"]}. Dane są niepełne: brak oznaczenia nie znaczy,
+               że teren jest czysty.</div>
         </div>""", unsafe_allow_html=True)
     else:
         st.markdown("""<div class="legenda">
@@ -367,7 +401,7 @@ with kol_mapa:
     dane_mapy = []
     for p in pola:
         status = status_pola.get(p["field_id"])
-        tylko_mapa = warstwa == "Pola na zdjęciu Sentinel-2"
+        tylko_mapa = warstwa == "Obszary niebezpieczne (IMSMA)"
         if tylko_mapa:
             kolor, obrys, grubosc = [0, 0, 0, 0], BIALY + [170], 1.0
         else:
@@ -384,6 +418,7 @@ with kol_mapa:
             "kolor": kolor, "obrys": obrys, "grubosc": grubosc,
             "status": OPIS_STATUSU[status],
             "ha": f"{p['powierzchnia_ha'] or 0:.1f} ha".replace(".", ","),
+            "imsma": (wspolne.obszar_imsma(p["field_id"]) or {}).get("typ", "poza obszarami SHA/CHA"),
         })
     warstwa_pol = pdk.Layer(
         "PolygonLayer", id="pola", data=dane_mapy, get_polygon="polygon",
@@ -392,14 +427,15 @@ with kol_mapa:
         highlight_color=[255, 255, 255, 60],
     )
     mapa = pdk.Deck(
-        layers=[warstwa_podkladu(rok_podkladu), warstwa_pol],
+        layers=([warstwa_podkladu(rok_podkladu), warstwa_imsma(), warstwa_pol] if tylko_mapa
+                else [warstwa_podkladu(rok_podkladu), warstwa_pol, warstwa_imsma(tylko_obrys=True)]),
         initial_view_state=pdk.ViewState(latitude=(OBSZAR["lat_min"] + OBSZAR["lat_max"]) / 2,
                                          longitude=(OBSZAR["lon_min"] + OBSZAR["lon_max"]) / 2,
                                          zoom=zoom_dla(SZEROKOSC_OBSZARU_M * 1.04, 1000, config.SRODEK_LAT),
                                          min_zoom=9, max_zoom=19),
         map_provider=None,
         views=[WIDOK_MAPY],
-        tooltip={"html": "<b>{field_id}</b> · {ha}<br/>{status}",
+        tooltip={"html": "<b>{field_id}</b> · {ha}<br/>{status}<br/>IMSMA: {imsma}",
                  "style": {"backgroundColor": "#1a1a19", "color": "#f0efec", "fontSize": "13px"}},
     )
     zdarzenie = st.pydeck_chart(mapa, height=720, on_select="rerun", selection_mode="single-object",
@@ -457,7 +493,8 @@ def stopka():
 
 
 if demo and krok == 1:
-    st.info("Najedź na pole, żeby zobaczyć jego numer i powierzchnię. Kliknij **Dalej →**, żeby roboty zaczęły pracę.")
+    st.info("Najedź na obszar albo pole, żeby zobaczyć jego typ i numer w IMSMA. Kliknij **Dalej →**, żeby roboty "
+            "zaczęły pracę.")
     stopka()
     st.stop()
 
@@ -483,12 +520,21 @@ if not pole_id or pole_id not in pola_sprawdzone:
     st.stop()
 
 pole = next(p for p in pola if p["field_id"] == pole_id)
+
+
+def _opis_imsma(field_id):
+    o = wspolne.obszar_imsma(field_id)
+    if not o:
+        return "poza obszarami SHA/CHA (mniejsze prawdopodobieństwo)"
+    return f"{o['typ']} ({', '.join(o['imsma_id'][:2])})"
+
+
 przejazdy_pola = [r for r in przejazdy if r["field_id"] == pole_id]
 
 st.markdown(f"### Certyfikat działki {pole_id}")
 st.markdown(
     f'<div class="przypis">Powierzchnia {pole["powierzchnia_ha"]:.1f} ha · nachylenie {pole["nachylenie"]:.1f}° '
-    f'(Copernicus DEM) · granice pola z OpenStreetMap na zdjęciu Sentinel-2</div>'.replace(".", ",", 2),
+    f'(Copernicus DEM)'.replace(".", ",", 2) + f' · w IMSMA: {_opis_imsma(pole["field_id"])}</div>',
     unsafe_allow_html=True)
 st.write("")
 

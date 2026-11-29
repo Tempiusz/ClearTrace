@@ -20,10 +20,12 @@ WYNIKI = KATALOG / "wyniki"                         # tu lądują pola.json, tra
 DANE = KATALOG.parent / "dane"                      # tu lądują pobrane dane satelitarne (krok 2)
 
 POLA_JSON = WYNIKI / "pola.json"
+POLA_IMSMA = WYNIKI / "pola_imsma.json"             # które pola leżą na SHA / CHA (pobierz_imsma.py)
+IMSMA_GEOJSON = KATALOG / "dane_imsma" / "obszary_niebezpieczne.geojson"   # wielokąty SHA / CHA / zwolnione
 
 PRZEJAZDY = KATALOG / "przejazdy"                   # pliki przejazdów (od robotyka + przykładowe)
 PRZEJAZDY_PRZYKLADY = PRZEJAZDY / "przyklady"       # przejazdy z generatora (symulowane)
-BAZA = KATALOG / "baza" / "cleartrace_v4.db"        # baza SQLite (odtwarzana skryptem baza.py; v4 = wycinek obszaru, 20 przejazdów)
+BAZA = KATALOG / "baza" / "cleartrace_v5.db"        # baza SQLite (odtwarzana skryptem baza.py; v5 = robot wg obszarów IMSMA)
 
 # ---------------------------------------------------------------------------
 # Obszar demo: pola rolne w okolicach Izium (obwód charkowski)
@@ -132,11 +134,10 @@ PRAWDA_WAGI = {
 PRAWDA_SZUM = 0.7         # im większy, tym bardziej przypadkowe położenie symulowanych min
 
 # ---------------------------------------------------------------------------
-# Robot dla pola w SYMULACJI (bez modelu, bez przewidywania)
+# Przydział robota: obszary podejrzane (SHA) i potwierdzone (CHA) z krajowej bazy IMSMA -> Go2,
+# reszta (mniejsze prawdopodobieństwo) -> walec (wspolne.robot_dla_pola). Progi niżej nie są już używane do
+# przydziału; zostają tylko jako opis cech pól z Sentinel-2 (zmiana 2021 -> 2024 to głównie żniwa).
 # ---------------------------------------------------------------------------
-# Tylko po to, żeby przykładowe przejazdy rozłożyły się na Go2 i walec (wspolne.robot_dla_pola).
-# Zmiana zieleni między 2021 a 2024 to głównie żniwa, więc NIE jest sygnałem min i aplikacja jej nie pokazuje.
-# W terenie pole i robota wybiera operator rozminowania na podstawie danych o obszarach podejrzanych.
 PROG_SPADEK_NDVI = -0.12      # tylko do symulacji: podział przykładowych przejazdów na Go2 i walec
 PROG_DNBR = 0.30              # (zmiana 2021 -> 2024 to głównie żniwa, nie sygnał min)
 LOSOWOSC = 42                 # stałe ziarno losowania (generator przykładowych przejazdów)

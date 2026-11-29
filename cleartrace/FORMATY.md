@@ -14,11 +14,15 @@ Wszystkie pliki leżą w `cleartrace/wyniki/`. Współrzędne w metrach są w uk
            "_PRAWDA_zaminowane": false}]}        // ETYKIETA SYNTETYCZNA (zmyślona), tylko do symulacji przejazdów
 ```
 
-## Przydział robota
-Aplikacja nie przydziela robotów: robot pola wynika z przejazdu (`robot` w pliku przejazdu), a w terenie
-wybiera go operator rozminowania. Kolumna `pola.robot` w bazie i `wspolne.robot_dla_pola` służą tylko
-generatorowi przykładowych przejazdów (reguła na zmianie NDVI / dNBR, progi w `config.py`). Zmiana zieleni
-2021 → 2024 to głównie żniwa, więc nie jest sygnałem min.
+## Obszary z IMSMA i przydział robota
+`dane_imsma/obszary_niebezpieczne.geojson` (pobierz_imsma.py): wielokąty [lon, lat] z `properties`:
+`typ` (`"SHA"` podejrzany, `"CHA"` potwierdzony, `"released"` zwolniony), `imsma_id`, `ha`; w nagłówku `pobrano`.
+
+`wyniki/pola_imsma.json`: `{"pobrano", "min_udzial", "pola": {"izium-318": {"typ": "SHA", "imsma_id": [...]}}}`:
+pole leży na obszarze, gdy obszar pokrywa co najmniej `min_udzial` (10%) pola; CHA ma pierwszeństwo przed SHA.
+
+Robot (`wspolne.robot_dla_pola`, kolumna `pola.robot`): pole na SHA/CHA → `"unitree"`, reszta → `"walec"`.
+W terenie ostatecznie wybiera operator rozminowania.
 
 ## trasa_<field_id>_<robot>[_fragment30m].json (dla robotyka)
 To jest plan przejazdu. Punkty to **punkt roboczy** (środek walca lub cewki), nie antena.

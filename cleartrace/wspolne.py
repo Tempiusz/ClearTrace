@@ -128,13 +128,27 @@ def syntetyczna_prawda(ndvi_zmiana, dnbr, nachylenie, rng):
     return [bool(v) for v in wynik >= prog]
 
 
+_POLA_IMSMA = None
+
+
+def obszar_imsma(field_id):
+    """Czy pole leży na obszarze z krajowej bazy IMSMA: {"typ": "SHA"|"CHA", "imsma_id": [...]} albo None.
+    Dane: wyniki/pola_imsma.json (pobierz_imsma.py). Brak wpisu NIE znaczy, że pole jest czyste."""
+    global _POLA_IMSMA
+    if _POLA_IMSMA is None:
+        try:
+            with open(config.POLA_IMSMA, encoding="utf-8") as f:
+                _POLA_IMSMA = json.load(f)["pola"]
+        except FileNotFoundError:
+            _POLA_IMSMA = {}
+    return _POLA_IMSMA.get(field_id)
+
+
 def robot_dla_pola(pole):
-    """Robot dla pola w SYMULACJI (generator_przejazdow.py, trasa_pokrycia.py), żeby przykładowe przejazdy
-    rozłożyły się na Go2 i walec. To nie jest wiedza o minach: zmiana zieleni 2021 -> 2024 to głównie żniwa.
-    W terenie pole i robota wybiera operator rozminowania na podstawie danych o obszarach podejrzanych."""
-    if pole["ndvi_zmiana"] <= config.PROG_SPADEK_NDVI or pole["dnbr"] >= config.PROG_DNBR:
-        return "unitree"
-    return "walec"
+    """Proponowany robot: pole na obszarze podejrzanym (SHA) lub potwierdzonym (CHA) z IMSMA -> Go2 z wykrywaczem
+    metali i GPR (wykrywa i oznacza); pozostałe pola (mniejsze prawdopodobieństwo) -> walec, który odpala miny
+    naciskowe. W terenie ostatecznie wybiera operator rozminowania."""
+    return "unitree" if obszar_imsma(pole["field_id"]) else "walec"
 
 
 def zapisz_pola(pola, opis):

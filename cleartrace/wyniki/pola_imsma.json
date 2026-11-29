@@ -1,0 +1,1433 @@
+{
+ "pobrano": "2026-11-29",
+ "min_udzial": 0.1,
+ "pola": {
+  "izium-183": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250707-170013"
+   ]
+  },
+  "izium-184": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250707-170013"
+   ]
+  },
+  "izium-195": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250825-102712"
+   ]
+  },
+  "izium-196": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250825-102712"
+   ]
+  },
+  "izium-197": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250825-102712"
+   ]
+  },
+  "izium-210": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250707-170013"
+   ]
+  },
+  "izium-211": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250707-170013"
+   ]
+  },
+  "izium-212": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250707-170013"
+   ]
+  },
+  "izium-220": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-153035"
+   ]
+  },
+  "izium-221": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-153035"
+   ]
+  },
+  "izium-223": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-150046"
+   ]
+  },
+  "izium-225": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-150046",
+    "HAUA63HS20250726-155427"
+   ]
+  },
+  "izium-226": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-150046"
+   ]
+  },
+  "izium-227": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-155427"
+   ]
+  },
+  "izium-234": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250610-101639"
+   ]
+  },
+  "izium-235": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250610-101639"
+   ]
+  },
+  "izium-236": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-125305"
+   ]
+  },
+  "izium-237": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-125305"
+   ]
+  },
+  "izium-238": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-125305"
+   ]
+  },
+  "izium-239": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-125305"
+   ]
+  },
+  "izium-240": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-115923"
+   ]
+  },
+  "izium-241": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-135332"
+   ]
+  },
+  "izium-242": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-135332"
+   ]
+  },
+  "izium-248": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-164055"
+   ]
+  },
+  "izium-249": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-164055"
+   ]
+  },
+  "izium-250": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-165521",
+    "HAUA63HS20250726-164055"
+   ]
+  },
+  "izium-251": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-165521"
+   ]
+  },
+  "izium-252": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-165521",
+    "HAUA63HS20250726-100018",
+    "HAUA63HS20250726-101121"
+   ]
+  },
+  "izium-260": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250731-105714"
+   ]
+  },
+  "izium-262": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-125305"
+   ]
+  },
+  "izium-263": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-125305"
+   ]
+  },
+  "izium-264": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-125305"
+   ]
+  },
+  "izium-267": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-115923"
+   ]
+  },
+  "izium-268": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-110114",
+    "HAUA63FLC20250822-115923"
+   ]
+  },
+  "izium-269": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-110114",
+    "HAUA63FLC20250822-115923"
+   ]
+  },
+  "izium-270": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-110114",
+    "HAUA63FLC20250822-101602"
+   ]
+  },
+  "izium-271": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-110114",
+    "HAUA63FLC20250822-101602"
+   ]
+  },
+  "izium-272": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-101602"
+   ]
+  },
+  "izium-273": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FSD20240913-001268"
+   ]
+  },
+  "izium-274": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FSD20240913-001268",
+    "HAUA63FLC20250821-135332"
+   ]
+  },
+  "izium-275": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-135332"
+   ]
+  },
+  "izium-281": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-161206"
+   ]
+  },
+  "izium-282": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-161206"
+   ]
+  },
+  "izium-283": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-142116",
+    "HAUA63HS20250726-161206",
+    "HAUA63HS20250726-164055"
+   ]
+  },
+  "izium-284": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-142116",
+    "HAUA63HS20250726-165521"
+   ]
+  },
+  "izium-285": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-142116",
+    "HAUA63HS20250726-165521"
+   ]
+  },
+  "izium-286": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-101121"
+   ]
+  },
+  "izium-293": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250731-105714"
+   ]
+  },
+  "izium-300": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-115923"
+   ]
+  },
+  "izium-301": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-110114",
+    "HAUA63FLC20250822-115923"
+   ]
+  },
+  "izium-302": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-110114",
+    "HAUA63FLC20250822-101602"
+   ]
+  },
+  "izium-303": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250822-101602"
+   ]
+  },
+  "izium-304": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FSD20240913-001268",
+    "HAUA63FLC20250821-135332"
+   ]
+  },
+  "izium-305": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FSD20240913-001268",
+    "HAUA63FLC20250821-135332"
+   ]
+  },
+  "izium-306": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-135332"
+   ]
+  },
+  "izium-313": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-161206",
+    "HAUA63HS20250724-85406"
+   ]
+  },
+  "izium-314": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-161206"
+   ]
+  },
+  "izium-316": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-142116"
+   ]
+  },
+  "izium-317": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-142116",
+    "HAUA63HS20250726-101121"
+   ]
+  },
+  "izium-318": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250726-101121"
+   ]
+  },
+  "izium-328": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-105535",
+    "HAUA63FLC20250821-115317"
+   ]
+  },
+  "izium-329": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-105535",
+    "HAUA63FLC20250821-115317"
+   ]
+  },
+  "izium-330": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-105535"
+   ]
+  },
+  "izium-331": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-105535"
+   ]
+  },
+  "izium-332": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250730-162435"
+   ]
+  },
+  "izium-333": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250730-143455",
+    "HAUA63FLC20250730-162435"
+   ]
+  },
+  "izium-334": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250730-143455"
+   ]
+  },
+  "izium-343": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-85406"
+   ]
+  },
+  "izium-344": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-85406",
+    "HAUA63HS20250724-111430"
+   ]
+  },
+  "izium-345": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-85406"
+   ]
+  },
+  "izium-346": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-85406",
+    "HAUA63HS20250724-111430"
+   ]
+  },
+  "izium-347": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-85406"
+   ]
+  },
+  "izium-348": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-92415",
+    "HAUA63HS20250724-85406",
+    "HAUA63HS20250724-111430"
+   ]
+  },
+  "izium-349": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-92415"
+   ]
+  },
+  "izium-350": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-92415"
+   ]
+  },
+  "izium-351": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-94353",
+    "HAUA63HS20250724-92415"
+   ]
+  },
+  "izium-352": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-92415"
+   ]
+  },
+  "izium-366": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-141503",
+    "HAUA63FLC20250815-150438"
+   ]
+  },
+  "izium-369": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-115317"
+   ]
+  },
+  "izium-370": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250821-115317"
+   ]
+  },
+  "izium-371": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250730-162435",
+    "HAUA63FLC20250821-115317"
+   ]
+  },
+  "izium-372": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250730-162435"
+   ]
+  },
+  "izium-373": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250730-143455"
+   ]
+  },
+  "izium-374": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250730-143455"
+   ]
+  },
+  "izium-385": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-111430"
+   ]
+  },
+  "izium-386": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-90951",
+    "HAUA63HS20250724-111430",
+    "HAUA63HS20250724-134823"
+   ]
+  },
+  "izium-387": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-90951"
+   ]
+  },
+  "izium-388": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-94353",
+    "HAUA63HS20250724-90951"
+   ]
+  },
+  "izium-400": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-125611",
+    "HAUA63FLC20250815-141503"
+   ]
+  },
+  "izium-401": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-125611",
+    "HAUA63FLC20250815-141503",
+    "HAUA63FLC20250815-162439"
+   ]
+  },
+  "izium-402": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-162439"
+   ]
+  },
+  "izium-403": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-162439"
+   ]
+  },
+  "izium-416": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-134823",
+    "HAUA63HS20250724-133700"
+   ]
+  },
+  "izium-417": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-90951",
+    "HAUA63HS20250724-134823",
+    "HAUA63HS20250724-133700"
+   ]
+  },
+  "izium-418": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-90951"
+   ]
+  },
+  "izium-419": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-94353",
+    "HAUA63HS20250724-90951"
+   ]
+  },
+  "izium-430": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-125611",
+    "HAUA63FLC20250818-122851"
+   ]
+  },
+  "izium-431": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-125611",
+    "HAUA63FLC20250815-162439",
+    "HAUA63FLC20250818-122851"
+   ]
+  },
+  "izium-432": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-162439"
+   ]
+  },
+  "izium-433": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-162439"
+   ]
+  },
+  "izium-434": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-113714"
+   ]
+  },
+  "izium-435": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-113714"
+   ]
+  },
+  "izium-436": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-115746",
+    "HAUA63FLC20250820-113309"
+   ]
+  },
+  "izium-437": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-115746",
+    "HAUA63FLC20250819-111009"
+   ]
+  },
+  "izium-438": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-115746",
+    "HAUA63FLC20250819-111009"
+   ]
+  },
+  "izium-439": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-111009"
+   ]
+  },
+  "izium-440": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-111009"
+   ]
+  },
+  "izium-441": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250710-132208",
+    "HAUA63FLC20250819-111009"
+   ]
+  },
+  "izium-442": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-111009"
+   ]
+  },
+  "izium-443": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250710-132208"
+   ]
+  },
+  "izium-444": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250710-132208",
+    "HAUA63FLC20250819-111009"
+   ]
+  },
+  "izium-445": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-133700"
+   ]
+  },
+  "izium-446": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-133700"
+   ]
+  },
+  "izium-447": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-133700"
+   ]
+  },
+  "izium-448": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112413"
+   ]
+  },
+  "izium-449": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112413"
+   ]
+  },
+  "izium-450": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112413"
+   ]
+  },
+  "izium-451": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112413"
+   ]
+  },
+  "izium-467": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250818-122851",
+    "HAUA63FLC20250818-150234"
+   ]
+  },
+  "izium-468": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250818-122851"
+   ]
+  },
+  "izium-469": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-162439",
+    "HAUA63FLC20250819-143807"
+   ]
+  },
+  "izium-470": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250815-162439",
+    "HAUA63FLC20250819-143807"
+   ]
+  },
+  "izium-471": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-154036"
+   ]
+  },
+  "izium-472": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-122112"
+   ]
+  },
+  "izium-473": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-122112"
+   ]
+  },
+  "izium-474": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-122112",
+    "HAUA63FLC20250819-113714"
+   ]
+  },
+  "izium-475": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-122112"
+   ]
+  },
+  "izium-476": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-122112"
+   ]
+  },
+  "izium-479": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-134956",
+    "HAUA63FLC20250820-102306"
+   ]
+  },
+  "izium-480": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-134956",
+    "HAUA63FLC20250820-102306"
+   ]
+  },
+  "izium-481": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-102306",
+    "HAUA63FLC20250820-113309"
+   ]
+  },
+  "izium-482": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-102306",
+    "HAUA63FLC20250820-113309"
+   ]
+  },
+  "izium-483": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-113309"
+   ]
+  },
+  "izium-484": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-115746"
+   ]
+  },
+  "izium-485": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-115746",
+    "HAUA63FLC20250819-111009"
+   ]
+  },
+  "izium-486": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250710-132208",
+    "HAUA63FLC20250819-111009"
+   ]
+  },
+  "izium-487": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250710-132208"
+   ]
+  },
+  "izium-488": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-104805"
+   ]
+  },
+  "izium-489": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-104805"
+   ]
+  },
+  "izium-490": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-104805"
+   ]
+  },
+  "izium-491": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-104805",
+    "HAUA63HS20250724-133242"
+   ]
+  },
+  "izium-492": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-133242"
+   ]
+  },
+  "izium-493": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-133700"
+   ]
+  },
+  "izium-494": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-110500"
+   ]
+  },
+  "izium-495": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112413"
+   ]
+  },
+  "izium-509": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250818-122851",
+    "HAUA63FLC20250818-150234",
+    "HAUA63FLC20250818-165001"
+   ]
+  },
+  "izium-510": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250818-122851",
+    "HAUA63FLC20250818-165001"
+   ]
+  },
+  "izium-511": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-143807"
+   ]
+  },
+  "izium-512": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-143807",
+    "HAUA63FLC20250819-154036"
+   ]
+  },
+  "izium-513": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-154036"
+   ]
+  },
+  "izium-514": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-160716",
+    "HAUA63FLC20250819-154036"
+   ]
+  },
+  "izium-515": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-160716"
+   ]
+  },
+  "izium-516": {
+   "typ": "CHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-122112"
+   ]
+  },
+  "izium-522": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-134956"
+   ]
+  },
+  "izium-523": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-134956",
+    "HAUA63FLC20250820-102306"
+   ]
+  },
+  "izium-524": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-102306",
+    "HAUA63FLC20250820-113309"
+   ]
+  },
+  "izium-525": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-103614",
+    "HAUA63FLC20250819-115746"
+   ]
+  },
+  "izium-526": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250710-132208",
+    "HAUA63FLC20250819-103614",
+    "HAUA63FLC20250819-115746"
+   ]
+  },
+  "izium-527": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-110600"
+   ]
+  },
+  "izium-528": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-104805",
+    "HAUA63HS20250724-110600"
+   ]
+  },
+  "izium-529": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-104805",
+    "HAUA63HS20250724-133242"
+   ]
+  },
+  "izium-530": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-133242"
+   ]
+  },
+  "izium-531": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-114450",
+    "HAUA63HS20250724-110500"
+   ]
+  },
+  "izium-532": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-113516",
+    "HAUA63HS20250724-110500"
+   ]
+  },
+  "izium-533": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-113516"
+   ]
+  },
+  "izium-547": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-162732",
+    "HAUA63FLC20250820-171338"
+   ]
+  },
+  "izium-548": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-171338"
+   ]
+  },
+  "izium-549": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-143807",
+    "HAUA63FLC20250820-112818"
+   ]
+  },
+  "izium-550": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-143807",
+    "HAUA63FLC20250819-154036"
+   ]
+  },
+  "izium-551": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-154036"
+   ]
+  },
+  "izium-552": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-160716",
+    "HAUA63FLC20250819-154036"
+   ]
+  },
+  "izium-553": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-160716"
+   ]
+  },
+  "izium-559": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-134956"
+   ]
+  },
+  "izium-560": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-134956",
+    "HAUA63FLC20250820-102306"
+   ]
+  },
+  "izium-561": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-124439",
+    "HAUA63FLC20250820-102306",
+    "HAUA63FLC20250820-113309"
+   ]
+  },
+  "izium-562": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-103614"
+   ]
+  },
+  "izium-563": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112229"
+   ]
+  },
+  "izium-564": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-110600",
+    "HAUA63HS20250724-112229"
+   ]
+  },
+  "izium-565": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-110600"
+   ]
+  },
+  "izium-566": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-131801"
+   ]
+  },
+  "izium-567": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-133242",
+    "HAUA63HS20250724-131801"
+   ]
+  },
+  "izium-568": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-125735"
+   ]
+  },
+  "izium-569": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-114450",
+    "HAUA63HS20250724-125735"
+   ]
+  },
+  "izium-570": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-114450"
+   ]
+  },
+  "izium-571": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-113516",
+    "HAUA63HS20250724-114450"
+   ]
+  },
+  "izium-572": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-113516"
+   ]
+  },
+  "izium-584": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-162732"
+   ]
+  },
+  "izium-586": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-112818"
+   ]
+  },
+  "izium-587": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-112818"
+   ]
+  },
+  "izium-588": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-112818"
+   ]
+  },
+  "izium-589": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250807-122136",
+    "HAUA63FLC20250819-160716"
+   ]
+  },
+  "izium-596": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-134956"
+   ]
+  },
+  "izium-597": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-134956",
+    "HAUA63FLC20250819-124439",
+    "HAUA63FLC20250820-102306"
+   ]
+  },
+  "izium-598": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-124439"
+   ]
+  },
+  "izium-599": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-140033"
+   ]
+  },
+  "izium-600": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-140033"
+   ]
+  },
+  "izium-601": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112229",
+    "HAUA63HS20250724-113813",
+    "HAUA63HS20250724-140033"
+   ]
+  },
+  "izium-602": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112229"
+   ]
+  },
+  "izium-603": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-131801"
+   ]
+  },
+  "izium-604": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-125735"
+   ]
+  },
+  "izium-605": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-125735"
+   ]
+  },
+  "izium-606": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-114450",
+    "HAUA63HS20250724-125735"
+   ]
+  },
+  "izium-607": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-114450"
+   ]
+  },
+  "izium-608": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-114450"
+   ]
+  },
+  "izium-622": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-162732"
+   ]
+  },
+  "izium-627": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250807-122136"
+   ]
+  },
+  "izium-628": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250807-122136"
+   ]
+  },
+  "izium-635": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-134956",
+    "HAUA63FLC20250819-124439"
+   ]
+  },
+  "izium-636": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250819-124439"
+   ]
+  },
+  "izium-637": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-141311"
+   ]
+  },
+  "izium-638": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-141311"
+   ]
+  },
+  "izium-639": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-113813",
+    "HAUA63HS20250724-140033"
+   ]
+  },
+  "izium-640": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-113813"
+   ]
+  },
+  "izium-641": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112229",
+    "HAUA63HS20250724-113813"
+   ]
+  },
+  "izium-642": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-125735"
+   ]
+  },
+  "izium-643": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-125735"
+   ]
+  },
+  "izium-644": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-125735"
+   ]
+  },
+  "izium-659": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63FLC20250820-112818"
+   ]
+  },
+  "izium-670": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-141311",
+    "HAUA63HS20250724-142745"
+   ]
+  },
+  "izium-672": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112229",
+    "HAUA63HS20250724-113813"
+   ]
+  },
+  "izium-707": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-112908",
+    "HAUA63HS20250724-114252"
+   ]
+  },
+  "izium-709": {
+   "typ": "SHA",
+   "imsma_id": [
+    "HAUA63HS20250724-114252"
+   ]
+  }
+ }
+}
