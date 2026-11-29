@@ -220,7 +220,7 @@ def pas_m2(r):
 
 
 def nazwa_robota(robot):
-    return "Unitree Go2" if robot == "unitree" else "walec"
+    return "robot z wykrywaczem" if robot == "unitree" else "walec"
 
 
 def pole_do_pokazania(przejazdy):
@@ -258,7 +258,7 @@ KROKI = [
     ("Gdzie szukać", "Obszary podejrzane (SHA, żółte) i potwierdzone (CHA, czerwone) pochodzą z krajowej bazy działań "
      "przeciwminowych Ukrainy (IMSMA), z publicznej mapy Ministerstwa Obrony. Copernicus Sentinel-2 daje pod spodem "
      "bezpłatną mapę pól (nowe zdjęcia co kilka dni). Dwa roboty, dwa zadania: na obszarze potwierdzonym (CHA, wysokie "
-     "zagrożenie) Go2 z wykrywaczem metali i georadarem dokładnie bada pole i oznacza każdą minę; na obszarze "
+     "zagrożenie) robot z wykrywaczem metali i georadarem dokładnie bada pole i oznacza każdą minę; na obszarze "
      "podejrzanym (SHA, niskie zagrożenie) tani walec potwierdza, czy miny w ogóle tam są. Ostatecznie wybiera "
      "operator rozminowania."),
     ("Przejazdy wpływają do centrum", "Każdy robot po pracy oddaje plik przejazdu: ślad z pozycją uwierzytelnioną "
@@ -322,9 +322,9 @@ if demo:
             miny = sum(r["wykrycia"] for r in go2)
             zagluszone = sum(not r["osnma_ok"] for r in przejazdy)
             potwierdzone = sum(1 for r in walce if r["odpalenia"])
-            st.success(f"Odebrano **{len(przejazdy)} przejazdów**. **Wysokie zagrożenie (CHA):** Go2 dokładnie zbadał "
+            st.success(f"Odebrano **{len(przejazdy)} przejazdów**. **Wysokie zagrożenie (CHA):** robot z wykrywaczem dokładnie zbadał "
                        f"{len(go2)} pola i oznaczył {miny} min dla saperów. **Niskie zagrożenie (SHA):** walec sprawdził "
-                       f"{len(walce)} pól; na {potwierdzone} mina odpaliła, więc obszar jest potwierdzony i idzie do Go2, "
+                       f"{len(walce)} pól; na {potwierdzone} mina odpaliła, więc obszar jest potwierdzony i idzie tam robot z wykrywaczem, "
                        f"na pozostałych nic nie odpaliło (dowód do zwolnienia terenu). Każdy plik ze skrótem SHA-256; "
                        f"zagłuszanie GNSS w {zagluszone} przejeździe - ten fragment śladu jest nieuwierzytelniony.")
 
@@ -359,10 +359,10 @@ with kol_bok:
         </div>""", unsafe_allow_html=True)
     else:
         st.markdown("""<div class="legenda">
-          <div><span class="kw" style="background:#e8772e"></span>Go2 (CHA): mina oznaczona → saperzy</div>
-          <div><span class="kw" style="background:#0ca30c"></span>Go2 (CHA): zbadane, bez alarmu</div>
+          <div><span class="kw" style="background:#e8772e"></span>robot z wykrywaczem (CHA): mina oznaczona → saperzy</div>
+          <div><span class="kw" style="background:#0ca30c"></span>robot z wykrywaczem (CHA): zbadane, bez alarmu</div>
           <div><span class="kw" style="background:#2ba3a0"></span>walec (SHA): nic nie odpaliło, dowód do zwolnienia</div>
-          <div><span class="kw" style="background:#d03b3b"></span>walec (SHA): mina odpaliła → obszar potwierdzony, do Go2</div>
+          <div><span class="kw" style="background:#d03b3b"></span>walec (SHA): mina odpaliła → obszar potwierdzony, do robota z wykrywaczem</div>
           <div><span class="kw" style="background:none; border:1px solid #8c8c87"></span>jeszcze nie sprawdzone</div>
           <div class="przypis">Kliknij pole z przejazdem, żeby zobaczyć certyfikat.</div>
         </div>""", unsafe_allow_html=True)
@@ -396,9 +396,9 @@ with kol_mapa:
         s = status_pola.get(r["field_id"])
         if s is None or WAGA[nowy] > WAGA[s]:
             status_pola[r["field_id"]] = nowy
-    OPIS_STATUSU = {"alarm": "Go2: alarm, mina oznaczona", "go2_ok": "Go2: bez alarmu",
+    OPIS_STATUSU = {"alarm": "robot z wykrywaczem: alarm, mina oznaczona", "go2_ok": "robot z wykrywaczem: bez alarmu",
                     "walec_ok": "walec: nic nie odpaliło (dowód do zwolnienia)",
-                    "odpalenie": "walec: mina odpaliła → obszar potwierdzony, do Go2",
+                    "odpalenie": "walec: mina odpaliła → obszar potwierdzony, do robota z wykrywaczem",
                     None: "jeszcze nie sprawdzone"}
     KOLOR_STATUSU = {"alarm": POMARANCZOWY, "go2_ok": ZIELONY, "walec_ok": TURKUS, "odpalenie": CZERWONY}
 
@@ -467,7 +467,7 @@ def lista_dla_saperow():
     strony = {"left": "po lewej", "right": "po prawej"}
     wiersze = [{
         "Pole": z["field_id"],
-        "Co": "mina oznaczona (Go2)" if z["typ"] == "marking" else "odpaliła pod walcem: obszar potwierdzony, do zbadania przez Go2",
+        "Co": "mina oznaczona (robot z wykrywaczem)" if z["typ"] == "marking" else "odpaliła pod walcem: obszar potwierdzony, do zbadania przez robota z wykrywaczem",
         "Czas (UTC)": z["t"].replace("T", " ").replace("Z", ""),
         "Szerokość": round(z["lat"], 7), "Długość": round(z["lon"], 7),
         "Chorągiewka": strony.get(z["side"], "") if z["side"] else "",
@@ -564,10 +564,10 @@ else:
 if walec:
     st.markdown('<div class="przypis"><b>Zadanie walca: potwierdzić.</b> Obszar podejrzany (SHA, niskie zagrożenie): '
                 "walec przejeżdża całe pole; mina przeciwpiechotna naciskowa (PMN-2, PFM-1) odpala pod walcem i obszar "
-                "staje się potwierdzony (idzie Go2 i saperzy). Walec nie odpala min przeciwpancernych (np. TM-62), "
+                "staje się potwierdzony (idzie robot z wykrywaczem i saperzy). Walec nie odpala min przeciwpancernych (np. TM-62), "
                 "więc certyfikat nigdy nie mówi „pole czyste”.</div>", unsafe_allow_html=True)
 else:
-    st.markdown('<div class="przypis"><b>Zadanie Go2: dokładnie zbadać.</b> Obszar potwierdzony (CHA, wysokie '
+    st.markdown('<div class="przypis"><b>Zadanie robota z wykrywaczem: dokładnie zbadać.</b> Obszar potwierdzony (CHA, wysokie '
                 "zagrożenie): wykrywacz metali (cewka Ø 0,30 m) i georadar (GPR, widzi też miny plastikowe) pas po "
                 "pasie. Robot tylko wykrywa i oznacza; neutralizację przeprowadza certyfikowany saper.</div>",
                 unsafe_allow_html=True)
@@ -632,7 +632,7 @@ with kol_dane:
     start, koniec = datetime.fromisoformat(r["start"][:-1]), datetime.fromisoformat(r["koniec"][:-1])
     minuty = int((koniec - start).total_seconds() // 60)
     a1, a2 = st.columns(2)
-    a1.metric("Robot", "Go2" if r["robot"] == "unitree" else "Walec")
+    a1.metric("Robot", "z wykrywaczem" if r["robot"] == "unitree" else "walec")
     a2.metric("Czas przejazdu", f"{minuty // 60} h {minuty % 60:02d} min")
     a3, a4 = st.columns(2)
     a3.metric("Sprawdzony pas", ha(pas_m2(r)))

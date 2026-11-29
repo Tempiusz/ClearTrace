@@ -71,7 +71,7 @@ def certyfikat_pdf(run_id):
                  "Wynik: sprawdzone na miny przeciwpiechotne naciskowe; walec nie odpalił żadnej miny. "
                  "To nie wyklucza min przeciwpancernych.")
     else:
-        zakres = ("Zakres sprawdzenia: Unitree Go2 z wykrywaczem metalu (cewka Ø 0,30 m) i georadarem (GPR). "
+        zakres = ("Zakres sprawdzenia: robot z wykrywaczem metalu (cewka Ø 0,30 m) i georadarem (GPR). "
                   "Robot tylko wykrywa i oznacza miny; neutralizację przeprowadza certyfikowany saper.")
         det = sum(z["typ"] == "detection" for z in zdarzenia)
         wynik = (f"Wynik: {det} alarm(y) - miejsca oznaczone (spray + chorągiewka) i przekazane saperom."
@@ -92,7 +92,7 @@ def certyfikat_pdf(run_id):
     start, koniec = datetime.fromisoformat(r["start"][:-1]), datetime.fromisoformat(r["koniec"][:-1])
     minuty = int((koniec - start).total_seconds() // 60)
     linie = [
-        ("Przejazd", f"{r['run_id']} · robot: {'walec' if walec else 'Unitree Go2 z wykrywaczem'}"),
+        ("Przejazd", f"{r['run_id']} · robot: {'walec' if walec else 'robot z wykrywaczem'}"),
         ("Czas (UTC)", f"{r['start'].replace('T', ' ')[:-1]} – {r['koniec'][11:19]} ({minuty // 60} h {minuty % 60:02d} min)"),
         ("Ślad", f"{r['liczba_punktow']} punktów, {r['dlugosc_m']:.0f} m (pozycja anteny GNSS)"),
         ("Pole", f"{pole['powierzchnia_ha']:.1f} ha · nachylenie {pole['nachylenie']:.1f}° (Copernicus DEM) · "
